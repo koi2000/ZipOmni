@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T03:33:46+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "benchmarks/exp1_e2e_serving.py",
+      "--models",
+      "Qwen3-Omni-30B-A3B-Instruct",
+      "--modes",
+      "zipomni",
+      "--placement",
+      "layer_split",
+      "--max-new",
+      "48",
+      "--talker-max",
+      "100",
+      "--save-traces"
+    ],
+    "git_rev": "uncommitted",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "experiment": "exp1_e2e_serving",
+  "omni_runs": {
+    "Qwen2.5-Omni-3B__disagg_bf16__stage_pp": {
+      "file": "/data2/koi/worktrees/zipomni/results/exp1/Qwen2.5-Omni-3B__disagg_bf16__stage_pp.json",
+      "model": "Qwen2.5-Omni-3B",
+      "mode": "disagg_bf16",
+      "placement": "stage_pp",
+      "status": "ok",
+      "load_vram_gib": null,
+      "summary": {
+        "n_ok": 5,
+        "n_total": 5,
+        "mean_e2e_s": 7.697742039710283,
+        "mean_ttft_s": 0.15019576251506805,
+        "mean_tpot_s": 0.024003596970486263,
+        "mean_ttfa_s": 1.8677019667811692,
+        "mean_rtf": 1.1535480571328662,
+        "throughput_req_per_min": 7.794493461911098,
+        "throughput_tok_per_s": 8.314126359371837,
+        "peak_vram_max_gib": 9.900517463684082,
+        "peak_vram_sum_gib": 12.300805568695068,
+        "mean_energy_j_per_req": 1752.7806758656873,
+        "mean_sm_clock_mhz": 2615.264098077641,
+        "mean_sw_power_cap_pct": 6.100871537321705
+      },
+      "error": null
+    },
+    "Qwen2.5-Omni-3B__hf_bf16__single": {
+      "file": "/data2/koi/worktrees/zipomni/results/exp1/Qwen2.5-Omni-3B__hf_bf16__single.json",
+      "model": "Qwen2.5-Omni-3B",
+      "mode": "hf_bf16",
+      "placement": "single",
+      "status": "ok",
+      "load_vram_gib": [
+        11.299195289611816,
+        0.0
+      ],
+      "summary": {
+        "n_ok": 5,
+        "n_total": 5,
+        "mean_e2e_s": 8.034410989657044,
+        "mean_ttft_s": 0.20099503621459008,
+        "mean_tpot_s": 0.02441676091107111,
+        "mean_ttfa_s": 9.61457281652838,
+        "mean_rtf": 1.2021052855998278,
+        "throughput_req_per_min": 7.467877866496988,
+        "throughput_tok_per_s": 7.96573639093012,
+        "peak_vram_max_gib": 12.301406860351562,
+        "peak_vram_sum_gib": 12.301406860351562,
+        "mean_energy_j_per_req": 1215.1185723585993,
+        "mean_sm_clock_mhz": 2632.1073816592775,
+        "mean_sw_power_cap_pct": 14.661160199390626
+      },
+      "error": null
+    },
+    "Qwen2.5-Omni-3B__zipomni__stage_pp": {
+      "file": "/data2/koi/worktrees/zipomni/results/exp1/Qwen2.5-Omni-3B__zipomni__stage_pp.json",
+      "model": "Qwen2.5-Omni-3B",
+      "mode": "zipomni",
+      "placement": "stage_pp",
+      "status": "ok",
+      "load_vram_gib": null,
+      "summary": {
+        "n_ok": 5,
+        "n_total": 5,
+        "mean_e2e_s": 8.137268382310868,
+        "mean_ttft_s": 0.1875778030604124,
+        "mean_tpot_s": 0.024917390575957675,
+        "mean_ttfa_s": 1.9098560232669115,
+        "mean_rtf": 1.2164742086315528,
+        "throughput_req_per_min": 7.3734817608364125,
+        "throughput_tok_per_s": 7.86504721155884,
+        "peak_vram_max_gib": 6.573154449462891,
+        "peak_vram_sum_gib": 8.643311500549316,
+        "mean_energy_j_per_req": 1661.8279642759328,
+        "mean_sm_clock_mhz": 2587.9572306878445,
+        "mean_sw_power_cap_pct": 5.761705281659348
+      },
+      "error": null
+    },
+    "Qwen2.5-Omni-7B__disagg_bf16__stage_pp": {
+      "file": "/data2/koi/worktrees/zipomni/results/exp1/Qwen2.5-Omni-7B__disagg_bf16__stage_pp.json",
+      "model": "Qwen2.5-Omni-7B",
+      "mode": "disagg_bf16",
+      "placement": "stage_pp",
+      "status": "ok",
+      "load_vram_gib": null,
+      "summary": {
+        "n_ok": 5,
+        "n_total": 5,
+        "mean_e2e_s": 7.841514564305544,
+        "mean_ttft_s": 0.1478827554732561,
+        "mean_tpot_s": 0.024800249603059557,
+        "mean_ttfa_s": 1.971260579302907,
+        "mean_rtf": 1.1768803264712915,
+        "throughput_req_per_min": 7.651583059364462,
+        "throughput_tok_per_s": 8.161688596655425,
+        "peak_vram_max_gib": 17.77444362640381,
+        "peak_vram_sum_gib": 22.00034809112549,
+        "mean_energy_j_per_req": 2090.35297088888,
+        "mean_sm_clock_mhz": 2617.4788195245956,
+        "mean_sw_power_cap_pct": 10.238975426557785
+      },
+      "error": null
+    },
+    "Qwen2.5-Omni-7B__hf_bf16__single": {
+      "file": "/data2/koi/worktrees/zipomni/results/exp1/Qwen2.5-Omni-7B__hf_bf16__single.json",
+      "model": "Qwen2.5-Omni-7B",
+      "mode": "hf_bf16",
+      "placement": "single",
+      "status": "ok",
+      "load_vram_gib": [
+        20.890026092529297,
+        0.0
+      ],
+      "summary": {
+        "n_ok": 5,
+        "n_total": 5,
+        "mean_e2e_s": 7.743554622679949,
+        "mean_ttft_s": 0.2219984907656908,
+        "mean_tpot_s": 0.0195931344278275,
+        "mean_ttfa_s": 9.300962814129889,
+        "mean_rtf": 1.1628504329710267,
+        "throughput_req_per_min": 7.748379513494636,
+        "throughput_tok_per_s": 8.264938147727612,
+        "peak_vram_max_gib": 21.964641571044922,
+        "peak_vram_sum_gib": 21.964641571044922,
+        "mean_energy_j_per_req": 1521.1387292737122,
+        "mean_sm_clock_mhz": 2623.586573657366,
+        "mean_sw_power_cap_pct": 10.39113648206926
+      },
+      "error": null
+    },
+    "Qwen2.5-Omni-7B__zipomni__single": {
+      "file": "/data2/koi/worktrees/zipomni/results/exp1/Qwen2.5-Omni-7B__zipomni__single.json",
+      "model": "Qwen2.5-Omni-7B",
+      "mode": "zipomni",
+      "placement": "single",
+      "status": "ok",
+      "load_vram_gib": [
+        21.05698251724243,
+        0.0
+      ],
+      "summary": {
+        "n_ok": 5,
+        "n_total": 5,
+        "mean_e2e_s": 11.096352668106556,
+        "mean_ttft_s": 0.2029547955840826,
+        "mean_tpot_s": 0.06524886027096756,
+        "mean_ttfa_s": 5.25924230646342,
+        "mean_rtf": 1.6861261736485176,
+        "throughput_req_per_min": 5.407182143052614,
+        "throughput_tok_per_s": 5.767660952589455,
+        "peak_vram_max_gib": 14.102298736572266,
+        "peak_vram_sum_gib": 14.102298736572266,
+        "mean_energy_j_per_req": 1614.261924508865,
+        "mean_sm_clock_mhz": 2622.719191919192,
+        "mean_sw_power_cap_pct": 4.4129702825354995
+      },
+      "error": null
+    },
+    "Qwen2.5-Omni-7B__zipomni__stage_pp": {
+      "file": "/data2/koi/worktrees/zipomni/results/exp1/Qwen2.5-Omni-7B__zipomni__stage_pp.json",
+      "model": "Qwen2.5-Omni-7B",
+      "mode": "zipomni",
+      "placement": "stage_pp",
+      "status": "ok",
+      "load_vram_gib": null,
+      "summary": {
+        "n_ok": 5,
+        "n_total": 5,
+        "mean_e2e_s": 7.759608708322048,
+        "mean_ttft_s": 0.18831999339163302,
+        "mean_tpot_s": 0.020714863005375107,
+        "mean_ttfa_s": 1.631769234314561,
+        "mean_rtf": 1.166614804416895,
+        "throughput_req_per_min": 7.732348660268271,
+        "throughput_tok_per_s": 8.247838570952823,
+        "peak_vram_max_gib": 11.053227424621582,
+        "peak_vram_sum_gib": 14.109991073608398,
+        "mean_energy_j_per_req": 1844.6472991895523,
+        "mean_sm_clock_mhz": 2618.038714630401,
+        "mean_sw_power_cap_pct": 8.596548950793302
+      },
+      "error": null
+    },
+    "Qwen3-Omni-30B-A3B-Instruct__hf_bf16__layer_split": {
+      "file": "/data2/koi/worktrees/zipomni/results/exp1/Qwen3-Omni-30B-A3B-Instruct__hf_bf16__layer_split.json",
+      "model": "Qwen3-Omni-30B-A3B-Instruct",
+      "mode": "hf_bf16",
+      "placement": "layer_split",
+      "status": "oom_on_load",
+      "load_vram_gib": null,
+      "summary": null,
+      "error": "CUDA out of memory. Tried to allocate 768.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 433.69 MiB is free. Including non-PyTorch memory, this process has 23.08 GiB memory in use. Of the allocated memory 22.58 GiB is allocated by PyTorch, and 133.76 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    "Qwen3-Omni-30B-A3B-Instruct__zipomni__layer_split": {
+      "file": "/data2/koi/worktrees/zipomni/results/exp1/Qwen3-Omni-30B-A3B-Instruct__zipomni__layer_split.json",
+      "model": "Qwen3-Omni-30B-A3B-Instruct",
+      "mode": "zipomni",
+      "placement": "layer_split",
+      "status": "ok",
+      "load_vram_gib": [
+        16.735163688659668,
+        17.798353672027588
+      ],
+      "summary": {
+        "n_ok": 5,
+        "n_total": 5,
+        "mean_e2e_s": 16.085731704160573,
+        "mean_ttft_s": 0.26506058387458326,
+        "mean_tpot_s": 0.12577159201052596,
+        "mean_ttfa_s": 18.514608884230256,
+        "mean_rtf": 2.3450892708449675,
+        "throughput_req_per_min": 3.730013722936894,
+        "throughput_tok_per_s": 2.9840109783495152,
+        "peak_vram_max_gib": 18.840291023254395,
+        "peak_vram_sum_gib": 36.62856960296631,
+        "mean_energy_j_per_req": 2200.106366482202,
+        "mean_sm_clock_mhz": 2541.1655241254016,
+        "mean_sw_power_cap_pct": 0.0
+      },
+      "error": null
+    }
+  },
+  "wan_files": [
+    "run_bf16_f81_nfe20_dit_t2v_01",
+    "run_bf16_f81_nfe20_dit_t2v_02",
+    "run_bf16_f81_nfe20_dit_t2v_03",
+    "run_zipomni_cfgp_f81_nfe20_dit_t2v_01",
+    "run_zipomni_cfgp_f81_nfe20_dit_t2v_02",
+    "run_zipomni_cfgp_f81_nfe20_dit_t2v_03",
+    "run_zipomni_f81_nfe20_dit_t2v_01",
+    "run_zipomni_f81_nfe20_dit_t2v_02",
+    "run_zipomni_f81_nfe20_dit_t2v_03",
+    "verify_loop_bf16",
+    "wan_summary"
+  ],
+  "minimax_h3_summary_file": "/data2/koi/worktrees/zipomni/results/minimax_h3/minimax_h3_summary.json"
+}

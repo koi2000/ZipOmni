@@ -1,0 +1,551 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T04:16:09+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "benchmarks/exp4_fidelity.py",
+      "--model",
+      "Qwen2.5-Omni-3B",
+      "--modes",
+      "bf16,zipfloat_only,ziptc_only,zipomni",
+      "--placement",
+      "single",
+      "--max-new",
+      "48",
+      "--talker-max",
+      "300"
+    ],
+    "git_rev": "uncommitted",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "experiment": "exp4_fidelity",
+  "model": "Qwen2.5-Omni-3B",
+  "placement": "single",
+  "prompt_ids": [
+    "text_decode_01",
+    "img_urban_01",
+    "aud_short_5s_01"
+  ],
+  "modes": {
+    "bf16": {
+      "text_summary": {
+        "top1_agreement_pct": 100.0,
+        "top64_kl_mean": 0.0,
+        "top64_kl_p99": 0.0,
+        "logit_rel_l2": 0.0,
+        "ppl_ref": 1.6911334282454717,
+        "ppl_cand": 1.6911334282454717,
+        "delta_ppl": 0.0,
+        "greedy_token_match_pct": 100.0,
+        "bit_exact_logits": true
+      },
+      "audio_summary": {
+        "mcd_db": 6.1418514482070696e-06,
+        "log_mel_cosine": 0.9999999205271403,
+        "log_mel_psnr_db": 100.0,
+        "log_mel_l1": 0.0,
+        "envelope_corr": 0.9999999709611226,
+        "codec_match_pct": 100.0
+      },
+      "per_prompt": {
+        "text_decode_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.7377456011435308,
+            "ppl_cand": 1.7377456011435308,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 6.1418514482070696e-06,
+            "mcd_unaligned_db": 4.3429445213405415e-06,
+            "log_mel_cosine": 1.0,
+            "log_mel_psnr_db": 100.0,
+            "log_mel_l1": 0.0,
+            "envelope_corr": 0.9999998658147597,
+            "waveform_mae": 0.0,
+            "bit_exact_wav": true,
+            "codec_match_pct": 100.0,
+            "codec_exact_seq": true
+          },
+          "ref_text_preview": "Well, you see, pipeline parallelism in large multimodal transformers means that the model is divided into smaller parts. When these parts are served across two ",
+          "cand_text_preview": "Well, you see, pipeline parallelism in large multimodal transformers means that the model is divided into smaller parts. When these parts are served across two "
+        },
+        "img_urban_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.7381488759520156,
+            "ppl_cand": 1.7381488759520156,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 6.1418514482070696e-06,
+            "mcd_unaligned_db": 4.3429445213405415e-06,
+            "log_mel_cosine": 0.9999998807907104,
+            "log_mel_psnr_db": 100.0,
+            "log_mel_l1": 0.0,
+            "envelope_corr": 1.000000095068831,
+            "waveform_mae": 0.0,
+            "bit_exact_wav": true,
+            "codec_match_pct": 100.0,
+            "codec_exact_seq": true
+          },
+          "ref_text_preview": "The waterfront skyline in this image shows a row of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, but some windows are lit ",
+          "cand_text_preview": "The waterfront skyline in this image shows a row of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, but some windows are lit "
+        },
+        "aud_short_5s_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.5975058076408686,
+            "ppl_cand": 1.5975058076408686,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 6.1418514482070696e-06,
+            "mcd_unaligned_db": 4.3429445213405415e-06,
+            "log_mel_cosine": 0.9999998807907104,
+            "log_mel_psnr_db": 100.0,
+            "log_mel_l1": 0.0,
+            "envelope_corr": 0.9999999519997769,
+            "waveform_mae": 0.0,
+            "bit_exact_wav": true,
+            "codec_match_pct": 100.0,
+            "codec_exact_seq": true
+          },
+          "ref_text_preview": "Well, it's hard to give a really detailed description just from a 5 - second clip. But generally, if it's a simple melody, the rhythm might be steady and regula",
+          "cand_text_preview": "Well, it's hard to give a really detailed description just from a 5 - second clip. But generally, if it's a simple melody, the rhythm might be steady and regula"
+        }
+      }
+    },
+    "zipfloat_only": {
+      "text_summary": {
+        "top1_agreement_pct": 100.0,
+        "top64_kl_mean": 0.0,
+        "top64_kl_p99": 0.0,
+        "logit_rel_l2": 0.0,
+        "ppl_ref": 1.6911334282454717,
+        "ppl_cand": 1.6911334282454717,
+        "delta_ppl": 0.0,
+        "greedy_token_match_pct": 57.63888955116272,
+        "bit_exact_logits": true
+      },
+      "audio_summary": {
+        "mcd_db": 4.59387411572553,
+        "log_mel_cosine": 0.9907178282737732,
+        "log_mel_psnr_db": 22.164102881063005,
+        "log_mel_l1": 0.9002589186032613,
+        "envelope_corr": 0.3348698281977472,
+        "codec_match_pct": 10.666666800777117
+      },
+      "per_prompt": {
+        "text_decode_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.7377456011435308,
+            "ppl_cand": 1.7377456011435308,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 3.8728200186935005,
+            "mcd_unaligned_db": 9.775168418884277,
+            "log_mel_cosine": 0.9942632913589478,
+            "log_mel_psnr_db": 22.92516671933249,
+            "log_mel_l1": 0.7429541945457458,
+            "envelope_corr": 0.3737381563179689,
+            "waveform_mae": 0.08125072717666626,
+            "bit_exact_wav": false,
+            "codec_match_pct": 10.66666692495346,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, you see, pipeline parallelism in large multimodal transformers means that the model is divided into smaller parts. When these parts are served across two ",
+          "cand_text_preview": "Well, you see, pipeline parallelism in large multimodal transformers means that the model is divided into smaller parts. When these parts are served across two "
+        },
+        "img_urban_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.7381488759520156,
+            "ppl_cand": 1.7381488759520156,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 60.41666865348816,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 3.0259559284801827,
+            "mcd_unaligned_db": 7.2155938148498535,
+            "log_mel_cosine": 0.9964175224304199,
+            "log_mel_psnr_db": 25.173272965998763,
+            "log_mel_l1": 0.5886013507843018,
+            "envelope_corr": 0.45641506477011007,
+            "waveform_mae": 0.07678192853927612,
+            "bit_exact_wav": false,
+            "codec_match_pct": 15.666666626930237,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "The waterfront skyline in this image shows a row of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, but some windows are lit ",
+          "cand_text_preview": "The waterfront skyline in this image shows a row of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, with some illuminated win"
+        },
+        "aud_short_5s_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.5975058076408686,
+            "ppl_cand": 1.5975058076408686,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 12.5,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 6.882846400002906,
+            "mcd_unaligned_db": 10.56488037109375,
+            "log_mel_cosine": 0.9814726710319519,
+            "log_mel_psnr_db": 18.39386895785776,
+            "log_mel_l1": 1.3692212104797363,
+            "envelope_corr": 0.17445626350516263,
+            "waveform_mae": 0.0733361542224884,
+            "bit_exact_wav": false,
+            "codec_match_pct": 5.666666850447655,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, it's hard to give a really detailed description just from a 5 - second clip. But generally, if it's a simple melody, the rhythm might be steady and regula",
+          "cand_text_preview": "Well, it's hard to really describe the acoustic rhythm, pitch contour, and cadence just from a 5 - second audio clip. But generally, if it's a simple melody, th"
+        }
+      }
+    },
+    "ziptc_only": {
+      "text_summary": {
+        "top1_agreement_pct": 97.22222089767456,
+        "top64_kl_mean": 0.002723159152083099,
+        "top64_kl_p99": 0.021968519315123558,
+        "logit_rel_l2": 0.02400469474354029,
+        "ppl_ref": 1.6911334282454717,
+        "ppl_cand": 1.693444910575547,
+        "delta_ppl": 0.0023114823300754614,
+        "greedy_token_match_pct": 67.36111243565877,
+        "bit_exact_logits": false
+      },
+      "audio_summary": {
+        "mcd_db": 4.293570049138965,
+        "log_mel_cosine": 0.9917602141698202,
+        "log_mel_psnr_db": 21.964882936016096,
+        "log_mel_l1": 0.8562249541282654,
+        "envelope_corr": 0.38468551100023246,
+        "codec_match_pct": 9.111110990246138
+      },
+      "per_prompt": {
+        "text_decode_01": {
+          "text": {
+            "top1_agreement_pct": 95.83333134651184,
+            "top64_kl_mean": 0.0025675520300865173,
+            "top64_kl_p95": 0.006642735097557306,
+            "top64_kl_p99": 0.009995619766414165,
+            "top64_kl_max": 0.01069782953709364,
+            "logit_rel_l2": 0.02398111369042811,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.7377456011435308,
+            "ppl_cand": 1.7343734868051646,
+            "delta_ppl": -0.003372114338366261,
+            "n_positions": 48,
+            "greedy_token_match_pct": 50.0,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 3.473710611306473,
+            "mcd_unaligned_db": 8.125612258911133,
+            "log_mel_cosine": 0.9952154159545898,
+            "log_mel_psnr_db": 23.552122042918796,
+            "log_mel_l1": 0.6665654182434082,
+            "envelope_corr": 0.5097232171528243,
+            "waveform_mae": 0.07797729223966599,
+            "bit_exact_wav": false,
+            "codec_match_pct": 17.666666209697723,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, you see, pipeline parallelism in large multimodal transformers means that the model is divided into smaller parts. When these parts are served across two ",
+          "cand_text_preview": "Well, you see, pipeline parallelism in large multimodal transformers means that the model is divided into smaller parts. When you have two GPUs, each GPU can wo"
+        },
+        "img_urban_01": {
+          "text": {
+            "top1_agreement_pct": 95.83333134651184,
+            "top64_kl_mean": 0.004084405954927206,
+            "top64_kl_p95": 0.015289150178432465,
+            "top64_kl_p99": 0.021968519315123558,
+            "top64_kl_max": 0.02245236001908779,
+            "logit_rel_l2": 0.02713409633536528,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.7381488759520156,
+            "ppl_cand": 1.7540468255639197,
+            "delta_ppl": 0.01589794961190405,
+            "n_positions": 48,
+            "greedy_token_match_pct": 79.16666865348816,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 4.337251057755074,
+            "mcd_unaligned_db": 8.6563081741333,
+            "log_mel_cosine": 0.9939398169517517,
+            "log_mel_psnr_db": 22.805584452874363,
+            "log_mel_l1": 0.7888661026954651,
+            "envelope_corr": 0.37939603574533637,
+            "waveform_mae": 0.08864492923021317,
+            "bit_exact_wav": false,
+            "codec_match_pct": 6.333333253860474,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "The waterfront skyline in this image shows a row of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, but some windows are lit ",
+          "cand_text_preview": "The waterfront skyline in this image shows a series of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, but some windows are l"
+        },
+        "aud_short_5s_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0015175194712355733,
+            "top64_kl_p95": 0.004370068199932575,
+            "top64_kl_p99": 0.00524135259911418,
+            "top64_kl_max": 0.005917663220316172,
+            "logit_rel_l2": 0.020898874204827465,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.5975058076408686,
+            "ppl_cand": 1.5919144193575572,
+            "delta_ppl": -0.005591388283311405,
+            "n_positions": 48,
+            "greedy_token_match_pct": 72.91666865348816,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 5.069748478355347,
+            "mcd_unaligned_db": 11.03768253326416,
+            "log_mel_cosine": 0.9861254096031189,
+            "log_mel_psnr_db": 19.53694231225513,
+            "log_mel_l1": 1.1132433414459229,
+            "envelope_corr": 0.26493728010253664,
+            "waveform_mae": 0.07391621172428131,
+            "bit_exact_wav": false,
+            "codec_match_pct": 3.333333507180214,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, it's hard to give a really detailed description just from a 5 - second clip. But generally, if it's a simple melody, the rhythm might be steady and regula",
+          "cand_text_preview": "Well, it's hard to give a really detailed description just from a 5 - second clip. But generally, if it's a simple melody, the rhythm might be steady, like a re"
+        }
+      }
+    },
+    "zipomni": {
+      "text_summary": {
+        "top1_agreement_pct": 97.22222089767456,
+        "top64_kl_mean": 0.002723159152083099,
+        "top64_kl_p99": 0.021968519315123558,
+        "logit_rel_l2": 0.02400469474354029,
+        "ppl_ref": 1.6911334282454717,
+        "ppl_cand": 1.693444910575547,
+        "delta_ppl": 0.0023114823300754614,
+        "greedy_token_match_pct": 67.36111243565877,
+        "bit_exact_logits": false
+      },
+      "audio_summary": {
+        "mcd_db": 4.293570049138965,
+        "log_mel_cosine": 0.9917602141698202,
+        "log_mel_psnr_db": 21.964882936016096,
+        "log_mel_l1": 0.8562249541282654,
+        "envelope_corr": 0.38468551100023246,
+        "codec_match_pct": 9.111110990246138
+      },
+      "per_prompt": {
+        "text_decode_01": {
+          "text": {
+            "top1_agreement_pct": 95.83333134651184,
+            "top64_kl_mean": 0.0025675520300865173,
+            "top64_kl_p95": 0.006642735097557306,
+            "top64_kl_p99": 0.009995619766414165,
+            "top64_kl_max": 0.01069782953709364,
+            "logit_rel_l2": 0.02398111369042811,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.7377456011435308,
+            "ppl_cand": 1.7343734868051646,
+            "delta_ppl": -0.003372114338366261,
+            "n_positions": 48,
+            "greedy_token_match_pct": 50.0,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 3.473710611306473,
+            "mcd_unaligned_db": 8.125612258911133,
+            "log_mel_cosine": 0.9952154159545898,
+            "log_mel_psnr_db": 23.552122042918796,
+            "log_mel_l1": 0.6665654182434082,
+            "envelope_corr": 0.5097232171528243,
+            "waveform_mae": 0.07797729223966599,
+            "bit_exact_wav": false,
+            "codec_match_pct": 17.666666209697723,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, you see, pipeline parallelism in large multimodal transformers means that the model is divided into smaller parts. When these parts are served across two ",
+          "cand_text_preview": "Well, you see, pipeline parallelism in large multimodal transformers means that the model is divided into smaller parts. When you have two GPUs, each GPU can wo"
+        },
+        "img_urban_01": {
+          "text": {
+            "top1_agreement_pct": 95.83333134651184,
+            "top64_kl_mean": 0.004084405954927206,
+            "top64_kl_p95": 0.015289150178432465,
+            "top64_kl_p99": 0.021968519315123558,
+            "top64_kl_max": 0.02245236001908779,
+            "logit_rel_l2": 0.02713409633536528,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.7381488759520156,
+            "ppl_cand": 1.7540468255639197,
+            "delta_ppl": 0.01589794961190405,
+            "n_positions": 48,
+            "greedy_token_match_pct": 79.16666865348816,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 4.337251057755074,
+            "mcd_unaligned_db": 8.6563081741333,
+            "log_mel_cosine": 0.9939398169517517,
+            "log_mel_psnr_db": 22.805584452874363,
+            "log_mel_l1": 0.7888661026954651,
+            "envelope_corr": 0.37939603574533637,
+            "waveform_mae": 0.08864492923021317,
+            "bit_exact_wav": false,
+            "codec_match_pct": 6.333333253860474,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "The waterfront skyline in this image shows a row of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, but some windows are lit ",
+          "cand_text_preview": "The waterfront skyline in this image shows a series of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, but some windows are l"
+        },
+        "aud_short_5s_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0015175194712355733,
+            "top64_kl_p95": 0.004370068199932575,
+            "top64_kl_p99": 0.00524135259911418,
+            "top64_kl_max": 0.005917663220316172,
+            "logit_rel_l2": 0.020898874204827465,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.5975058076408686,
+            "ppl_cand": 1.5919144193575572,
+            "delta_ppl": -0.005591388283311405,
+            "n_positions": 48,
+            "greedy_token_match_pct": 72.91666865348816,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 5.069748478355347,
+            "mcd_unaligned_db": 11.03768253326416,
+            "log_mel_cosine": 0.9861254096031189,
+            "log_mel_psnr_db": 19.53694231225513,
+            "log_mel_l1": 1.1132433414459229,
+            "envelope_corr": 0.26493728010253664,
+            "waveform_mae": 0.07391621172428131,
+            "bit_exact_wav": false,
+            "codec_match_pct": 3.333333507180214,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, it's hard to give a really detailed description just from a 5 - second clip. But generally, if it's a simple melody, the rhythm might be steady and regula",
+          "cand_text_preview": "Well, it's hard to give a really detailed description just from a 5 - second clip. But generally, if it's a simple melody, the rhythm might be steady, like a re"
+        }
+      }
+    }
+  }
+}

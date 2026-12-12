@@ -1,0 +1,191 @@
+\section{Evaluation}
+\label{sec:eval}
+
+We evaluate \sys{} across five omni-modal checkpoints spanning four architectural paradigms on our dual-RTX~4090 server (SM89, $2\times 24$~GB GDDR6X, 450~W board limit, PCIe Gen4 $\times$16, \texttt{P2P=False}, PyTorch~2.14.1/CUDA~13.0). All numbers are directly measured from verified JSON logs in \code{results/}; no hardware clock locks or root privileges are used anywhere.
+
+\subsection{Experimental Setup and Baselines}
+\label{sec:eval-setup}
+
+\paragraph{Models and Workloads.}
+We evaluate: (1)~\textbf{Qwen2.5-Omni-3B} (5.54B, dense Thinker--Talker--DiT--BigVGAN), (2)~\textbf{Qwen2.5-Omni-7B} (10.73B, flagship dense Thinker--Talker--DiT--BigVGAN), (3)~\textbf{Qwen3-Omni-30B-A3B} (35.26B, 128-expert MoE Thinker + MoE Talker + Causal ConvNet, \QwenThreeBFSize~GiB BF16 $\to$ OOM on 2$\times$RTX~4090 in BF16), (4)~\textbf{Wan2.1-T2V-1.3B} (native 480$\times$832, 81-frame video DiT, 20-NFE), and (5)~cross-scale validation on \textbf{MiniMax-H3} (37.8B joint audio--video DiT, 768p/20-NFE). Inputs draw from our multimodal prompt suite (text-only, image+text, audio+text, video+audio+text, and text-to-video).
+
+\paragraph{Baselines and Ablations.}
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item \textbf{HF-BF16:} Stock monolithic BF16 sequential execution (\texttt{model.generate}).
+  \item \textbf{Disagg-BF16 (\vllmomni{}/\sglangomni{} style):} Same GIL-free multi-process \stagedag{} stage disaggregation, streaming Thinker$\to$Talker$\to$Vocoder overlap, and uniform Layer-PP, but in uncompressed BF16 over raw \texttt{P2P=False} transfers and without \zippower{}.
+  \item \textbf{\zipfloat{}-Only:} Bit-exact lossless weight compression for decode/offload only (no INT8 TC prefill/DiT).
+  \item \textbf{\ziptc{}-Only / \sys{}-NoPower:} Full \ziplinear{}/\zipmoe{}/\zipattn{} + \zipconn{} pipelining without \zippower{}.
+  \item \textbf{\sys{} (Full):} All three pillars enabled.
+\end{itemize}
+
+\subsection{Kernel, Connector, Offload, and PP Microbenchmarks}
+\label{sec:eval-micro}
+
+Table~\ref{tab:micro} summarizes the standalone kernel and runtime microbenchmarks (\code{results/kernel\_arch/kernels\_runtime\_bench.json}). On real omni shapes ($3584 \times 3584$), \ziplinear{} achieves \MicroLinearMOneSpd$\times$ decode speedup ($M=1$, Rel-L2 \MicroLinearMOneErr\%) and \MicroLinearMTwoKSpd$\times$ prefill speedup ($M=2048$, Rel-L2 \MicroLinearMTwoKErr\%) from the \emph{exact same} \MicroLinearCR$\times$ compressed weight copy (and $1.81\times$ on $18944 \times 3584$ MLP projections); \zipfloat{} achieves \MicroZFCR$\times$ compression with $0.000\%$ bit-exact error. On Qwen3-Omni-30B-A3B expert dimensions ($H=2048, I=768$), \zipmoe{} cuts expert VRAM by \MicroMoECR$\times$ with \MicroMoEDecErr\% decode / \MicroMoEPreErr\% prefill Rel-L2. For bidirectional $D=128$ attention ($S=2048$), \zipattn{} $V3\text{+++}$ reaches \MicroAttnSpd$\times$ over PyTorch SDPA (Rel-L2 \MicroAttnErr\%).
+
+Across our \texttt{P2P=False} PCIe Gen4 bus (32~MiB activation payload), naive \texttt{tensor.to(dst)} delivers \ConnNaiveGBps~GB/s. \zipconn{}'s 8-chunk pipelined pinned-host DMA reaches \ConnPipeGBps~GB/s raw, \ConnZipActGBps~GB/s effective with \zipact{} (\ConnZipActCR$\times$ wire reduction, \ConnZipActErr\% Rel-L2), and \ConnZipFloatGBps~GB/s effective with bit-exact \zipfloat{} (reaching \ExpTwoConnZipAct~GB/s effective at 64~MiB, \ExpTwoConnGain$\times$ over PyTorch \texttt{.to()}). On a 16-layer transformer stack across 2 GPUs, \texttt{ZipPPEngine} matches single-GPU BF16 bit-for-bit (\texttt{torch.equal}) under both uniform $[8,8]$ and asymmetric $[6,10]$ splits, while $M=4$ micro-batching cuts pipeline bubble from \PPMOneBubble{}\% to \PPMFourBubble{}\% (\PPSpeedup$\times$ over sequential 2-GPU). Finally, \zipoffload{} cuts PCIe offload traffic by $1.97\times$ and speeds up zero-resident layer streaming by \OffloadSpd$\times$.
+
+\begin{table}[t]
+  \centering
+  \caption{Standalone kernel and runtime microbenchmarks on 2$\times$RTX~4090 (\texttt{P2P=False}). Every primitive preserves $\le 2.1\%$ Rel-L2 (or bit-exact parity for \zipfloat{} and raw PP).}
+  \label{tab:micro}
+  \footnotesize
+  \setlength{\tabcolsep}{2.8pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    \textbf{Component} & \textbf{Regime / Config} & \textbf{Ratio} & \textbf{Speedup / BW} & \textbf{Error} \\
+    \midrule
+    \zipfloat{} & Bit-exact BF16 GEMV ($M=1$) & \MicroZFCR$\times$ & Exact & 0.000\% \\
+    \ziplinear{} & Decode W8A16 ($M=1$, $3584^2$) & \MicroLinearCR$\times$ & \MicroLinearMOneSpd$\times$ & \MicroLinearMOneErr\% \\
+    \ziplinear{} & Prefill INT8 TC ($M=2048$) & \MicroLinearCR$\times$ & \MicroLinearMTwoKSpd$\times$ & \MicroLinearMTwoKErr\% \\
+    \zipmoe{} & Qwen3-Omni ($H=2048, I=768$) & \MicroMoECR$\times$ & \MicroMoEDecMs/\MicroMoEPreMs~ms & \MicroMoEPreErr\% \\
+    \zipattn{} & Bidir $V3\text{+++}$ ($S=2048, D=128$) & 1.97$\times$ KV & \MicroAttnSpd$\times$ & \MicroAttnErr\% \\
+    \zipconn{} & Naive $\to$ Pipelined $\to$ \zipact{} & \ConnZipActCR$\times$ & \ConnNaiveGBps$\to$\ConnZipActGBps~GB/s & \ConnZipActErr\% \\
+    \texttt{ZipPPEngine} & 16L 2-GPU ($M=1 \to M=4$) & — & \PPSpeedup$\times$ & 0.000\% \\
+    \zipoffload{} & 8L 0-resident BF16 $\to$ \ziptc{} & 1.97$\times$ & \OffloadSpd$\times$ & \OffloadErr\% \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{End-to-End Multi-Model Omni Serving}
+\label{sec:eval-e2e}
+
+Table~\ref{tab:e2e} and Figure~\ref{fig:e2e_speedup} compare \sys{} against HF-BF16 and Disagg-BF16 across our full omni model suite, while Figure~\ref{fig:stage_breakdown} decomposes end-to-end latency and streaming TTFA by stage. Three takeaways stand out:
+\begin{enumerate}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item \textbf{Interactive speech TTFA and memory headroom (Qwen2.5-Omni-3B/7B):} On single-request interactive speech generation, total E2E time is gated by the small autoregressive Talker ($M=1$ Python dispatch). Even so, multi-process Stage-PP + \zipconn{} slashes Time-To-First-Audio from \QSevenHFTTFA~s to \QSevenZipTTFA~s (\QSevenZipTTFASpd$\times$ vs.\ HF-BF16, \QSevenZipTTFAVsDis$\times$ vs.\ Disagg-BF16 on 7B; \QThreeZipTTFASpd$\times$ on 3B), while \ziplinear{} cuts per-GPU peak VRAM by \QSevenZipVRAMSaveMax{}\% (\QSevenHFVRAMMax$\to$\QSevenZipVRAMMax~GiB) and reduces energy per request by \QSevenZipEnergySaveVsDis{}\% vs.\ Disagg-BF16 (\QSevenDisEnergy$\to$\QSevenZipEnergy~J).
+  \item \textbf{Breaking the 2$\times$24~GB VRAM wall (Qwen3-Omni-30B-A3B):} Stock BF16 fails immediately with \texttt{OutOfMemoryError} (\QwenThreeBFSize~GiB weights $> 48$~GiB aggregate VRAM). \sys{}'s online CPU$\to$GPU layer-by-layer \zipmoe{}/\ziplinear{} compression shrinks the checkpoint to \QwenThreeZipSize~GiB (\QThirtyZipVRAM~GiB peak across 2 GPUs, \QThirtyZipVRAMMax~GiB max/GPU), serving all 5 multimodal prompts natively without CPU offloading at \QThirtyZipTTFT~s TTFT and $0.0\%$ \texttt{SW\_Power\_Cap}.
+  \item \textbf{Compute-bound Video/AV DiT acceleration (Wan2.1 and MiniMax-H3):} On full native 480$\times$832 81-frame Wan2.1-T2V-1.3B (20-NFE), 1-GPU \sys{} accelerates E2E generation by \WanZipOneSpd$\times$ (DiT \WanZipOneDitSpd$\times$, \WanBFEtwoE$\to$\WanZipOneEtwoE~s) while cutting energy by 33.4\%. Adding 2-GPU CFG-parallelism reaches \WanZipSpd$\times$ E2E (\WanZipDitSpd$\times$ DiT, \WanZipEtwoE~s) and cuts total energy by \WanEnergySavePct{}\% (\WanBFEnergy$\to$\WanZipEnergy~J). At 37.8B scale (MiniMax-H3 768p/20-NFE), the same \ziptc{} + \zipattn{} $V3\text{+++}$ + \zippipe{} stack delivers \HThreeZipSpd$\times$ E2E speedup (\HThreeBFEtwoE$\to$\HThreeZipEtwoE~s).
+\end{enumerate}
+
+\begin{table*}[t]
+  \centering
+  \caption{End-to-end omni-modal serving across five models on 2$\times$RTX~4090. \textbf{OOM} denotes out-of-memory in BF16 without CPU offloading. For Qwen2.5-Omni, \emph{Speedup} reports TTFA speedup vs.\ HF-BF16 (E2E is Talker-bound at $B=1$); for Video/AV DiTs, \emph{Speedup} reports E2E speedup vs.\ 1-GPU BF16. VRAM reports total across active GPUs (max/GPU for 2-GPU Wan2.1/H3).}
+  \label{tab:e2e}
+  \footnotesize
+  \setlength{\tabcolsep}{4.2pt}
+  \begin{tabular}{@{}llrrrrrrrr@{}}
+    \toprule
+    \textbf{Model} & \textbf{System / Mode} & \textbf{Placement} & \textbf{TTFT (s)} & \textbf{TTFA (s)} & \textbf{E2E (s)} & \textbf{Speedup} & \textbf{VRAM (GiB)} & \textbf{Energy (J)} & \textbf{SM Clk (MHz)} \\
+    \midrule
+    \multirow{3}{*}{Qwen2.5-Omni-3B}
+      & HF-BF16 (Seq) & 1-GPU & \QThreeHFTTFT & \QThreeHFTTFA & \QThreeHFEtwoE & 1.00$\times$ & \QThreeHFVRAM & \QThreeHFEnergy & \QThreeHFClk \\
+      & Disagg-BF16 & Stage-PP (2G) & \QThreeDisTTFT & \QThreeDisTTFA & \QThreeDisEtwoE & \QThreeDisTTFASpd$\times$ & \QThreeDisVRAM & \QThreeDisEnergy & \QThreeDisClk \\
+      & \textbf{\sys{} (Full)} & Stage-PP (2G) & \textbf{\QThreeZipTTFT} & \textbf{\QThreeZipTTFA} & \textbf{\QThreeZipEtwoE} & \textbf{\QThreeZipTTFASpd$\times$} & \textbf{\QThreeZipVRAM} & \textbf{\QThreeZipEnergy} & \textbf{\QThreeZipClk} \\
+    \midrule
+    \multirow{3}{*}{Qwen2.5-Omni-7B}
+      & HF-BF16 (Seq) & 1-GPU & \QSevenHFTTFT & \QSevenHFTTFA & \QSevenHFEtwoE & 1.00$\times$ & \QSevenHFVRAM & \QSevenHFEnergy & \QSevenHFClk \\
+      & Disagg-BF16 & Stage-PP (2G) & \QSevenDisTTFT & \QSevenDisTTFA & \QSevenDisEtwoE & \QSevenDisTTFASpd$\times$ & \QSevenDisVRAM & \QSevenDisEnergy & \QSevenDisClk \\
+      & \textbf{\sys{} (Full)} & Stage-PP (2G) & \textbf{\QSevenZipTTFT} & \textbf{\QSevenZipTTFA} & \textbf{\QSevenZipEtwoE} & \textbf{\QSevenZipTTFASpd$\times$} & \textbf{\QSevenZipVRAM} & \textbf{\QSevenZipEnergy} & \textbf{\QSevenZipClk} \\
+    \midrule
+    \multirow{2}{*}{Qwen3-Omni-30B-A3B}
+      & Disagg-BF16 & 2-GPU PP & OOM & OOM & OOM & — & $>48.0$ & — & — \\
+      & \textbf{\sys{} (Full)} & Layer-PP (2G) & \textbf{\QThirtyZipTTFT} & \textbf{\QThirtyZipTTFA} & \textbf{\QThirtyZipEtwoE} & \textbf{Fits 2G} & \textbf{\QThirtyZipVRAM} & \textbf{\QThirtyZipEnergy} & \textbf{\QThirtyZipClk} \\
+    \midrule
+    \multirow{3}{*}{Wan2.1-T2V-1.3B (81f/20-NFE)}
+      & Diffusers BF16 & 1-GPU & — & — & \WanBFEtwoE & 1.00$\times$ & \WanBFVRAM & \WanBFEnergy & \WanBFClk \\
+      & \sys{} (1-GPU) & 1-GPU & — & — & \WanZipOneEtwoE & \WanZipOneSpd$\times$ & \WanZipOneVRAM & \WanZipOneEnergy & \WanZipOneClk \\
+      & \textbf{\sys{} (CFG-2G)} & CFG-PP (2G) & — & — & \textbf{\WanZipEtwoE} & \textbf{\WanZipSpd$\times$} & \textbf{\WanZipVRAM} & \textbf{\WanZipEnergy} & \textbf{\WanZipClk} \\
+    \midrule
+    \multirow{2}{*}{MiniMax-H3 (768p/20-NFE)}
+      & SGLang BF16 & 1-GPU (offload) & — & — & \HThreeBFEtwoE & 1.00$\times$ & \HThreeBFVRAM & — & — \\
+      & \textbf{\sys{} (INT8+SHM)} & 2-GPU Ring & — & — & \textbf{\HThreeZipEtwoE} & \textbf{\HThreeZipSpd$\times$} & \textbf{\HThreeZipVRAM} & — & — \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \zipfig[\linewidth]{fig3_e2e_speedup}
+    \caption{\textbf{Multi-model speedup and peak VRAM.} \sys{} delivers \HeadlineTTFARange$\times$ TTFA speedup on speech omni models and \HeadlineSpeedupRange$\times$ E2E speedup on video/AV DiTs while shrinking VRAM enough to run Qwen3-Omni-30B-A3B natively on 2$\times$RTX~4090.}
+    \label{fig:e2e_speedup}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \zipfig[\linewidth]{fig4_stage_breakdown}
+    \caption{\textbf{Stage-level latency breakdown and streaming TTFA timeline.} GIL-free multi-process Stage-PP overlaps Thinker decode with Talker and Token2Wav, slashing Qwen2.5-Omni-7B TTFA from \QSevenHFTTFA~s to \QSevenZipTTFA~s.}
+    \label{fig:stage_breakdown}
+  \end{minipage}
+\end{figure*}
+
+\subsection{Pipeline Parallelism and Anti-Throttling Evaluation}
+\label{sec:eval-power}
+
+Figure~\ref{fig:pp_scaling} evaluates \zipconn{} wire compression and 2-GPU Layer-PP scaling on the real Qwen2.5-Omni-7B Thinker (Exp~2), while Figure~\ref{fig:power_anti_throttle} evaluates \zippower{} on concurrent mixed-modality serving on Qwen2.5-Omni-7B (Exp~3) alongside our hardware characterization (Exp~P2--P4).
+
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item \textbf{Compressed \texttt{P2P=False} transport and Layer-PP scaling (Exp~2):} On 64~MiB activation payloads, \zipconn{} + \zipact{} sustains \ExpTwoConnZipAct~GB/s effective bandwidth versus \ExpTwoConnTo~GB/s for PyTorch \texttt{.to()} (\ExpTwoConnGain$\times$) and \ExpTwoConnNaive~GB/s for naive CPU bounce. Across $B \in \{1,2,4,8\}$ and $S \in \{1024..8192\}$ on Qwen2.5-Omni-7B Thinker, 2-GPU \sys{} Layer-PP reaches \ExpTwoPPZipTokS~kTok/s at $B=4, S=4096$ (\ExpTwoPPSpdOneG$\times$ over 1-GPU BF16 at \ExpTwoPPBFOneG~kTok/s and \ExpTwoPPSpdTwoG$\times$ over 2-GPU Uniform PP BF16 at \ExpTwoPPBFTwoG~kTok/s), and sustains \ExpTwoPPLongTokS~kTok/s at $B=8, S=8192$ ($65{,}536$ tokens, $<6.0$~GiB/GPU) where 1-GPU BF16 OOMs.
+  \item \textbf{Concurrent mixed-modality serving with \zippower{} (Exp~3 \& P2):} Under concurrent Qwen2.5-Omni-7B prefill/encoder (\hipwr{}) and decode/Talker (\lopwr{}) arrivals (Exp~3), BF16 FIFO drives \texttt{SW\_Power\_Cap} to \ExpThreeBFCap{}\% (\ExpThreeBFClk~MHz), inflating P99 decode ITL to \ExpThreeBFITL~ms and drawing \ExpThreeBFEnergy~J/req. Enabling \zippower{} on BF16 alone lifts clocks to \ExpThreeBFZPClk~MHz and cuts P99 ITL $12.4\times$. Combining \ziptc{} + \zippower{} eliminates power-cap throttling completely (\ExpThreeZipCap{}\% \texttt{SW\_Power\_Cap}), holds full \ExpThreeZipClk~MHz boost (\ExpThreeClkGain~MHz), slashes P99 decode ITL by \ExpThreeITLRed$\times$ (to \ExpThreeZipITL~ms), and cuts energy per request by \ExpThreeEnergySavePct{}\% (to \ExpThreeZipEnergy~J/req). Micro-kernel sweeps across four omni mixes (Exp~P2) confirm that sub-PMU 4--8~ms quanta collapse \texttt{SW\_Power\_Cap} from \PwrBatchCapPct{}\% to \PwrInterleaveCapPct{}\% (\PwrInterleaveClkGain~MHz, \PwrInterleaveLatRed$\times$ lower P99 ITL).
+  \item \textbf{Frequency-balanced asymmetric PP and roofline fit (Exp~P3--P4):} Under sustained dual-GPU load with silicon binning skew (\PwrClockSkewMHz~MHz) and asymmetric stage overhead (encoders/LM head), Eq.~\eqref{eq:fbpp} automatically discovers the balanced partition, cutting pipeline bubble from \PPUniformBubble{}\% to \PPBalancedBubble{}\% and boosting 2-GPU PP throughput by \PPBalancedGain{}\% over uniform $L/2:L/2$ splitting. Our closed-form power-aware roofline (Eq.~\eqref{eq:clock}) fits the RTX~4090 PMU response ($\tau_{\text{PMU}} = \PwrTauPMU$~ms) with $R^2 = \RooflineRSq$ and predicts held-out unseen workload mixes with MAPE $= \RooflineMAPE\%$.
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \zipfig[\linewidth]{fig5_pp_scaling}
+    \caption{\textbf{Pipeline parallelism scaling and \zipconn{} bandwidth (Exp~2).} \zipconn{} + \zipact{} reaches \ExpTwoConnZipAct~GB/s eff.\ on \texttt{P2P=False} PCIe Gen4, while 2-GPU \sys{} Layer-PP delivers \ExpTwoPPSpdOneG$\times$ over 1-GPU BF16 and \ExpTwoPPSpdTwoG$\times$ over 2-GPU BF16 PP.}
+    \label{fig:pp_scaling}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \zipfig[\linewidth]{fig6_power_antithrottle}
+    \caption{\textbf{\zippower{} concurrent omni serving (Exp~3, 20~Hz NVML).} Sub-PMU interleaving eliminates \texttt{SW\_Power\_Cap} (\ExpThreeBFCap{}\%$\to$\ExpThreeZipCap{}\%), holds full \ExpThreeZipClk~MHz boost, cuts P99 ITL \ExpThreeITLRed$\times$, and saves \ExpThreeEnergySavePct{}\% energy/req.}
+    \label{fig:power_anti_throttle}
+  \end{minipage}
+\end{figure*}
+
+\subsection{End-to-End Multimodal Fidelity and Ablation Waterfall}
+\label{sec:eval-fidelity}
+
+Because omni models couple autoregressive language, speech synthesis, and visual diffusion, we audit fidelity across \emph{all three output modalities} against exact BF16 references (Table~\ref{tab:fidelity}, Figure~\ref{fig:fidelity}):
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item \textbf{Text (Exp~4):} \zipfloat{}-Only achieves \textbf{100.00\% bit-exact} logits ($\text{KL} = 0.0000$, \texttt{torch.equal = True}) across multimodal prompts on both Qwen2.5-Omni-3B and 7B. Full \sys{} achieves mean Top-1 agreement of \FidTextTopOne{}\% (\QThreeTopOne{}\% on 3B, \QSevenTopOne{}\% on 7B, \QThirtyTopOne{}\% on 128-expert Qwen3-Omni-30B-A3B vs.\ exact layer-streamed BF16) with mean Top-64 KL divergence of \FidTextKL{}.
+  \item \textbf{Speech Audio (Exp~4):} Evaluated via Kubichek DTW-aligned Mel-Cepstral Distortion and log-Mel cosine similarity against BF16 waveforms, \sys{} achieves mean log-Mel cosine \FidAudioMelCos{} and MCD \FidAudioMCDRange~dB (\QSevenMCD~dB on 7B, well below the 5~dB studio-quality threshold).
+  \item \textbf{Video DiT:} On native 81-frame Wan2.1-T2V-1.3B (20-NFE), \sys{} achieves \FidWanPSNR~dB PSNR / \FidWanSSIM{} SSIM (and \FidHThreePSNR~dB / \FidHThreeSSIM{} SSIM on 768p MiniMax-H3, outperforming SageAttention and aggressive Cache-DiT at higher speedups).
+\end{itemize}
+
+Finally, Figure~\ref{fig:ablation} isolates each pillar's contribution on Qwen2.5-Omni-7B (Exp~5). On end-to-end streaming omni serving (panel~a), moving from HF-BF16 $\to$ Disagg-BF16 $\to$ +\zipfloat{} $\to$ +\ziptc{} $\to$ +\zipconn{} $\to$ +\zippower{} slashes TTFA from \ExpFiveTTFAHF~s to \ExpFiveTTFAZip~s (\ExpFiveTTFAGain$\times$) while halving per-GPU VRAM ($22.0 \to 11.1$~GiB). On batched Thinker Layer-PP prefill ($B=4, S=2048$, panel~b), 2-GPU BF16 PP lifts throughput from \ExpFivePPBFOneG{} to \ExpFivePPBFTwoG~kTok/s ($1.69\times$), \zipfloat{}-Only drops to \ExpFivePPZF~kTok/s (confirming Wall~1's lossless decompression overhead in compute-bound phases), and \ziptc{} + \zipact{} surges to \ExpFivePPZip~kTok/s (\ExpFivePPSpd$\times$) while cutting energy by \ExpFivePPEnergySave{}\% and peak VRAM/GPU by 79.7\% ($17.8 \to 3.6$~GiB).
+
+\begin{table}[t]
+  \centering
+  \caption{End-to-end multimodal fidelity vs.\ exact BF16 reference across text, speech audio, and video modalities.}
+  \label{tab:fidelity}
+  \footnotesize
+  \setlength{\tabcolsep}{2.8pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    \textbf{Model} & \textbf{Modality} & \textbf{Primary Metric} & \textbf{Secondary Metric} & \textbf{Mode} \\
+    \midrule
+    Qwen2.5-Omni-3B/7B & Text & Top-1 100.00\% & KL 0.0000 (Exact) & \zipfloat{} \\
+    Qwen2.5-Omni-3B & Text & Top-1 \QThreeTopOne\% & KL \QThreeKL & \sys{} \\
+    Qwen2.5-Omni-3B & Speech & Mel-Cos \QThreeMelCos & MCD \QThreeMCD~dB & \sys{} \\
+    Qwen2.5-Omni-7B & Text & Top-1 \QSevenTopOne\% & KL \QSevenKL & \sys{} \\
+    Qwen2.5-Omni-7B & Speech & Mel-Cos \QSevenMelCos & MCD \QSevenMCD~dB & \sys{} \\
+    Qwen3-Omni-30B-A3B & Text & Top-1 \QThirtyTopOne\% & KL \QThirtyKL & \sys{} \\
+    Wan2.1-T2V-1.3B & Video & PSNR \FidWanPSNR~dB & SSIM \FidWanSSIM & \sys{} \\
+    MiniMax-H3 (768p) & Video+Audio & PSNR \FidHThreePSNR~dB & SSIM \FidHThreeSSIM & \sys{} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \zipfig[\linewidth]{fig7_fidelity}
+    \caption{\textbf{Cross-modality fidelity (Exp~4, Wan2.1, H3).} \sys{} delivers 100\% bit-exact \zipfloat{} and near-lossless accuracy across text logits, speech log-Mel spectrograms/MCD, and video diffusion frames.}
+    \label{fig:fidelity}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \zipfig[\linewidth]{fig8_ablation}
+    \caption{\textbf{Incremental ablation waterfall on Qwen2.5-Omni-7B (Exp~5).} (a)~Interactive TTFA speedup and VRAM reduction across the 6-rung stack. (b)~Batched Thinker Layer-PP prefill throughput and energy waterfall confirming Wall~1 (\zipfloat{} vs.\ \ziptc{}).}
+    \label{fig:ablation}
+  \end{minipage}
+\end{figure*}

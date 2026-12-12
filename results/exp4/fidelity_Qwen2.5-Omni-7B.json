@@ -1,0 +1,551 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T04:18:17+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "benchmarks/exp4_fidelity.py",
+      "--model",
+      "Qwen2.5-Omni-7B",
+      "--modes",
+      "bf16,zipfloat_only,ziptc_only,zipomni",
+      "--placement",
+      "single",
+      "--max-new",
+      "48",
+      "--talker-max",
+      "300"
+    ],
+    "git_rev": "uncommitted",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "experiment": "exp4_fidelity",
+  "model": "Qwen2.5-Omni-7B",
+  "placement": "single",
+  "prompt_ids": [
+    "text_decode_01",
+    "img_urban_01",
+    "aud_short_5s_01"
+  ],
+  "modes": {
+    "bf16": {
+      "text_summary": {
+        "top1_agreement_pct": 100.0,
+        "top64_kl_mean": 0.0,
+        "top64_kl_p99": 0.0,
+        "logit_rel_l2": 0.0,
+        "ppl_ref": 1.6490739040172697,
+        "ppl_cand": 1.6490739040172697,
+        "delta_ppl": 0.0,
+        "greedy_token_match_pct": 100.0,
+        "bit_exact_logits": true
+      },
+      "audio_summary": {
+        "mcd_db": 6.1418514482070696e-06,
+        "log_mel_cosine": 0.9999998410542806,
+        "log_mel_psnr_db": 100.0,
+        "log_mel_l1": 0.0,
+        "envelope_corr": 1.0000001091551496,
+        "codec_match_pct": 100.0
+      },
+      "per_prompt": {
+        "text_decode_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.5999182809108377,
+            "ppl_cand": 1.5999182809108377,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 6.1418514482070696e-06,
+            "mcd_unaligned_db": 4.3429445213405415e-06,
+            "log_mel_cosine": 0.9999998211860657,
+            "log_mel_psnr_db": 100.0,
+            "log_mel_l1": 0.0,
+            "envelope_corr": 1.0000002091917346,
+            "waveform_mae": 0.0,
+            "bit_exact_wav": true,
+            "codec_match_pct": 100.0,
+            "codec_exact_seq": true
+          },
+          "ref_text_preview": "Well, you see, pipeline parallelism divides the work among multiple GPUs. Each GPU handles a part of the computation. So, it doesn't have to do all the heavy li",
+          "cand_text_preview": "Well, you see, pipeline parallelism divides the work among multiple GPUs. Each GPU handles a part of the computation. So, it doesn't have to do all the heavy li"
+        },
+        "img_urban_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.5313106558496037,
+            "ppl_cand": 1.5313106558496037,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 6.1418514482070696e-06,
+            "mcd_unaligned_db": 4.3429445213405415e-06,
+            "log_mel_cosine": 0.9999997019767761,
+            "log_mel_psnr_db": 100.0,
+            "log_mel_l1": 0.0,
+            "envelope_corr": 1.0000001121596314,
+            "waveform_mae": 0.0,
+            "bit_exact_wav": true,
+            "codec_match_pct": 100.0,
+            "codec_exact_seq": true
+          },
+          "ref_text_preview": "The waterfront skyline has several tall buildings. They're all lit up with yellow lights, and they're different heights. Some are really tall and some are short",
+          "cand_text_preview": "The waterfront skyline has several tall buildings. They're all lit up with yellow lights, and they're different heights. Some are really tall and some are short"
+        },
+        "aud_short_5s_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.8159927752913678,
+            "ppl_cand": 1.8159927752913678,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 6.1418514482070696e-06,
+            "mcd_unaligned_db": 4.3429445213405415e-06,
+            "log_mel_cosine": 1.0,
+            "log_mel_psnr_db": 100.0,
+            "log_mel_l1": 0.0,
+            "envelope_corr": 1.0000000061140826,
+            "waveform_mae": 0.0,
+            "bit_exact_wav": true,
+            "codec_match_pct": 100.0,
+            "codec_exact_seq": true
+          },
+          "ref_text_preview": "Well, um, it's a bit hard to describe the rhythm and cadence just from this short clip. But the pitch contour seems to be relatively high, like it's mostly in t",
+          "cand_text_preview": "Well, um, it's a bit hard to describe the rhythm and cadence just from this short clip. But the pitch contour seems to be relatively high, like it's mostly in t"
+        }
+      }
+    },
+    "zipfloat_only": {
+      "text_summary": {
+        "top1_agreement_pct": 100.0,
+        "top64_kl_mean": 0.0,
+        "top64_kl_p99": 0.0,
+        "logit_rel_l2": 0.0,
+        "ppl_ref": 1.6490739040172697,
+        "ppl_cand": 1.6490739040172697,
+        "delta_ppl": 0.0,
+        "greedy_token_match_pct": 60.416667411724724,
+        "bit_exact_logits": true
+      },
+      "audio_summary": {
+        "mcd_db": 4.381565103742268,
+        "log_mel_cosine": 0.9926527937253317,
+        "log_mel_psnr_db": 29.908568795907687,
+        "log_mel_l1": 0.8193381590147814,
+        "envelope_corr": 0.5298404380448364,
+        "codec_match_pct": 39.99999985098839
+      },
+      "per_prompt": {
+        "text_decode_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.5999182809108377,
+            "ppl_cand": 1.5999182809108377,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 0.0564381387946833,
+            "mcd_unaligned_db": 0.05643801763653755,
+            "log_mel_cosine": 0.9999902248382568,
+            "log_mel_psnr_db": 50.67455120199269,
+            "log_mel_l1": 0.01131366565823555,
+            "envelope_corr": 0.999822672289558,
+            "waveform_mae": 0.00620332732796669,
+            "bit_exact_wav": false,
+            "codec_match_pct": 99.6666669845581,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, you see, pipeline parallelism divides the work among multiple GPUs. Each GPU handles a part of the computation. So, it doesn't have to do all the heavy li",
+          "cand_text_preview": "Well, you see, pipeline parallelism divides the work among multiple GPUs. Each GPU handles a part of the computation. So, it doesn't have to do all the heavy li"
+        },
+        "img_urban_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.5313106558496037,
+            "ppl_cand": 1.5313106558496037,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 72.91666865348816,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 6.790799254139537,
+            "mcd_unaligned_db": 11.454061508178711,
+            "log_mel_cosine": 0.9831447601318359,
+            "log_mel_psnr_db": 17.51254158162245,
+            "log_mel_l1": 1.4384123086929321,
+            "envelope_corr": -0.27375079586757495,
+            "waveform_mae": 0.08263320475816727,
+            "bit_exact_wav": false,
+            "codec_match_pct": 12.999999523162842,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "The waterfront skyline has several tall buildings. They're all lit up with yellow lights, and they're different heights. Some are really tall and some are short",
+          "cand_text_preview": "The waterfront skyline has several tall buildings. They're all lit up with yellow lights, and they're different heights. Some are really tall and some are short"
+        },
+        "aud_short_5s_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.8159927752913678,
+            "ppl_cand": 1.8159927752913678,
+            "delta_ppl": 0.0,
+            "n_positions": 48,
+            "greedy_token_match_pct": 8.33333358168602,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 6.297457918292585,
+            "mcd_unaligned_db": 6.297457218170166,
+            "log_mel_cosine": 0.9948233962059021,
+            "log_mel_psnr_db": 21.538613604107923,
+            "log_mel_l1": 1.0082885026931763,
+            "envelope_corr": 0.8634494377125261,
+            "waveform_mae": 0.11677951365709305,
+            "bit_exact_wav": false,
+            "codec_match_pct": 7.333333045244217,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, um, it's a bit hard to describe the rhythm and cadence just from this short clip. But the pitch contour seems to be relatively high, like it's mostly in t",
+          "cand_text_preview": "Well, um, I'm not sure I can really describe the acoustic rhythm, pitch contour, and cadence just from listening to this short clip. I need more information or "
+        }
+      }
+    },
+    "ziptc_only": {
+      "text_summary": {
+        "top1_agreement_pct": 99.30555621782939,
+        "top64_kl_mean": 0.0019209033343940973,
+        "top64_kl_p99": 0.015134057030081749,
+        "logit_rel_l2": 0.031178327594406124,
+        "ppl_ref": 1.6490739040172697,
+        "ppl_cand": 1.6500603145804167,
+        "delta_ppl": 0.0009864105631468185,
+        "greedy_token_match_pct": 59.027778108914696,
+        "bit_exact_logits": false
+      },
+      "audio_summary": {
+        "mcd_db": 3.731144912740756,
+        "log_mel_cosine": 0.9925199945767721,
+        "log_mel_psnr_db": 27.420574064276625,
+        "log_mel_l1": 0.709782212972641,
+        "envelope_corr": 0.6919863752944764,
+        "codec_match_pct": 41.33333365122477
+      },
+      "per_prompt": {
+        "text_decode_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0013497265754267573,
+            "top64_kl_p95": 0.0035940445959568024,
+            "top64_kl_p99": 0.00608977023512125,
+            "top64_kl_max": 0.0070626260712742805,
+            "logit_rel_l2": 0.024497249023782666,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.5999182809108377,
+            "ppl_cand": 1.5929751654383977,
+            "delta_ppl": -0.006943115472439976,
+            "n_positions": 48,
+            "greedy_token_match_pct": 68.75,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 0.1740865125781358,
+            "mcd_unaligned_db": 0.17408651113510132,
+            "log_mel_cosine": 0.9999358654022217,
+            "log_mel_psnr_db": 42.46748280042324,
+            "log_mel_l1": 0.036898285150527954,
+            "envelope_corr": 0.9982444661175633,
+            "waveform_mae": 0.02109655737876892,
+            "bit_exact_wav": false,
+            "codec_match_pct": 98.66666793823242,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, you see, pipeline parallelism divides the work among multiple GPUs. Each GPU handles a part of the computation. So, it doesn't have to do all the heavy li",
+          "cand_text_preview": "Well, you see, pipeline parallelism divides the work among multiple GPUs. Each GPU handles a part of the computation. So, it doesn't have to hold all the data i"
+        },
+        "img_urban_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.002677326323464513,
+            "top64_kl_p95": 0.009147517383098602,
+            "top64_kl_p99": 0.015134057030081749,
+            "top64_kl_max": 0.015828588977456093,
+            "logit_rel_l2": 0.03882957387464657,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.5313106558496037,
+            "ppl_cand": 1.5437004218410029,
+            "delta_ppl": 0.012389765991399182,
+            "n_positions": 48,
+            "greedy_token_match_pct": 72.91666865348816,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 7.222383141180585,
+            "mcd_unaligned_db": 11.874734878540039,
+            "log_mel_cosine": 0.9868097305297852,
+            "log_mel_psnr_db": 18.970757976440474,
+            "log_mel_l1": 1.1916942596435547,
+            "envelope_corr": 0.21194433487727873,
+            "waveform_mae": 0.09407080709934235,
+            "bit_exact_wav": false,
+            "codec_match_pct": 12.333333492279053,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "The waterfront skyline has several tall buildings. They're all lit up with yellow lights, and they're different heights. Some are really tall and some are short",
+          "cand_text_preview": "The waterfront skyline has several tall buildings. They're all lit up with yellow lights, and they're different heights. Some are really tall and some are short"
+        },
+        "aud_short_5s_01": {
+          "text": {
+            "top1_agreement_pct": 97.91666865348816,
+            "top64_kl_mean": 0.0017356571042910218,
+            "top64_kl_p95": 0.0053526293486356735,
+            "top64_kl_p99": 0.009542133659124374,
+            "top64_kl_max": 0.012256472371518612,
+            "logit_rel_l2": 0.030208159884789126,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.8159927752913678,
+            "ppl_cand": 1.813505356461849,
+            "delta_ppl": -0.0024874188295187505,
+            "n_positions": 48,
+            "greedy_token_match_pct": 35.41666567325592,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 3.796965084463546,
+            "mcd_unaligned_db": 3.7969653606414795,
+            "log_mel_cosine": 0.9908143877983093,
+            "log_mel_psnr_db": 20.823481415966167,
+            "log_mel_l1": 0.9007540941238403,
+            "envelope_corr": 0.8657703248885873,
+            "waveform_mae": 0.13180653750896454,
+            "bit_exact_wav": false,
+            "codec_match_pct": 12.999999523162842,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, um, it's a bit hard to describe the rhythm and cadence just from this short clip. But the pitch contour seems to be relatively high, like it's mostly in t",
+          "cand_text_preview": "Well, um, it's a bit hard to describe the rhythm and pitch contour just from listening to it for 5 seconds. But it seems like there are some repetitive elements"
+        }
+      }
+    },
+    "zipomni": {
+      "text_summary": {
+        "top1_agreement_pct": 99.30555621782939,
+        "top64_kl_mean": 0.0019209033343940973,
+        "top64_kl_p99": 0.015134057030081749,
+        "logit_rel_l2": 0.031178327594406124,
+        "ppl_ref": 1.6490739040172697,
+        "ppl_cand": 1.6500603145804167,
+        "delta_ppl": 0.0009864105631468185,
+        "greedy_token_match_pct": 59.027778108914696,
+        "bit_exact_logits": false
+      },
+      "audio_summary": {
+        "mcd_db": 3.731144912740756,
+        "log_mel_cosine": 0.9925199945767721,
+        "log_mel_psnr_db": 27.420574064276625,
+        "log_mel_l1": 0.709782212972641,
+        "envelope_corr": 0.6919863752944764,
+        "codec_match_pct": 41.33333365122477
+      },
+      "per_prompt": {
+        "text_decode_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0013497265754267573,
+            "top64_kl_p95": 0.0035940445959568024,
+            "top64_kl_p99": 0.00608977023512125,
+            "top64_kl_max": 0.0070626260712742805,
+            "logit_rel_l2": 0.024497249023782666,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.5999182809108377,
+            "ppl_cand": 1.5929751654383977,
+            "delta_ppl": -0.006943115472439976,
+            "n_positions": 48,
+            "greedy_token_match_pct": 68.75,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 0.1740865125781358,
+            "mcd_unaligned_db": 0.17408651113510132,
+            "log_mel_cosine": 0.9999358654022217,
+            "log_mel_psnr_db": 42.46748280042324,
+            "log_mel_l1": 0.036898285150527954,
+            "envelope_corr": 0.9982444661175633,
+            "waveform_mae": 0.02109655737876892,
+            "bit_exact_wav": false,
+            "codec_match_pct": 98.66666793823242,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, you see, pipeline parallelism divides the work among multiple GPUs. Each GPU handles a part of the computation. So, it doesn't have to do all the heavy li",
+          "cand_text_preview": "Well, you see, pipeline parallelism divides the work among multiple GPUs. Each GPU handles a part of the computation. So, it doesn't have to hold all the data i"
+        },
+        "img_urban_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.002677326323464513,
+            "top64_kl_p95": 0.009147517383098602,
+            "top64_kl_p99": 0.015134057030081749,
+            "top64_kl_max": 0.015828588977456093,
+            "logit_rel_l2": 0.03882957387464657,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.5313106558496037,
+            "ppl_cand": 1.5437004218410029,
+            "delta_ppl": 0.012389765991399182,
+            "n_positions": 48,
+            "greedy_token_match_pct": 72.91666865348816,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 7.222383141180585,
+            "mcd_unaligned_db": 11.874734878540039,
+            "log_mel_cosine": 0.9868097305297852,
+            "log_mel_psnr_db": 18.970757976440474,
+            "log_mel_l1": 1.1916942596435547,
+            "envelope_corr": 0.21194433487727873,
+            "waveform_mae": 0.09407080709934235,
+            "bit_exact_wav": false,
+            "codec_match_pct": 12.333333492279053,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "The waterfront skyline has several tall buildings. They're all lit up with yellow lights, and they're different heights. Some are really tall and some are short",
+          "cand_text_preview": "The waterfront skyline has several tall buildings. They're all lit up with yellow lights, and they're different heights. Some are really tall and some are short"
+        },
+        "aud_short_5s_01": {
+          "text": {
+            "top1_agreement_pct": 97.91666865348816,
+            "top64_kl_mean": 0.0017356571042910218,
+            "top64_kl_p95": 0.0053526293486356735,
+            "top64_kl_p99": 0.009542133659124374,
+            "top64_kl_max": 0.012256472371518612,
+            "logit_rel_l2": 0.030208159884789126,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.8159927752913678,
+            "ppl_cand": 1.813505356461849,
+            "delta_ppl": -0.0024874188295187505,
+            "n_positions": 48,
+            "greedy_token_match_pct": 35.41666567325592,
+            "greedy_exact_match": false
+          },
+          "audio": {
+            "available": true,
+            "ref_duration_s": 6.0,
+            "cand_duration_s": 6.0,
+            "length_ratio": 1.0,
+            "mcd_db": 3.796965084463546,
+            "mcd_unaligned_db": 3.7969653606414795,
+            "log_mel_cosine": 0.9908143877983093,
+            "log_mel_psnr_db": 20.823481415966167,
+            "log_mel_l1": 0.9007540941238403,
+            "envelope_corr": 0.8657703248885873,
+            "waveform_mae": 0.13180653750896454,
+            "bit_exact_wav": false,
+            "codec_match_pct": 12.999999523162842,
+            "codec_exact_seq": false
+          },
+          "ref_text_preview": "Well, um, it's a bit hard to describe the rhythm and cadence just from this short clip. But the pitch contour seems to be relatively high, like it's mostly in t",
+          "cand_text_preview": "Well, um, it's a bit hard to describe the rhythm and pitch contour just from listening to it for 5 seconds. But it seems like there are some repetitive elements"
+        }
+      }
+    }
+  }
+}

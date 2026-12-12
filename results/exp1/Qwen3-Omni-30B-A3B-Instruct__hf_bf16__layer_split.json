@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T03:29:38+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "benchmarks/exp1_e2e_serving.py",
+      "--models",
+      "Qwen3-Omni-30B-A3B-Instruct",
+      "--modes",
+      "hf_bf16,zipomni",
+      "--placement",
+      "layer_split",
+      "--max-new",
+      "48",
+      "--talker-max",
+      "100",
+      "--save-traces"
+    ],
+    "git_rev": "uncommitted",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "baseline": "hf_bf16",
+  "model": "Qwen3-Omni-30B-A3B-Instruct",
+  "placement": "layer_split",
+  "attn_impl": "sdpa",
+  "status": "oom_on_load",
+  "error": "CUDA out of memory. Tried to allocate 768.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 433.69 MiB is free. Including non-PyTorch memory, this process has 23.08 GiB memory in use. Of the allocated memory 22.58 GiB is allocated by PyTorch, and 133.76 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+  "peak_vram_gib": [
+    22.57640838623047,
+    0.0
+  ]
+}

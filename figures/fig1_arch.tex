@@ -1,0 +1,134 @@
+% Fig. 1 -- ZipOmni system architecture and unified dual-regime execution pipeline.
+% Build:  cd figures && pdflatex fig1_arch.tex && mv fig1_arch.pdf fig1.pdf
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
+
+% Okabe--Ito colour-blind-safe palette
+\definecolor{cHigh}{HTML}{E69F00}   % HIGH_PWR (compute-bound)
+\definecolor{cLow}{HTML}{0072B2}    % LOW_PWR  (bandwidth-bound)
+\definecolor{cConn}{HTML}{009E73}   % connector / transfer
+\definecolor{cPow}{HTML}{CC79A7}    % power governor
+\definecolor{cGray}{HTML}{555555}
+
+\tikzset{
+  font=\sffamily\footnotesize,
+  >={Stealth[length=4pt]},
+  stage/.style={draw=#1!80!black, fill=#1!14, rounded corners=2pt, line width=0.6pt,
+                align=center, minimum height=10mm, inner sep=2pt},
+  sub/.style={draw=#1!70!black, fill=white, rounded corners=1.5pt, line width=0.4pt,
+              align=center, font=\sffamily\scriptsize, inner sep=1.5pt},
+  lane/.style={draw=cGray, dashed, rounded corners=4pt, line width=0.5pt, inner sep=4pt},
+  flow/.style={->, line width=0.8pt, draw=black!75},
+  ctrl/.style={->, line width=0.6pt, draw=cPow!85!black, densely dashed},
+  lbl/.style={font=\sffamily\scriptsize\itshape, text=cGray},
+}
+
+\begin{document}
+\begin{tikzpicture}[node distance=4mm]
+
+% ------------------------------------------------------------------ inputs
+\node[align=center, font=\sffamily\scriptsize] (in) {Text\\Image\\Audio\\Video};
+
+% ------------------------------------------------------------------ StageDAG (row 1)
+\node[stage=cHigh, right=4mm of in, minimum width=17mm] (enc)
+  {\textbf{Encoders}\\[-1pt]{\scriptsize Vision / Audio}\\[-1pt]{\scriptsize\texttt{ENCODER}}};
+
+\node[stage=cHigh, right=5mm of enc, minimum width=46mm, minimum height=19mm, anchor=west] (thk) {};
+\node[anchor=north, font=\sffamily\footnotesize] at (thk.north) {\textbf{Thinker} (LLM / MoE)};
+\node[sub=cHigh, anchor=south west, minimum width=14mm] (tpre) at ($(thk.south west)+(1.5mm,1.4mm)$)
+  {Prefill\\\texttt{HIGH\_PWR}};
+\node[sub=cLow, right=1.2mm of tpre, minimum width=14mm] (tdec)
+  {Decode (AR)\\\texttt{LOW\_PWR}};
+\node[sub=cGray, right=1.2mm of tdec, minimum width=12mm] (tmoe)
+  {ZipMoE\\ZipOffload};
+\node[font=\sffamily\scriptsize, anchor=north] at ($(thk.north)+(0,-3.6mm)$)
+  {Layer-PP: $[L_0 \,|\, L_1]$ on GPU0\,|\,GPU1};
+
+\node[stage=cLow, right=8mm of thk, minimum width=16mm] (tlk)
+  {\textbf{Talker}\\[-1pt]{\scriptsize AR codec LM}\\[-1pt]{\scriptsize\texttt{TALKER}}};
+
+\node[stage=cHigh, right=8mm of tlk, minimum width=22mm] (t2w)
+  {\textbf{Token2Wav DiT}\\[-1pt]{\scriptsize or Code2Wav ConvNet}\\[-1pt]{\scriptsize\texttt{DIT\_GEN}}};
+
+\node[stage=cLow, right=4mm of t2w, minimum width=13mm] (voc)
+  {\textbf{Vocoder}\\[-1pt]{\scriptsize\texttt{VOCODER}}};
+
+\node[right=3mm of voc, align=center, font=\sffamily\scriptsize] (out) {Text +\\streamed\\audio};
+
+\draw[flow] (in) -- (enc);
+\draw[flow] (enc) -- (thk.west |- enc);
+\draw[flow] (thk.east |- tlk) -- node[above=1.5pt, lbl]{hidden} (tlk);
+\draw[flow] (tlk) -- node[above=1.5pt, lbl]{codes} (t2w);
+\draw[flow] (t2w) -- (voc);
+\draw[flow] (voc) -- (out);
+
+\begin{scope}[on background layer]
+  \node[lane, fit=(enc)(thk)(tlk)(t2w)(voc), inner sep=5pt, label={[lbl, anchor=south west]north west:StageDAG: per-stage device, precision policy, power class; bounded async queues with chunked streaming hand-off}] (dag) {};
+\end{scope}
+
+% ------------------------------------------------------------------ row 2: ZipLinear dual regime
+\node[below=10mm of dag.south west, anchor=north west, xshift=2mm,
+      draw=black!70, rounded corners=2pt, fill=black!3, minimum width=83mm, minimum height=24mm] (zl) {};
+\node[anchor=north west, font=\sffamily\footnotesize] at (zl.north west) {\ \textbf{ZipLinear}: automatic dual-regime dispatch on token count $M$};
+\node[diamond, aspect=1.9, draw=black!70, fill=white, inner sep=0.5pt, font=\sffamily\scriptsize]
+  (sw) at ($(zl.west)+(11mm,-2.5mm)$) {$M \le M^{*}$?};
+\node[sub=cLow, text width=55mm, align=left, anchor=west, minimum height=6.5mm] (gemv)
+  at ($(sw.east)+(6mm,3.8mm)$)
+  {\textbf{Bandwidth regime}: W8A16 / ZipFloat fused dequant-GEMV; AR decode, Talker steps};
+\node[sub=cHigh, text width=55mm, align=left, anchor=west, minimum height=6.5mm] (tc)
+  at ($(sw.east)+(6mm,-4.4mm)$)
+  {\textbf{Compute regime}: ZipTC INT8 Tensor-Core GEMM + BF16 outlier epilogue; prefill, encoders, DiT};
+\draw[flow] (sw.north) |- node[pos=0.75, above, lbl]{yes} (gemv.west);
+\draw[flow] (sw.south) |- node[pos=0.75, below, lbl]{no} (tc.west);
+
+% ZipAttention box
+\node[right=3mm of zl.north east, anchor=north west, draw=black!70, rounded corners=2pt, fill=black!3,
+      minimum width=31mm, minimum height=24mm, align=center] (za)
+  {\textbf{ZipAttention}\\[2pt]{\scriptsize low-precision}\\[-1pt]{\scriptsize causal (Thinker/Talker)}\\[-1pt]{\scriptsize bidirectional (Enc/DiT)}};
+
+% ZipConnector box
+\node[right=3mm of za.north east, anchor=north west, draw=cConn!80!black, rounded corners=2pt, fill=cConn!10,
+      minimum width=50mm, minimum height=24mm] (zc) {};
+\node[anchor=north, font=\sffamily\footnotesize] at (zc.north) {\textbf{ZipConnector}};
+\node[sub=cConn, minimum width=9mm] (g0) at ($(zc.west)+(6.5mm,-1.5mm)$) {GPU0};
+\node[sub=cConn, minimum width=9mm] (g1) at ($(zc.east)+(-6.5mm,-1.5mm)$) {GPU1};
+\node[sub=cConn, minimum width=14mm, font=\sffamily\tiny] (shm) at ($(zc.center)+(0,-1.5mm)$) {pinned SHM\\double buffer};
+\draw[->, line width=0.6pt, cConn!70!black] (g0) -- (shm);
+\draw[->, line width=0.6pt, cConn!70!black] (shm) -- (g1);
+\node[font=\sffamily\tiny, align=center, anchor=south] at ($(zc.south)+(0,0.8mm)$)
+  {ZipPipe-SHM + ZipAct compression\\PCIe Gen4, P2P disabled};
+
+% links from DAG to ZipLinear / ZipConnector
+\draw[->, line width=0.6pt, black!60] (thk.south) -- node[right, lbl]{all linear layers of every stage} (thk.south |- zl.north);
+\draw[->, line width=0.5pt, cConn!70!black] (tlk.south) to[out=-90, in=90] (zc.north);
+
+% ------------------------------------------------------------------ row 3: ZipPower
+\node[below=5mm of zl.south west, anchor=north west, draw=cPow!85!black, rounded corners=2pt, fill=cPow!10,
+      minimum width=169mm, minimum height=13mm] (zp) {};
+\node[anchor=west, font=\sffamily\footnotesize, align=left] at ($(zp.west)+(1mm,0)$) {\textbf{ZipPower}\\\textbf{governor}};
+\node[sub=cPow, minimum width=33mm, minimum height=8mm] (nvml) at ($(zp.west)+(40mm,0)$)
+  {NVML telemetry (unprivileged)\\power, SM clock, throttle reasons};
+\node[sub=cPow, right=4mm of nvml, minimum width=40mm, minimum height=8mm] (wb)
+  {Watt-balanced interleaving\\sub-PMU-window \texttt{HIGH\_PWR}$\leftrightarrow$\texttt{LOW\_PWR}};
+\node[sub=cPow, right=4mm of wb, minimum width=36mm, minimum height=8mm] (fb)
+  {Freq-balanced PP split\\$[L_0,\dots,L_{P-1}] \propto$ sustained clock};
+\draw[->, line width=0.5pt, cPow!85!black] (nvml) -- (wb);
+\draw[->, line width=0.5pt, cPow!85!black] (wb) -- (fb);
+
+% control edges from governor back to the DAG (routed on the far right)
+\coordinate (rx) at ($(zp.east)+(2.5mm,0)$);
+\draw[ctrl] (zp.east) -- (rx) -- (rx |- dag.north) -| ($(dag.north east)+(-6mm,0)$);
+\node[lbl, align=left, anchor=west, font=\sffamily\tiny\itshape, rotate=90] at ($(rx |- zc.south)+(1.6mm,0)$) {dispatch order \& layer split};
+
+% legend
+\node[anchor=north west, font=\sffamily\scriptsize] at ($(zp.south west)+(0,-1mm)$) {%
+  \tikz\node[fill=cHigh!14, draw=cHigh!80!black, minimum width=3mm, minimum height=2mm]{}; compute-bound (\texttt{HIGH\_PWR})\quad
+  \tikz\node[fill=cLow!14, draw=cLow!80!black, minimum width=3mm, minimum height=2mm]{}; bandwidth-bound (\texttt{LOW\_PWR})\quad
+  \tikz\node[fill=cConn!10, draw=cConn!80!black, minimum width=3mm, minimum height=2mm]{}; inter-GPU transfer\quad
+  \tikz\node[fill=cPow!10, draw=cPow!85!black, minimum width=3mm, minimum height=2mm]{}; power control};
+
+\end{tikzpicture}
+\end{document}

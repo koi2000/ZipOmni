@@ -1,0 +1,717 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T03:24:20+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "benchmarks/exp1_e2e_serving.py",
+      "--models",
+      "Qwen2.5-Omni-3B,Qwen2.5-Omni-7B",
+      "--modes",
+      "disagg_bf16,zipomni",
+      "--placement",
+      "stage_pp",
+      "--mp-stage-pp",
+      "--max-new",
+      "64",
+      "--talker-max",
+      "400",
+      "--save-traces"
+    ],
+    "git_rev": "uncommitted",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "mode": "zipomni",
+  "model": "Qwen2.5-Omni-3B",
+  "placement": "stage_pp",
+  "mp_stage_pp": true,
+  "use_zipact": true,
+  "load_info": {
+    "READY1": {
+      "load_s": 4.001294622197747,
+      "load_vram_gib": 2.070157051086426,
+      "zip_report": {
+        "mode": "auto",
+        "replaced": 121,
+        "skipped": 49,
+        "raw_bytes": 708313088,
+        "zip_bytes": 360013824,
+        "compression_ratio": 1.9675,
+        "mode_counts": {
+          "auto": 121
+        },
+        "skip_reasons": {
+          "small_shape": 48,
+          "skip_name": 1
+        }
+      }
+    },
+    "READY0": {
+      "load_s": 4.860890246927738,
+      "load_vram_gib": 5.515175819396973,
+      "zip_report": {
+        "thinker": {
+          "mode": "auto",
+          "replaced": 180,
+          "skipped": 72,
+          "raw_bytes": 5473566720,
+          "zip_bytes": 2779545600,
+          "compression_ratio": 1.9692,
+          "mode_counts": {
+            "auto": 180
+          },
+          "skip_reasons": {
+            "small_shape": 72
+          }
+        },
+        "audio_encoder": {
+          "mode": "auto",
+          "replaced": 193,
+          "skipped": 0,
+          "raw_bytes": 1263534080,
+          "zip_bytes": 641638400,
+          "compression_ratio": 1.9692,
+          "mode_counts": {
+            "auto": 193
+          },
+          "skip_reasons": {}
+        },
+        "vision_encoder": {
+          "mode": "auto",
+          "replaced": 130,
+          "skipped": 96,
+          "raw_bytes": 492830720,
+          "zip_bytes": 250265600,
+          "compression_ratio": 1.9692,
+          "mode_counts": {
+            "auto": 130
+          },
+          "skip_reasons": {
+            "unaligned_shape": 96
+          }
+        },
+        "zip_attention_enabled": true
+      }
+    }
+  },
+  "status": "ok",
+  "summary": {
+    "n_ok": 5,
+    "n_total": 5,
+    "mean_e2e_s": 8.137268382310868,
+    "mean_ttft_s": 0.1875778030604124,
+    "mean_tpot_s": 0.024917390575957675,
+    "mean_ttfa_s": 1.9098560232669115,
+    "mean_rtf": 1.2164742086315528,
+    "throughput_req_per_min": 7.3734817608364125,
+    "throughput_tok_per_s": 7.86504721155884,
+    "peak_vram_max_gib": 6.573154449462891,
+    "peak_vram_sum_gib": 8.643311500549316,
+    "mean_energy_j_per_req": 1661.8279642759328,
+    "mean_sm_clock_mhz": 2587.9572306878445,
+    "mean_sw_power_cap_pct": 5.761705281659348
+  },
+  "records": [
+    {
+      "prompt_id": "text_decode_01",
+      "category": "text_only",
+      "workload_profile": "decode_heavy",
+      "status": "ok",
+      "metrics": {
+        "mode": "mp_stage_pp",
+        "placement": "stage_pp_mp",
+        "precision": "zipomni",
+        "prompt_tokens": 72,
+        "gen_tokens": 64,
+        "e2e_s": 9.60706451535225,
+        "encoder_s": 0,
+        "thinker_prefill_s": 0.03346635587513447,
+        "ttft_s": 0.039643820375204086,
+        "tpot_s": 0.024074663895936238,
+        "thinker_end_s": 1.5573162250220776,
+        "talker_start_s": 0.07134438306093216,
+        "talker_end_s": 8.01822204887867,
+        "talker_busy_s": 5.643330903723836,
+        "talker_steps": 400,
+        "vocoder_busy_s": 2.3035467620939016,
+        "ttfa_s": 1.5741853769868612,
+        "audio_s": 8.0,
+        "rtf": 1.2008830644190311,
+        "transfer_s": 0.00042789988219738007,
+        "transfer_raw_bytes": 294912,
+        "transfer_wire_bytes": 149760
+      },
+      "text_preview": "Well, first off, pipeline parallelism allows the model to process data in a more sequential way. So, instead of all the data being loaded into memory at once, it's broken down into smaller chunks. Sec",
+      "peak_vram_gib": [
+        5.5623884201049805,
+        2.3079757690429688
+      ],
+      "peak_vram_max_gib": 5.5623884201049805,
+      "peak_vram_sum_gib": 7.870364189147949,
+      "telemetry": {
+        "devices": [
+          0,
+          1
+        ],
+        "hz": 10.0,
+        "static": [
+          {
+            "gpu": 0,
+            "name": "NVIDIA GeForce RTX 4090",
+            "pci_bus_id": "00000000:01:00.0",
+            "power_limit_w": 450.0,
+            "default_power_limit_w": 450.0,
+            "max_sm_clock_mhz": 3105,
+            "max_mem_clock_mhz": 10501
+          },
+          {
+            "gpu": 1,
+            "name": "NVIDIA GeForce RTX 4090",
+            "pci_bus_id": "00000000:41:00.0",
+            "power_limit_w": 450.0,
+            "default_power_limit_w": 450.0,
+            "max_sm_clock_mhz": 3105,
+            "max_mem_clock_mhz": 10501
+          }
+        ],
+        "tokens": 0,
+        "requests": 0,
+        "gpus": {
+          "0": {
+            "n_samples": 97,
+            "duration_s": 9.628504324704409,
+            "energy_j": 670.2139230295217,
+            "energy_j_trapezoid": 670.2139230295217,
+            "energy_j_hw_counter": 375.1,
+            "mean_power_w": 69.7410618556701,
+            "peak_power_w": 108.872,
+            "mean_sm_clock_mhz": 2520.0,
+            "busy_mean_sm_clock_mhz": null,
+            "busy_mean_power_w": null,
+            "busy_fraction": 0.0,
+            "min_sm_clock_mhz": 2520,
+            "max_sm_clock_mhz": 2520,
+            "mean_mem_clock_mhz": 10251.0,
+            "mean_temp_c": 44.65979381443299,
+            "max_temp_c": 47,
+            "mean_util_gpu": 3.195876288659794,
+            "sw_power_cap_pct": 0.0,
+            "busy_sw_power_cap_pct": null,
+            "thermal_slowdown_pct": 0.0,
+            "hw_slowdown_pct": 0.0,
+            "idle_pct": 0.0
+          },
+          "1": {
+            "n_samples": 97,
+            "duration_s": 9.628504324704409,
+            "energy_j": 1198.3091373505774,
+            "energy_j_trapezoid": 1198.3091373505774,
+            "energy_j_hw_counter": 1102.152,
+            "mean_power_w": 126.45530927835053,
+            "peak_power_w": 424.345,
+            "mean_sm_clock_mhz": 2564.381443298969,
+            "busy_mean_sm_clock_mhz": 2715.0,
+            "busy_mean_power_w": 424.2685,
+            "busy_fraction": 0.08247422680412371,
+            "min_sm_clock_mhz": 2520,
+            "max_sm_clock_mhz": 2730,
+            "mean_mem_clock_mhz": 10251.0,
+            "mean_temp_c": 48.670103092783506,
+            "max_temp_c": 67,
+            "mean_util_gpu": 24.938144329896907,
+            "sw_power_cap_pct": 13.402061855670103,
+            "busy_sw_power_cap_pct": 100.0,
+            "thermal_slowdown_pct": 0.0,
+            "hw_slowdown_pct": 0.0,
+            "idle_pct": 0.0
+          }
+        },
+        "total_energy_j": 1868.5230603800992,
+        "mean_sm_clock_mhz": 2542.1907216494847,
+        "sw_power_cap_pct": 6.701030927835052,
+        "busy_mean_sm_clock_mhz": 2715.0
+      },
+      "telemetry_backend": "zipomni.power"
+    },
+    {
+      "prompt_id": "text_prefill_02",
+      "category": "text_only",
+      "workload_profile": "prefill_heavy",
+      "status": "ok",
+      "metrics": {
+        "mode": "mp_stage_pp",
+        "placement": "stage_pp_mp",
+        "precision": "zipomni",
+        "prompt_tokens": 3044,
+        "gen_tokens": 64,
+        "e2e_s": 1.7591672353446484,
+        "encoder_s": 0,
+        "thinker_prefill_s": 0.14220650307834148,
+        "ttft_s": 0.1486954279243946,
+        "tpot_s": 0.02554840674357755,
+        "thinker_end_s": 1.7591672353446484
+      },
+      "text_preview": "Based on the provided GPU serving telemetry log, the top three bottlenecks across prefill compute saturation, PCIe host-staged inter-GPU transfers, and software power-cap clock throttling are:\n\n1. **P",
+      "peak_vram_gib": [
+        6.573154449462891,
+        2.070157051086426
+      ],
+      "peak_vram_max_gib": 6.573154449462891,
+      "peak_vram_sum_gib": 8.643311500549316,
+      "telemetry": {
+        "devices": [
+          0,
+          1
+        ],
+        "hz": 10.0,
+        "static": [
+          {
+            "gpu": 0,
+            "name": "NVIDIA GeForce RTX 4090",
+            "pci_bus_id": "00000000:01:00.0",
+            "power_limit_w": 450.0,
+            "default_power_limit_w": 450.0,
+            "max_sm_clock_mhz": 3105,
+            "max_mem_clock_mhz": 10501
+          },
+          {
+            "gpu": 1,
+            "name": "NVIDIA GeForce RTX 4090",
+            "pci_bus_id": "00000000:41:00.0",
+            "power_limit_w": 450.0,
+            "default_power_limit_w": 450.0,
+            "max_sm_clock_mhz": 3105,
+            "max_mem_clock_mhz": 10501
+          }
+        ],
+        "tokens": 0,
+        "requests": 0,
+        "gpus": {
+          "0": {
+            "n_samples": 18,
+            "duration_s": 1.771549353376031,
+            "energy_j": 202.0934323706282,
+            "energy_j_trapezoid": 202.0934323706282,
+            "energy_j_hw_counter": 208.524,
+            "mean_power_w": 117.71716666666667,
+            "peak_power_w": 133.126,
+            "mean_sm_clock_mhz": 2657.5,
+            "busy_mean_sm_clock_mhz": null,
+            "busy_mean_power_w": null,
+            "busy_fraction": 0.0,
+            "min_sm_clock_mhz": 2520,
+            "max_sm_clock_mhz": 2745,
+            "mean_mem_clock_mhz": 10251.0,
+            "mean_temp_c": 48.666666666666664,
+            "max_temp_c": 52,
+            "mean_util_gpu": 21.333333333333332,
+            "sw_power_cap_pct": 0.0,
+            "busy_sw_power_cap_pct": null,
+            "thermal_slowdown_pct": 0.0,
+            "hw_slowdown_pct": 0.0,
+            "idle_pct": 0.0
+          },
+          "1": {
+            "n_samples": 18,
+            "duration_s": 1.771549353376031,
+            "energy_j": 179.78748319529927,
+            "energy_j_trapezoid": 179.78748319529927,
+            "energy_j_hw_counter": 92.238,
+            "mean_power_w": 113.67933333333333,
+            "peak_power_w": 424.141,
+            "mean_sm_clock_mhz": 2755.0,
+            "busy_mean_sm_clock_mhz": 2715.0,
+            "busy_mean_power_w": 424.141,
+            "busy_fraction": 0.1111111111111111,
+            "min_sm_clock_mhz": 2715,
+            "max_sm_clock_mhz": 2760,
+            "mean_mem_clock_mhz": 10251.0,
+            "mean_temp_c": 50.333333333333336,
+            "max_temp_c": 67,
+            "mean_util_gpu": 11.11111111111111,
+            "sw_power_cap_pct": 11.11111111111111,
+            "busy_sw_power_cap_pct": 100.0,
+            "thermal_slowdown_pct": 0.0,
+            "hw_slowdown_pct": 0.0,
+            "idle_pct": 0.0
+          }
+        },
+        "total_energy_j": 381.88091556592747,
+        "mean_sm_clock_mhz": 2706.25,
+        "sw_power_cap_pct": 5.555555555555555,
+        "busy_mean_sm_clock_mhz": 2715.0
+      },
+      "telemetry_backend": "zipomni.power"
+    },
+    {
+      "prompt_id": "img_urban_01",
+      "category": "image_text_to_text_audio",
+      "workload_profile": "balanced",
+      "status": "ok",
+      "metrics": {
+        "mode": "mp_stage_pp",
+        "placement": "stage_pp_mp",
+        "precision": "zipomni",
+        "prompt_tokens": 1435,
+        "gen_tokens": 64,
+        "e2e_s": 9.357889825478196,
+        "encoder_s": 0.23474664613604546,
+        "thinker_prefill_s": 0.0458958875387907,
+        "ttft_s": 0.3128769230097532,
+        "tpot_s": 0.024368823136365604,
+        "thinker_end_s": 1.8491030540317297,
+        "talker_start_s": 0.38393053971230984,
+        "talker_end_s": 7.800355536863208,
+        "talker_busy_s": 5.1286842450499535,
+        "talker_steps": 400,
+        "vocoder_busy_s": 2.2877407521009445,
+        "ttfa_s": 1.9225612822920084,
+        "audio_s": 8.0,
+        "rtf": 1.1697362281847745,
+        "transfer_s": 0.0006714090704917908,
+        "transfer_raw_bytes": 5877760,
+        "transfer_wire_bytes": 2984800
+      },
+      "text_preview": "The waterfront skyline in this image shows a series of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, but some windows are lit up, giving a sort of cityscape feel. ",
+      "peak_vram_gib": [
+        6.225104808807373,
+        2.349393844604492
+      ],
+      "peak_vram_max_gib": 6.225104808807373,
+      "peak_vram_sum_gib": 8.574498653411865,
+      "telemetry": {
+        "devices": [
+          0,
+          1
+        ],
+        "hz": 10.0,
+        "static": [
+          {
+            "gpu": 0,
+            "name": "NVIDIA GeForce RTX 4090",
+            "pci_bus_id": "00000000:01:00.0",
+            "power_limit_w": 450.0,
+            "default_power_limit_w": 450.0,
+            "max_sm_clock_mhz": 3105,
+            "max_mem_clock_mhz": 10501
+          },
+          {
+            "gpu": 1,
+            "name": "NVIDIA GeForce RTX 4090",
+            "pci_bus_id": "00000000:41:00.0",
+            "power_limit_w": 450.0,
+            "default_power_limit_w": 450.0,
+            "max_sm_clock_mhz": 3105,
+            "max_mem_clock_mhz": 10501
+          }
+        ],
+        "tokens": 0,
+        "requests": 0,
+        "gpus": {
+          "0": {
+            "n_samples": 94,
+            "duration_s": 9.401530301198363,
+            "energy_j": 795.0262885001199,
+            "energy_j_trapezoid": 795.0262885001199,
+            "energy_j_hw_counter": 351.164,
+            "mean_power_w": 85.61922340425532,
+            "peak_power_w": 221.242,
+            "mean_sm_clock_mhz": 2567.872340425532,
+            "busy_mean_sm_clock_mhz": 2632.5,
+            "busy_mean_power_w": 177.35750000000002,
+            "busy_fraction": 0.10638297872340426,
+            "min_sm_clock_mhz": 2520,
+            "max_sm_clock_mhz": 2745,
+            "mean_mem_clock_mhz": 10251.0,
+            "mean_temp_c": 45.808510638297875,
+            "max_temp_c": 54,
+            "mean_util_gpu": 11.648936170212766,
+            "sw_power_cap_pct": 0.0,
+            "busy_sw_power_cap_pct": 0.0,
+            "thermal_slowdown_pct": 0.0,
+            "hw_slowdown_pct": 0.0,
+            "idle_pct": 0.0
+          },
+          "1": {
+            "n_samples": 94,
+            "duration_s": 9.401530301198363,
+            "energy_j": 1050.8935388048667,
+            "energy_j_trapezoid": 1050.8935388048667,
+            "energy_j_hw_counter": 1162.389,
+            "mean_power_w": 114.408,
+            "peak_power_w": 417.928,
+            "mean_sm_clock_mhz": 2551.436170212766,
+            "busy_mean_sm_clock_mhz": 2715.0,
+            "busy_mean_power_w": 416.9407777777778,
+            "busy_fraction": 0.09574468085106383,
+            "min_sm_clock_mhz": 2520,
+            "max_sm_clock_mhz": 2760,
+            "mean_mem_clock_mhz": 10251.0,
+            "mean_temp_c": 49.06382978723404,
+            "max_temp_c": 68,
+            "mean_util_gpu": 23.861702127659573,
+            "sw_power_cap_pct": 9.574468085106384,
+            "busy_sw_power_cap_pct": 100.0,
+            "thermal_slowdown_pct": 0.0,
+            "hw_slowdown_pct": 0.0,
+            "idle_pct": 0.0
+          }
+        },
+        "total_energy_j": 1845.9198273049865,
+        "mean_sm_clock_mhz": 2559.654255319149,
+        "sw_power_cap_pct": 4.787234042553192,
+        "busy_mean_sm_clock_mhz": 2673.75
+      },
+      "telemetry_backend": "zipomni.power"
+    },
+    {
+      "prompt_id": "aud_short_5s_01",
+      "category": "audio_text_to_text_audio",
+      "workload_profile": "streaming_audio",
+      "status": "ok",
+      "metrics": {
+        "mode": "mp_stage_pp",
+        "placement": "stage_pp_mp",
+        "precision": "zipomni",
+        "prompt_tokens": 196,
+        "gen_tokens": 64,
+        "e2e_s": 9.984720796346664,
+        "encoder_s": 0.07864279858767986,
+        "thinker_prefill_s": 0.048373499885201454,
+        "ttft_s": 0.13455195911228657,
+        "tpot_s": 0.025148126429745128,
+        "thinker_end_s": 1.7198846451938152,
+        "talker_start_s": 0.16991262882947922,
+        "talker_end_s": 8.427312145009637,
+        "talker_busy_s": 5.879955913871527,
+        "talker_steps": 400,
+        "vocoder_busy_s": 2.377443602308631,
+        "ttfa_s": 1.96336605027318,
+        "audio_s": 8.0,
+        "rtf": 1.248090099543333,
+        "transfer_s": 0.0003289710730314255,
+        "transfer_raw_bytes": 802816,
+        "transfer_wire_bytes": 407680
+      },
+      "text_preview": "Well, it's hard to really describe the acoustic rhythm, pitch contour, and cadence just from a 5 - second audio clip. But generally, if it's a simple melody, the rhythm might be steady. The pitch cont",
+      "peak_vram_gib": [
+        5.723343372344971,
+        2.334868907928467
+      ],
+      "peak_vram_max_gib": 5.723343372344971,
+      "peak_vram_sum_gib": 8.058212280273438,
+      "telemetry": {
+        "devices": [
+          0,
+          1
+        ],
+        "hz": 10.0,
+        "static": [
+          {
+            "gpu": 0,
+            "name": "NVIDIA GeForce RTX 4090",
+            "pci_bus_id": "00000000:01:00.0",
+            "power_limit_w": 450.0,
+            "default_power_limit_w": 450.0,
+            "max_sm_clock_mhz": 3105,
+            "max_mem_clock_mhz": 10501
+          },
+          {
+            "gpu": 1,
+            "name": "NVIDIA GeForce RTX 4090",
+            "pci_bus_id": "00000000:41:00.0",
+            "power_limit_w": 450.0,
+            "default_power_limit_w": 450.0,
+            "max_sm_clock_mhz": 3105,
+            "max_mem_clock_mhz": 10501
+          }
+        ],
+        "tokens": 0,
+        "requests": 0,
+        "gpus": {
+          "0": {
+            "n_samples": 102,
+            "duration_s": 10.192434225231409,
+            "energy_j": 701.5863195141155,
+            "energy_j_trapezoid": 701.5863195141155,
+            "energy_j_hw_counter": 642.903,
+            "mean_power_w": 69.39953921568627,
+            "peak_power_w": 107.359,
+            "mean_sm_clock_mhz": 2520.0,
+            "busy_mean_sm_clock_mhz": null,
+            "busy_mean_power_w": null,
+            "busy_fraction": 0.0,
+            "min_sm_clock_mhz": 2520,
+            "max_sm_clock_mhz": 2520,
+            "mean_mem_clock_mhz": 10251.0,
+            "mean_temp_c": 44.3921568627451,
+            "max_temp_c": 46,
+            "mean_util_gpu": 5.588235294117647,
+            "sw_power_cap_pct": 0.0,
+            "busy_sw_power_cap_pct": null,
+            "thermal_slowdown_pct": 0.0,
+            "hw_slowdown_pct": 0.0,
+            "idle_pct": 0.0
+          },
+          "1": {
+            "n_samples": 102,
+            "duration_s": 10.192434225231409,
+            "energy_j": 1354.6116066089958,
+            "energy_j_trapezoid": 1354.6116066089958,
+            "energy_j_hw_counter": 1120.166,
+            "mean_power_w": 136.8615980392157,
+            "peak_power_w": 423.894,
+            "mean_sm_clock_mhz": 2589.264705882353,
+            "busy_mean_sm_clock_mhz": 2732.0454545454545,
+            "busy_mean_power_w": 333.85377272727277,
+            "busy_fraction": 0.21568627450980393,
+            "min_sm_clock_mhz": 2520,
+            "max_sm_clock_mhz": 2760,
+            "mean_mem_clock_mhz": 10251.0,
+            "mean_temp_c": 50.794117647058826,
+            "max_temp_c": 68,
+            "mean_util_gpu": 34.46078431372549,
+            "sw_power_cap_pct": 11.764705882352942,
+            "busy_sw_power_cap_pct": 54.54545454545455,
+            "thermal_slowdown_pct": 0.0,
+            "hw_slowdown_pct": 0.0,
+            "idle_pct": 0.0
+          }
+        },
+        "total_energy_j": 2056.1979261231113,
+        "mean_sm_clock_mhz": 2554.6323529411766,
+        "sw_power_cap_pct": 5.882352941176471,
+        "busy_mean_sm_clock_mhz": 2732.0454545454545
+      },
+      "telemetry_backend": "zipomni.power"
+    },
+    {
+      "prompt_id": "vid_synthetic_av_01",
+      "category": "video_audio_text_to_text_audio",
+      "workload_profile": "prefill_heavy",
+      "status": "ok",
+      "metrics": {
+        "mode": "mp_stage_pp",
+        "placement": "stage_pp_mp",
+        "precision": "zipomni",
+        "prompt_tokens": 1792,
+        "gen_tokens": 64,
+        "e2e_s": 9.977499539032578,
+        "encoder_s": 0.2337586097419262,
+        "thinker_prefill_s": 0.042253512889146805,
+        "ttft_s": 0.30212088488042355,
+        "tpot_s": 0.025446932674163862,
+        "thinker_end_s": 1.9062439072877169,
+        "talker_start_s": 0.3594367075711489,
+        "talker_end_s": 8.42180199176073,
+        "talker_busy_s": 5.75918891467154,
+        "talker_steps": 400,
+        "vocoder_busy_s": 2.3031763695180416,
+        "ttfa_s": 2.1793113835155964,
+        "audio_s": 8.0,
+        "rtf": 1.2471874423790723,
+        "transfer_s": 0.0007854234427213669,
+        "transfer_raw_bytes": 7340032,
+        "transfer_wire_bytes": 3727360
+      },
+      "text_preview": "Well, in this 4 - second video, there's a red circle and a blue rectangle. The red circle moves from the left to the right, and the blue rectangle does the same. As for the audio, it's just a short mu",
+      "peak_vram_gib": [
+        6.254173278808594,
+        2.3538475036621094
+      ],
+      "peak_vram_max_gib": 6.254173278808594,
+      "peak_vram_sum_gib": 8.608020782470703,
+      "telemetry": {
+        "devices": [
+          0,
+          1
+        ],
+        "hz": 10.0,
+        "static": [
+          {
+            "gpu": 0,
+            "name": "NVIDIA GeForce RTX 4090",
+            "pci_bus_id": "00000000:01:00.0",
+            "power_limit_w": 450.0,
+            "default_power_limit_w": 450.0,
+            "max_sm_clock_mhz": 3105,
+            "max_mem_clock_mhz": 10501
+          },
+          {
+            "gpu": 1,
+            "name": "NVIDIA GeForce RTX 4090",
+            "pci_bus_id": "00000000:41:00.0",
+            "power_limit_w": 450.0,
+            "default_power_limit_w": 450.0,
+            "max_sm_clock_mhz": 3105,
+            "max_mem_clock_mhz": 10501
+          }
+        ],
+        "tokens": 0,
+        "requests": 0,
+        "gpus": {
+          "0": {
+            "n_samples": 102,
+            "duration_s": 10.158122407272458,
+            "energy_j": 795.1022127907994,
+            "energy_j_trapezoid": 795.1022127907994,
+            "energy_j_hw_counter": 690.557,
+            "mean_power_w": 78.56402941176471,
+            "peak_power_w": 172.104,
+            "mean_sm_clock_mhz": 2564.1176470588234,
+            "busy_mean_sm_clock_mhz": null,
+            "busy_mean_power_w": null,
+            "busy_fraction": 0.0,
+            "min_sm_clock_mhz": 2520,
+            "max_sm_clock_mhz": 2745,
+            "mean_mem_clock_mhz": 10251.0,
+            "mean_temp_c": 44.78431372549019,
+            "max_temp_c": 48,
+            "mean_util_gpu": 5.588235294117647,
+            "sw_power_cap_pct": 0.0,
+            "busy_sw_power_cap_pct": null,
+            "thermal_slowdown_pct": 0.0,
+            "hw_slowdown_pct": 0.0,
+            "idle_pct": 0.0
+          },
+          "1": {
+            "n_samples": 102,
+            "duration_s": 10.158122407272458,
+            "energy_j": 1361.5158792147402,
+            "energy_j_trapezoid": 1361.5158792147402,
+            "energy_j_hw_counter": 1239.302,
+            "mean_power_w": 137.5638725490196,
+            "peak_power_w": 424.018,
+            "mean_sm_clock_mhz": 2590.0,
+            "busy_mean_sm_clock_mhz": 2680.909090909091,
+            "busy_mean_power_w": 326.88022727272727,
+            "busy_fraction": 0.21568627450980393,
+            "min_sm_clock_mhz": 2520,
+            "max_sm_clock_mhz": 2760,
+            "mean_mem_clock_mhz": 10251.0,
+            "mean_temp_c": 51.088235294117645,
+            "max_temp_c": 68,
+            "mean_util_gpu": 34.666666666666664,
+            "sw_power_cap_pct": 11.764705882352942,
+            "busy_sw_power_cap_pct": 54.54545454545455,
+            "thermal_slowdown_pct": 0.0,
+            "hw_slowdown_pct": 0.0,
+            "idle_pct": 0.0
+          }
+        },
+        "total_energy_j": 2156.6180920055394,
+        "mean_sm_clock_mhz": 2577.0588235294117,
+        "sw_power_cap_pct": 5.882352941176471,
+        "busy_mean_sm_clock_mhz": 2680.909090909091
+      },
+      "telemetry_backend": "zipomni.power"
+    }
+  ]
+}

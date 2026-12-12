@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T03:30:42+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "/data2/koi/worktrees/zipomni/benchmarks/bench_wan_dit.py",
+      "--aggregate"
+    ],
+    "git_rev": "uncommitted",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "benchmark": "wan2.1_t2v_1.3b_dit",
+  "reference": "mode=bf16 (same prompt, seed, NFE, frames)",
+  "lpips": "not computed (lpips not installed in venv)",
+  "table": [
+    {
+      "mode": "bf16",
+      "tag": "",
+      "cfg_parallel": false,
+      "num_frames": 81,
+      "nfe": 20,
+      "n_prompts": 3,
+      "prompts": [
+        "dit_t2v_01",
+        "dit_t2v_02",
+        "dit_t2v_03"
+      ],
+      "applied": {
+        "zip_linear": false,
+        "zip_attention": false,
+        "cfg_parallel": false
+      },
+      "e2e_s_mean": 106.10789266166587,
+      "text_encoder_s_mean": 7.053278316433231,
+      "dit_gen_s_mean": 90.37031472101808,
+      "vae_decode_s_mean": 8.680267503485084,
+      "s_per_step_median_mean": 4.521633332284789,
+      "peak_vram_alloc_gib_max": 14.219951152801514,
+      "energy_j_mean": 45321.4245036699,
+      "mean_sm_clock_mhz_mean": 1439.69242656039,
+      "busy_sm_clock_mhz_mean": 2675.318468439079,
+      "sw_power_cap_pct_mean": 6.833048292986074,
+      "source_runs": [
+        "/data2/koi/worktrees/zipomni/results/wan/run_bf16_f81_nfe20_dit_t2v_01.json",
+        "/data2/koi/worktrees/zipomni/results/wan/run_bf16_f81_nfe20_dit_t2v_02.json",
+        "/data2/koi/worktrees/zipomni/results/wan/run_bf16_f81_nfe20_dit_t2v_03.json"
+      ]
+    },
+    {
+      "mode": "zipomni",
+      "tag": "",
+      "cfg_parallel": false,
+      "num_frames": 81,
+      "nfe": 20,
+      "n_prompts": 3,
+      "prompts": [
+        "dit_t2v_01",
+        "dit_t2v_02",
+        "dit_t2v_03"
+      ],
+      "applied": {
+        "zip_linear": true,
+        "zip_attention": 30,
+        "cfg_parallel": false,
+        "zip_linear_report": {
+          "mode": "auto",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1413734400,
+          "compression_ratio": 1.9692,
+          "mode_counts": {
+            "auto": 300
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        }
+      },
+      "e2e_s_mean": 75.15461600013077,
+      "text_encoder_s_mean": 7.0201103904594975,
+      "dit_gen_s_mean": 59.45025669038296,
+      "vae_decode_s_mean": 8.68023957312107,
+      "s_per_step_median_mean": 2.975763530780872,
+      "peak_vram_alloc_gib_max": 13.230239391326904,
+      "energy_j_mean": 30193.45265027124,
+      "mean_sm_clock_mhz_mean": 1423.7408499335988,
+      "busy_sm_clock_mhz_mean": 2642.6259545504977,
+      "sw_power_cap_pct_mean": 35.79150066401062,
+      "source_runs": [
+        "/data2/koi/worktrees/zipomni/results/wan/run_zipomni_f81_nfe20_dit_t2v_01.json",
+        "/data2/koi/worktrees/zipomni/results/wan/run_zipomni_f81_nfe20_dit_t2v_02.json",
+        "/data2/koi/worktrees/zipomni/results/wan/run_zipomni_f81_nfe20_dit_t2v_03.json"
+      ],
+      "speedup_e2e_vs_bf16": 1.4118612842287857,
+      "speedup_dit_vs_bf16": 1.520099655610687,
+      "fid_global_psnr_db_mean": 28.124038008081726,
+      "fid_mean_frame_psnr_db_mean": 28.185002628082277,
+      "fid_mean_ssim_mean": 0.9004621776422335,
+      "fid_mae_u8_mean": 6.294013058067119,
+      "fid_min_ssim": 0.772058722966657,
+      "fid_pixel_identical_all": false
+    },
+    {
+      "mode": "zipomni",
+      "tag": "",
+      "cfg_parallel": true,
+      "num_frames": 81,
+      "nfe": 20,
+      "n_prompts": 3,
+      "prompts": [
+        "dit_t2v_01",
+        "dit_t2v_02",
+        "dit_t2v_03"
+      ],
+      "applied": {
+        "zip_linear": true,
+        "zip_attention": 30,
+        "cfg_parallel": true,
+        "zip_linear_report": {
+          "mode": "auto",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1413734400,
+          "compression_ratio": 1.9692,
+          "mode_counts": {
+            "auto": 300
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        }
+      },
+      "e2e_s_mean": 45.92012704412142,
+      "text_encoder_s_mean": 7.46241717102627,
+      "dit_gen_s_mean": 29.77820308258136,
+      "vae_decode_s_mean": 8.675541366140047,
+      "s_per_step_median_mean": 1.4889583832894762,
+      "peak_vram_alloc_gib_max": 13.230239391326904,
+      "energy_j_mean": 29838.164280116052,
+      "mean_sm_clock_mhz_mean": 2584.0678104575163,
+      "busy_sm_clock_mhz_mean": 2659.8698704698118,
+      "sw_power_cap_pct_mean": 55.69085283066528,
+      "source_runs": [
+        "/data2/koi/worktrees/zipomni/results/wan/run_zipomni_cfgp_f81_nfe20_dit_t2v_01.json",
+        "/data2/koi/worktrees/zipomni/results/wan/run_zipomni_cfgp_f81_nfe20_dit_t2v_02.json",
+        "/data2/koi/worktrees/zipomni/results/wan/run_zipomni_cfgp_f81_nfe20_dit_t2v_03.json"
+      ],
+      "speedup_e2e_vs_bf16": 2.310705555315957,
+      "speedup_dit_vs_bf16": 3.034780657194182,
+      "fid_global_psnr_db_mean": 28.124038008081726,
+      "fid_mean_frame_psnr_db_mean": 28.185002628082277,
+      "fid_mean_ssim_mean": 0.9004621776422335,
+      "fid_mae_u8_mean": 6.294013058067119,
+      "fid_min_ssim": 0.772058722966657,
+      "fid_pixel_identical_all": false
+    }
+  ],
+  "fidelity": [
+    {
+      "pixel_identical": false,
+      "global_psnr_db": 22.28507457929856,
+      "mean_frame_psnr_db": 22.382725650107837,
+      "min_frame_psnr_db": 20.856405197775274,
+      "mean_ssim": 0.8309687280055561,
+      "min_ssim": 0.772058722966657,
+      "mae_u8": 13.162639204208215,
+      "max_abs_diff_u8": 247,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "zipomni_f81_nfe20_dit_t2v_01",
+      "ref_run": "bf16_f81_nfe20_dit_t2v_01",
+      "prompt_id": "dit_t2v_01"
+    },
+    {
+      "pixel_identical": false,
+      "global_psnr_db": 35.49674434431529,
+      "mean_frame_psnr_db": 35.50239486488925,
+      "min_frame_psnr_db": 35.08102860075305,
+      "mean_ssim": 0.9489547001708722,
+      "min_ssim": 0.943464282789629,
+      "mae_u8": 1.0550500657018307,
+      "max_abs_diff_u8": 245,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "zipomni_f81_nfe20_dit_t2v_02",
+      "ref_run": "bf16_f81_nfe20_dit_t2v_02",
+      "prompt_id": "dit_t2v_02"
+    },
+    {
+      "pixel_identical": false,
+      "global_psnr_db": 26.590295100631323,
+      "mean_frame_psnr_db": 26.669887369249746,
+      "min_frame_psnr_db": 24.59830167155169,
+      "mean_ssim": 0.9214631047502719,
+      "min_ssim": 0.9116701565520263,
+      "mae_u8": 4.664349904291311,
+      "max_abs_diff_u8": 253,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "zipomni_f81_nfe20_dit_t2v_03",
+      "ref_run": "bf16_f81_nfe20_dit_t2v_03",
+      "prompt_id": "dit_t2v_03"
+    },
+    {
+      "pixel_identical": false,
+      "global_psnr_db": 22.28507457929856,
+      "mean_frame_psnr_db": 22.382725650107837,
+      "min_frame_psnr_db": 20.856405197775274,
+      "mean_ssim": 0.8309687280055561,
+      "min_ssim": 0.772058722966657,
+      "mae_u8": 13.162639204208215,
+      "max_abs_diff_u8": 247,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "zipomni_cfgp_f81_nfe20_dit_t2v_01",
+      "ref_run": "bf16_f81_nfe20_dit_t2v_01",
+      "prompt_id": "dit_t2v_01"
+    },
+    {
+      "pixel_identical": false,
+      "global_psnr_db": 35.49674434431529,
+      "mean_frame_psnr_db": 35.50239486488925,
+      "min_frame_psnr_db": 35.08102860075305,
+      "mean_ssim": 0.9489547001708722,
+      "min_ssim": 0.943464282789629,
+      "mae_u8": 1.0550500657018307,
+      "max_abs_diff_u8": 245,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "zipomni_cfgp_f81_nfe20_dit_t2v_02",
+      "ref_run": "bf16_f81_nfe20_dit_t2v_02",
+      "prompt_id": "dit_t2v_02"
+    },
+    {
+      "pixel_identical": false,
+      "global_psnr_db": 26.590295100631323,
+      "mean_frame_psnr_db": 26.669887369249746,
+      "min_frame_psnr_db": 24.59830167155169,
+      "mean_ssim": 0.9214631047502719,
+      "min_ssim": 0.9116701565520263,
+      "mae_u8": 4.664349904291311,
+      "max_abs_diff_u8": 253,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "zipomni_cfgp_f81_nfe20_dit_t2v_03",
+      "ref_run": "bf16_f81_nfe20_dit_t2v_03",
+      "prompt_id": "dit_t2v_03"
+    }
+  ]
+}

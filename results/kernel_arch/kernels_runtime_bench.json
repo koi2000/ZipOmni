@@ -1,0 +1,120 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "num_gpus": 2,
+  "zipfloat_zipact": {
+    "zipfloat_bit_exact": true,
+    "zipfloat_cr": 1.404,
+    "zipfloat_gemv_rel_l2": 0.0,
+    "zipact_cr": 1.9692,
+    "zipact_rel_l2": 0.006954
+  },
+  "zip_linear": {
+    "shape": [
+      3584,
+      3584
+    ],
+    "compression_ratio": 1.9692,
+    "decode_m1_rel_l2": 0.004736,
+    "prefill_m2048_rel_l2": 0.006529,
+    "bf16_m1_ms": 0.044,
+    "ziptc_w8a16_m1_ms": 0.0225,
+    "ziptc_m1_speedup": 1.955,
+    "zipfloat_m1_ms": 0.0653,
+    "bf16_m2048_ms": 0.3447,
+    "ziptc_topk64_m2048_ms": 0.2928,
+    "ziptc_m2048_speedup": 1.177,
+    "perrow_topk64_m2048_ms": 0.2415,
+    "perrow_m2048_speedup": 1.427,
+    "mlp_18944x3584": {
+      "bf16_m1_ms": 0.1678,
+      "ziptc_m1_ms": 0.1057,
+      "m1_speedup": 1.587,
+      "bf16_m2048_ms": 1.7572,
+      "ziptc_m2048_ms": 0.9708,
+      "m2048_speedup": 1.81
+    }
+  },
+  "zip_moe": {
+    "shape": {
+      "E": 32,
+      "H": 2048,
+      "I": 768,
+      "top_k": 8
+    },
+    "compression_ratio": 1.9692,
+    "decode_t1_rel_l2": 0.014569,
+    "prefill_t256_rel_l2": 0.020993,
+    "decode_t1_ms": 1.6659,
+    "prefill_t256_ms": 0.8426
+  },
+  "zip_attention": {
+    "bidir_2048_rel_l2": 0.013607,
+    "causal_gqa_1024_rel_l2": 0.015789,
+    "sdpa_2048_ms": 0.2611,
+    "zipattn_v3_2048_ms": 0.174,
+    "bidir_speedup": 1.501
+  },
+  "runtime": {
+    "connector_32mib": {
+      "naive_ms": 1.565,
+      "naive_gbps": 21.44,
+      "pipelined_ms": 1.469,
+      "pipelined_gbps": 22.84,
+      "zipact_ms": 0.983,
+      "zipact_eff_gbps": 34.14,
+      "zipact_rel_l2": 0.006954,
+      "zipfloat_ms": 5.333,
+      "zipfloat_eff_gbps": 6.29,
+      "zipfloat_bit_exact": true
+    },
+    "stage_dag": {
+      "e2e_ms": 72.289,
+      "first_output_ms": {
+        "talker": 28.894
+      },
+      "per_stage": {
+        "thinker": {
+          "chunks": 4,
+          "busy_ms": 61.06,
+          "first_start_ms": 0.455,
+          "first_end_ms": 16.089,
+          "last_end_ms": 61.59
+        },
+        "talker": {
+          "chunks": 4,
+          "busy_ms": 42.921,
+          "first_start_ms": 16.529,
+          "first_end_ms": 28.894,
+          "last_end_ms": 72.219
+        }
+      },
+      "connector": {
+        "codec": "none",
+        "transport": "auto",
+        "transfers": 4,
+        "raw_bytes": 2048,
+        "wire_bytes": 2048,
+        "compression_ratio": 1.0,
+        "transfer_s": 0.001329,
+        "effective_gbps": 0.0,
+        "wire_gbps": 0.0
+      }
+    },
+    "pp_engine": {
+      "m1_ms": 7.657,
+      "m1_bubble": 0.5394,
+      "m4_ms": 6.13,
+      "m4_bubble": 0.3639,
+      "speedup_m4_vs_m1": 1.249,
+      "exact_parity_uniform_and_asym": true
+    },
+    "offloader": {
+      "bf16_ms": 11.276,
+      "bf16_bytes": 268435456,
+      "ziptc_ms": 5.634,
+      "ziptc_bytes": 136314880,
+      "speedup": 2.002,
+      "rel_l2": 5e-06
+    }
+  }
+}

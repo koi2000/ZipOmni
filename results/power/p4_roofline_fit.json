@@ -1,0 +1,348 @@
+{
+ "model": {
+  "p0_w": 199.9999999999743,
+  "gamma": 3.4022544657320295,
+  "activity_w": {
+   "prefill_bf16": 360.6463425093863,
+   "prefill_int8": 355.7863525545852,
+   "attn_prefill": 270.79473663465166,
+   "dit_block": 288.1909713541109,
+   "decode_bf16": 153.38731718939965,
+   "decode_w8a16": 97.461033333359,
+   "talker_step": 118.0232903226063,
+   "vocoder": 145.75693880758735,
+   "h2d_dma": 30.0,
+   "idle_spin": 40.0,
+   "gemm4096_bf16": 430.0,
+   "gemv_bf16": 235.0
+  },
+  "beta": {
+   "0": 1.0,
+   "1": 1.0
+  },
+  "tau_pmu_ms": 69.00080057123861,
+  "int8_bw_eff": 0.75,
+  "int8_quant_launch_ms": 0.015,
+  "w8a16_alu_eff": 0.095,
+  "w8a16_bm": 4,
+  "clock_sensitivity": {
+   "prefill_bf16": 0.48,
+   "prefill_int8": 0.22,
+   "attn_prefill": 0.35,
+   "dit_block": 0.45,
+   "decode_bf16": 0.0,
+   "decode_w8a16": 0.0,
+   "talker_step": 0.0,
+   "vocoder": 0.15,
+   "h2d_dma": 0.0
+  },
+  "spec": {
+   "name": "RTX 4090",
+   "p_cap_w": 450.0,
+   "f_boost_mhz": 2730.0,
+   "f_ref_mhz": 2730.0,
+   "bw_gbps": 910.0,
+   "bf16_tflops_at_ref": 158.2,
+   "int8_tops_at_ref": 640.0,
+   "sm_count": 128
+  },
+  "fit_info": {
+   "n_points": 12,
+   "cost": 9.35638158659104,
+   "tasks": [
+    "attn_prefill",
+    "decode_bf16",
+    "decode_w8a16",
+    "dit_block",
+    "prefill_bf16",
+    "prefill_int8",
+    "talker_step",
+    "vocoder"
+   ],
+   "success": true
+  }
+ },
+ "tau_pmu_ms_bf16": 69.00080057123861,
+ "tau_pmu_ms_int8_crosscheck": 26.252550681852394,
+ "validation_heldout_mixes": {
+  "n": 12,
+  "clock_r2": 0.7650585632590615,
+  "clock_mape_pct": 0.693900305694045,
+  "power_r2": 0.8507778204070707,
+  "power_mape_pct": 2.2244464730360316,
+  "points": [
+   {
+    "label": "duty:prefill_int8/decode_w8a16@0.3",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2730.0,
+    "pred_power_w": 376.37525938561794,
+    "meas_power_w": 370.5366
+   },
+   {
+    "label": "duty:prefill_int8/decode_w8a16@0.5",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2718.0,
+    "pred_power_w": 426.8846626359367,
+    "meas_power_w": 420.28146666666663
+   },
+   {
+    "label": "duty:prefill_int8/decode_w8a16@0.7",
+    "pred_clock_mhz": 2626.86903964522,
+    "meas_clock_mhz": 2617.2580645161293,
+    "pred_power_w": 446.90167936631866,
+    "meas_power_w": 440.0891290322581
+   },
+   {
+    "label": "duty:prefill_int8/decode_w8a16@0.85",
+    "pred_clock_mhz": 2550.767433058983,
+    "meas_clock_mhz": 2552.5,
+    "pred_power_w": 450.5782028749285,
+    "meas_power_w": 446.92749999999995
+   },
+   {
+    "label": "duty:dit_block/talker_step@0.3",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2716.875,
+    "pred_power_w": 365.724212004719,
+    "meas_power_w": 372.9884375
+   },
+   {
+    "label": "duty:dit_block/talker_step@0.5",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2715.0,
+    "pred_power_w": 401.5943608378913,
+    "meas_power_w": 414.3548
+   },
+   {
+    "label": "duty:dit_block/talker_step@0.7",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2715.0,
+    "pred_power_w": 429.2429067526519,
+    "meas_power_w": 440.8237741935484
+   },
+   {
+    "label": "duty:dit_block/talker_step@0.85",
+    "pred_clock_mhz": 2667.4524944289246,
+    "meas_clock_mhz": 2607.0967741935483,
+    "pred_power_w": 431.27205509764224,
+    "meas_power_w": 438.4174193548387
+   },
+   {
+    "label": "duty:attn_prefill/decode_bf16@0.3",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2730.0,
+    "pred_power_w": 385.2396306045711,
+    "meas_power_w": 392.9932580645161
+   },
+   {
+    "label": "duty:attn_prefill/decode_bf16@0.5",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2715.0,
+    "pred_power_w": 403.6081575436848,
+    "meas_power_w": 413.53796666666665
+   },
+   {
+    "label": "duty:attn_prefill/decode_bf16@0.7",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2715.0,
+    "pred_power_w": 427.27285285997164,
+    "meas_power_w": 439.49323333333336
+   },
+   {
+    "label": "duty:attn_prefill/decode_bf16@0.85",
+    "pred_clock_mhz": 2716.864120313667,
+    "meas_clock_mhz": 2652.0967741935483,
+    "pred_power_w": 430.2975465911394,
+    "meas_power_w": 451.72212903225807
+   }
+  ]
+ },
+ "train_fit": {
+  "n": 12,
+  "clock_r2": 0.9920507551791385,
+  "clock_mape_pct": 0.2849684709281475,
+  "points": [
+   {
+    "label": "standalone:prefill_bf16",
+    "pred_clock_mhz": 2451.248451329938,
+    "meas_clock_mhz": 2463.5,
+    "pred_power_w": 454.27677041770886,
+    "meas_power_w": 443.1702666666667
+   },
+   {
+    "label": "standalone:prefill_int8",
+    "pred_clock_mhz": 2461.0429766213874,
+    "meas_clock_mhz": 2443.125,
+    "pred_power_w": 443.861319951421,
+    "meas_power_w": 437.9556875
+   },
+   {
+    "label": "standalone:attn_prefill",
+    "pred_clock_mhz": 2666.634329106612,
+    "meas_clock_mhz": 2671.451612903226,
+    "pred_power_w": 451.5398828811266,
+    "meas_power_w": 453.2077419354839
+   },
+   {
+    "label": "standalone:dit_block",
+    "pred_clock_mhz": 2618.2779590766168,
+    "meas_clock_mhz": 2623.548387096774,
+    "pred_power_w": 451.7162742662894,
+    "meas_power_w": 453.50667741935484
+   },
+   {
+    "label": "standalone:decode_bf16",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2730.0,
+    "pred_power_w": 353.38731718937396,
+    "meas_power_w": 356.0355483870968
+   },
+   {
+    "label": "standalone:decode_w8a16",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2730.0,
+    "pred_power_w": 297.4610333333333,
+    "meas_power_w": 297.4610333333333
+   },
+   {
+    "label": "standalone:talker_step",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2730.0,
+    "pred_power_w": 318.0232903225806,
+    "meas_power_w": 318.02329032258064
+   },
+   {
+    "label": "standalone:vocoder",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2720.3225806451615,
+    "pred_power_w": 344.00651612902425,
+    "meas_power_w": 344.0065161290323
+   },
+   {
+    "label": "duty:prefill_bf16/decode_bf16@0.3",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2730.0,
+    "pred_power_w": 407.9865003086274,
+    "meas_power_w": 402.78566666666666
+   },
+   {
+    "label": "duty:prefill_bf16/decode_bf16@0.5",
+    "pred_clock_mhz": 2730.0,
+    "meas_clock_mhz": 2719.5,
+    "pred_power_w": 443.5567773246281,
+    "meas_power_w": 438.01230000000004
+   },
+   {
+    "label": "duty:prefill_bf16/decode_bf16@0.7",
+    "pred_clock_mhz": 2612.77473185724,
+    "meas_clock_mhz": 2600.0,
+    "pred_power_w": 445.865676256244,
+    "meas_power_w": 450.70133333333337
+   },
+   {
+    "label": "duty:prefill_bf16/decode_bf16@0.85",
+    "pred_clock_mhz": 2513.356739860906,
+    "meas_clock_mhz": 2499.0,
+    "pred_power_w": 445.17467558526903,
+    "meas_power_w": 454.85499999999996
+   }
+  ]
+ },
+ "pmu_window_fit": {
+  "r2": 0.9528064194371159,
+  "mape_pct": 0.3463038655579542,
+  "points": [
+   {
+    "chunk_ms": 2.0,
+    "meas": 1.0379647261800375,
+    "pred": 1.039055587766166
+   },
+   {
+    "chunk_ms": 5.0,
+    "meas": 1.0398416437220686,
+    "pred": 1.0379045419449295
+   },
+   {
+    "chunk_ms": 10.0,
+    "meas": 1.0387229405883023,
+    "pred": 1.0360582551642066
+   },
+   {
+    "chunk_ms": 20.0,
+    "meas": 1.0297735929323295,
+    "pred": 1.0326192811969304
+   },
+   {
+    "chunk_ms": 50.0,
+    "meas": 1.02553273780903,
+    "pred": 1.024036404103797
+   },
+   {
+    "chunk_ms": 100.0,
+    "meas": 1.0174980348482259,
+    "pred": 1.0139949184354813
+   },
+   {
+    "chunk_ms": 200.0,
+    "meas": 0.9997770055552139,
+    "pred": 1.0029304434431785
+   },
+   {
+    "chunk_ms": 500.0,
+    "meas": 0.9955766784497654,
+    "pred": 0.9926299565981537
+   },
+   {
+    "chunk_ms": 1000.0,
+    "meas": 0.9772190534535968,
+    "pred": 0.9888565963359389
+   }
+  ],
+  "thr_rel_fully_averaged": 1.0398416437220686,
+  "thr_rel_capped": 0.9850778528429482
+ },
+ "mstar": {
+  "predicted": 5,
+  "measured": 8
+ },
+ "interleave_prediction_vs_p2": [
+  {
+   "mix": "thinker_bf16",
+   "policy": "interleave_4ms",
+   "pred_speedup": 1.0245581878524785,
+   "meas_speedup": 1.0158342825984852,
+   "pred_clock_gain_mhz": 248.84746297899983
+  },
+  {
+   "mix": "thinker_bf16",
+   "policy": "interleave_8ms",
+   "pred_speedup": 1.023913655091192,
+   "meas_speedup": 1.0202645495810785,
+   "pred_clock_gain_mhz": 241.83966145204158
+  },
+  {
+   "mix": "thinker_zip",
+   "policy": "interleave_4ms",
+   "pred_speedup": 1.011709005391184,
+   "meas_speedup": 1.0074749340624334,
+   "pred_clock_gain_mhz": 261.30974102958635
+  },
+  {
+   "mix": "thinker_zip",
+   "policy": "interleave_8ms",
+   "pred_speedup": 1.0114067008037335,
+   "meas_speedup": 1.008128701733421,
+   "pred_clock_gain_mhz": 253.95098888369557
+  }
+ ],
+ "meta": {
+  "time": "2026-12-13 02:57:37",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpus": [
+   "NVIDIA GeForce RTX 4090",
+   "NVIDIA GeForce RTX 4090"
+  ],
+  "privileged_ops": "none (NVML read-only; no clock locks / power-limit writes)"
+ }
+}

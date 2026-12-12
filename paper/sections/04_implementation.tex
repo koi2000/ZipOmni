@@ -1,0 +1,27 @@
+\section{Implementation}
+\label{sec:impl}
+
+\sys{} is implemented as a standalone, zero-invasive Python and CUDA/PTX/Triton package (\code{zipomni/}) requiring zero edits to PyTorch, HuggingFace Transformers, Diffusers, SGLang, or vLLM. All CUDA/C++ kernels are self-contained under \code{csrc/} and JIT-compiled per compute capability (\texttt{sm\_80}--\texttt{sm\_120}) with isolated per-architecture build caches.
+
+\paragraph{Kernel Suite (\code{zipomni/kernels/}).}
+We unify six compiled CUDA/C++ extensions and two Triton kernels behind a lazy cached loader (\code{bridge.py}):
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item \code{ziptc\_real\_engine.cu}: Block-aligned ($B_k \in \{64, 128, 256\}$) online weight quantizer, W8A16 decode GEMV ($M \le 8$), zero-spill SM89 INT8 Tensor-Core GEMM with Split-$K$, and Zero-Duplicate Compact Top-$K$ BF16 outlier epilogue.
+  \item \code{ziptc\_gemm\_perrow.cu}: Fast per-row INT8 GEMM + Top-$K$ and fused SwiGLU+Quant for high-throughput MLP projections.
+  \item \code{ziptc\_moe.cu}: Persistent ragged INT8 grouped GEMM handling arbitrary expert token skew without dense padding.
+  \item \code{ziptc\_attn\_v3.cu} and \code{ziptc\_attn\_v3\_ring.cu}: Causal GQA INT8 attention and direct-NHD Continuous-FP32 ($V3\text{+++}$) INT8 bidirectional attention with Global Smooth-$K$ and zero register spills (\texttt{STACK:0}).
+  \item \code{zippipe\_shm\_ring.cpp}: Multi-process full-duplex POSIX shared-memory 8-chunk DMA ring achieving 18~GB/s raw on \texttt{P2P=False} PCIe Gen4.
+  \item \code{zip\_codec.py}: Self-contained Triton bit-exact \zipfloat{} decoder and fused register-decode GEMV (\code{\_zf\_decode\_kernel}, \code{\_zf\_decode\_gemv\_kernel}) plus GPU vectorized \zipact{} wire codec.
+\end{itemize}
+Per-device static scratch arenas (\code{\_RealEngineArena}, \code{\_PerRowArena}, \code{\_ZF\_SCRATCH}) eliminate dynamic allocator churn during inference and preserve CUDA-graph compatibility.
+
+\paragraph{Model-Agnostic Adapters (\code{zipomni/adapters/}).}
+To prove generality across diverse omni architectures without model-specific kernels, we implement thin adapters that decompose stock checkpoints into \stagedag{} stages and invoke the exact same \code{zipify\_module}, \code{zipify\_moe}, \code{ZipAttention}, \code{ZipConnector}, and \code{ZipPPEngine} primitives:
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item \textbf{Unified Qwen-Omni Adapter (\code{qwen\_omni.py}, \code{mp\_stage\_pp.py}):} Supports both dense Qwen2.5-Omni-3B/7B (Thinker + Talker + FP32 Token2Wav DiT + BigVGAN) and MoE Qwen3-Omni-30B-A3B (128-expert Thinker + 128-expert Talker + CodePredictor + Causal ConvNet) across \texttt{single}, \texttt{stage\_pp}, and \texttt{layer\_split} placements, with both sequential and streaming Thinker$\to$Talker$\to$Vocoder execution. Because running Thinker and Talker autoregressive loops in two Python threads inside one interpreter suffers severe CPython GIL contention (degrading decode TPOT by $2$--$3\times$), \code{mp\_stage\_pp.py} isolates GPU~0 (Encoders + Thinker) and GPU~1 (Talker + Token2Wav) into two spawned OS processes communicating over POSIX shared-memory queues with optional \zipact{} wire compression and two-phase vocoder chunking (small initial chunk for low TTFA, batched tail chunk to amortize 10-step DiT ODE overhead). For 30B-A3B, weights are loaded on CPU and compressed layer-by-layer directly onto \texttt{cuda:0}/\texttt{cuda:1} so peak GPU memory never exceeds the compressed footprint.
+  \item \textbf{Video-DiT Adapter (\code{dit\_video.py}):} Supports Diffusers \texttt{WanPipeline} (Wan2.1-T2V-1.3B) by swapping all DiT linear layers via \code{zipify\_module} and hooking self-attention processors via \code{ZipAttention}, plus optional 2-GPU CFG-parallelism. We additionally incorporate verified 37.8B MiniMax-H3 audio--video DiT traces for cross-scale validation.
+  \item \textbf{Second-Vendor Omni Adapter (\code{minicpm\_omni.py}):} Supports OpenBMB MiniCPM-o~2.6 (SigLIP vision encoder + Whisper-Medium audio encoder + Qwen2-7.6B LLM) via the exact same \stagedag{}, \code{zipify\_module}, and \code{LayerSplit} primitives, validating zero-modification generality across vendors.
+\end{itemize}
+
+\paragraph{Unprivileged Telemetry (\code{zipomni/power/}).}
+\code{NVMLTelemetryMonitor} polls \code{pynvml} from a dedicated daemon thread at 10~Hz (avoiding the driver \texttt{ioctl} stalls caused by spawning \texttt{nvidia-smi} subprocesses), decoding hardware energy counters (NVML total energy), SM/memory clocks, die temperature, and \texttt{clocksThrottleReasons} bitmasks (\texttt{SW\_Power\_Cap}, \texttt{HW\_Thermal\_Slowdown}). All scheduling decisions use only user-space stream ordering, chunk sizing, and layer placement.

@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T03:29:06+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "/data2/koi/worktrees/zipomni/benchmarks/bench_wan_dit.py",
+      "--mode",
+      "zipomni",
+      "--nfe",
+      "20",
+      "--frames",
+      "81",
+      "--cfg-parallel"
+    ],
+    "git_rev": "uncommitted",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "benchmark": "wan2.1_t2v_1.3b_dit",
+  "run": "zipomni_cfgp_f81_nfe20_dit_t2v_03",
+  "mode": "zipomni",
+  "tag": "",
+  "cfg_parallel": true,
+  "applied": {
+    "zip_linear": true,
+    "zip_attention": 30,
+    "cfg_parallel": true,
+    "zip_linear_report": {
+      "mode": "auto",
+      "replaced": 300,
+      "skipped": 6,
+      "raw_bytes": 2783969280,
+      "zip_bytes": 1413734400,
+      "compression_ratio": 1.9692,
+      "mode_counts": {
+        "auto": 300
+      },
+      "skip_reasons": {
+        "skip_name": 6
+      }
+    }
+  },
+  "protocol": {
+    "height": 480,
+    "width": 832,
+    "num_frames": 81,
+    "nfe": 20,
+    "guidance_scale": 5.0,
+    "seed": 2026,
+    "prompt_id": "dit_t2v_03",
+    "prompt": "Close-up studio macro shot of a glass prism rotating on dark slate, splitting a beam of white light into crisp rainbow caustics, smooth camera dolly.",
+    "negative_prompt": "grainy, jittery, overexposed, low resolution",
+    "scheduler": "UniPCMultistepScheduler",
+    "flow_shift": 3.0,
+    "dit_forwards_per_step": 2,
+    "model_path": "/data2/koi/omni_models/Wan2.1-T2V-1.3B-Diffusers",
+    "transformer_dtype": "bf16",
+    "text_encoder_dtype": "bf16",
+    "vae_dtype": "torch.float32",
+    "warmup": "1 generation, NFE=2, same shape, excluded"
+  },
+  "latency_s": {
+    "e2e": 45.97851681150496,
+    "TEXT_ENCODER": 7.491203483194113,
+    "DIT_GEN": 29.7997004725039,
+    "VAE_DECODE": 8.681750152260065
+  },
+  "step_s": {
+    "per_step": [
+      1.4888619929552078,
+      1.480105897411704,
+      1.4816733971238136,
+      1.4851875845342875,
+      1.486864484846592,
+      1.4876988511532545,
+      1.488745680078864,
+      1.4902126342058182,
+      1.4918263051658869,
+      1.4923513736575842,
+      1.4933916255831718,
+      1.4941961877048016,
+      1.4946525637060404,
+      1.4934842512011528,
+      1.489690413698554,
+      1.4903185926377773,
+      1.489726234227419,
+      1.4898833632469177,
+      1.4903149772435427,
+      1.4902470614761114
+    ],
+    "median": 1.490047998726368,
+    "mean": 1.489471673592925,
+    "min": 1.480105897411704,
+    "max": 1.4946525637060404
+  },
+  "dit_seq_len": 32760,
+  "latents_shape": [
+    1,
+    16,
+    21,
+    60,
+    104
+  ],
+  "peak_vram_alloc_gib": [
+    13.230239391326904,
+    11.787056922912598
+  ],
+  "telemetry": {
+    "kind": "zipomni.power",
+    "summary": {
+      "devices": [
+        0,
+        1
+      ],
+      "hz": 10.0,
+      "static": [
+        {
+          "gpu": 0,
+          "name": "NVIDIA GeForce RTX 4090",
+          "pci_bus_id": "00000000:01:00.0",
+          "power_limit_w": 450.0,
+          "default_power_limit_w": 450.0,
+          "max_sm_clock_mhz": 3105,
+          "max_mem_clock_mhz": 10501
+        },
+        {
+          "gpu": 1,
+          "name": "NVIDIA GeForce RTX 4090",
+          "pci_bus_id": "00000000:41:00.0",
+          "power_limit_w": 450.0,
+          "default_power_limit_w": 450.0,
+          "max_sm_clock_mhz": 3105,
+          "max_mem_clock_mhz": 10501
+        }
+      ],
+      "tokens": 0,
+      "requests": 0,
+      "gpus": {
+        "0": {
+          "n_samples": 460,
+          "duration_s": 45.982928382232785,
+          "energy_j": 16350.968067128211,
+          "energy_j_trapezoid": 16350.968067128211,
+          "energy_j_hw_counter": 15042.474,
+          "mean_power_w": 355.9878630434782,
+          "peak_power_w": 435.083,
+          "mean_sm_clock_mhz": 2640.4239130434785,
+          "busy_mean_sm_clock_mhz": 2653.2329842931936,
+          "busy_mean_power_w": 412.52654712041885,
+          "busy_fraction": 0.8304347826086956,
+          "min_sm_clock_mhz": 2505,
+          "max_sm_clock_mhz": 2745,
+          "mean_mem_clock_mhz": 10251.0,
+          "mean_temp_c": 70.56521739130434,
+          "max_temp_c": 79,
+          "mean_util_gpu": 84.80434782608695,
+          "sw_power_cap_pct": 60.0,
+          "busy_sw_power_cap_pct": 72.25130890052355,
+          "thermal_slowdown_pct": 0.0,
+          "hw_slowdown_pct": 0.0,
+          "idle_pct": 0.0
+        },
+        "1": {
+          "n_samples": 460,
+          "duration_s": 45.982928382232785,
+          "energy_j": 13394.732669139266,
+          "energy_j_trapezoid": 13394.732669139266,
+          "energy_j_hw_counter": 11393.281,
+          "mean_power_w": 291.34585869565217,
+          "peak_power_w": 420.565,
+          "mean_sm_clock_mhz": 2335.9239130434785,
+          "busy_mean_sm_clock_mhz": 2662.25,
+          "busy_mean_power_w": 413.90431666666666,
+          "busy_fraction": 0.6521739130434783,
+          "min_sm_clock_mhz": 210,
+          "max_sm_clock_mhz": 2745,
+          "mean_mem_clock_mhz": 8979.945652173914,
+          "mean_temp_c": 66.44130434782609,
+          "max_temp_c": 79,
+          "mean_util_gpu": 65.21739130434783,
+          "sw_power_cap_pct": 57.608695652173914,
+          "busy_sw_power_cap_pct": 88.33333333333333,
+          "thermal_slowdown_pct": 0.0,
+          "hw_slowdown_pct": 0.0,
+          "idle_pct": 14.130434782608695
+        }
+      },
+      "total_energy_j": 29745.700736267478,
+      "mean_sm_clock_mhz": 2488.1739130434785,
+      "sw_power_cap_pct": 58.80434782608695,
+      "busy_mean_sm_clock_mhz": 2657.741492146597
+    },
+    "per_stage": {
+      "TEXT_ENCODER": {
+        "energy_j": 863.2145850378585,
+        "mean_sm_clock_mhz": 1700.2702702702702,
+        "sw_power_cap_pct": 0.0,
+        "gpus": {
+          "0": {
+            "energy_j": 574.6587569450832,
+            "mean_power_w": 78.76382432432433,
+            "mean_sm_clock_mhz": 2571.689189189189,
+            "busy_mean_sm_clock_mhz": null
+          },
+          "1": {
+            "energy_j": 288.5558280927753,
+            "mean_power_w": 39.65190540540541,
+            "mean_sm_clock_mhz": 828.8513513513514,
+            "busy_mean_sm_clock_mhz": null
+          }
+        }
+      },
+      "DIT_GEN": {
+        "energy_j": 24478.763357053143,
+        "mean_sm_clock_mhz": 2639.4211409395975,
+        "sw_power_cap_pct": 89.59731543624162,
+        "gpus": {
+          "0": {
+            "energy_j": 12320.508617509628,
+            "mean_power_w": 414.3025369127517,
+            "mean_sm_clock_mhz": 2638.238255033557,
+            "busy_mean_sm_clock_mhz": 2637.1525423728813
+          },
+          "1": {
+            "energy_j": 12158.254739543516,
+            "mean_power_w": 408.75672818791946,
+            "mean_sm_clock_mhz": 2640.6040268456377,
+            "busy_mean_sm_clock_mhz": 2661.2244897959185
+          }
+        }
+      },
+      "VAE_DECODE": {
+        "energy_j": 4293.780106040619,
+        "mean_sm_clock_mhz": 2639.9137931034484,
+        "sw_power_cap_pct": 4.022988505747126,
+        "gpus": {
+          "0": {
+            "energy_j": 3397.311710547544,
+            "mean_power_w": 395.24983908045976,
+            "mean_sm_clock_mhz": 2707.7586206896553,
+            "busy_mean_sm_clock_mhz": 2707.7586206896553
+          },
+          "1": {
+            "energy_j": 896.468395493075,
+            "mean_power_w": 105.85089655172415,
+            "mean_sm_clock_mhz": 2572.0689655172414,
+            "busy_mean_sm_clock_mhz": 2712.5
+          }
+        }
+      }
+    },
+    "trace_csv": "/data2/koi/worktrees/zipomni/results/wan/traces/zipomni_cfgp_f81_nfe20_dit_t2v_03.csv"
+  },
+  "frames_npz": "/data2/koi/worktrees/zipomni/results/wan/frames/zipomni_cfgp_f81_nfe20_dit_t2v_03.npz",
+  "frames_shape": [
+    81,
+    480,
+    832,
+    3
+  ],
+  "load_s": 8.948916932567954
+}

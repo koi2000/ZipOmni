@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T04:06:41+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "benchmarks/exp4_fidelity.py",
+      "--model",
+      "Qwen3-Omni-30B-A3B-Instruct",
+      "--modes",
+      "bf16,zipomni",
+      "--placement",
+      "layer_split",
+      "--max-new",
+      "32",
+      "--talker-max",
+      "100",
+      "--no-talker",
+      "--stream-bf16-ref"
+    ],
+    "git_rev": "uncommitted",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "experiment": "exp4_fidelity",
+  "model": "Qwen3-Omni-30B-A3B-Instruct",
+  "placement": "layer_split",
+  "prompt_ids": [
+    "text_decode_01",
+    "img_urban_01",
+    "aud_short_5s_01"
+  ],
+  "modes": {
+    "bf16": {
+      "text_summary": {
+        "top1_agreement_pct": 100.0,
+        "top64_kl_mean": 0.0,
+        "top64_kl_p99": 0.0,
+        "logit_rel_l2": 0.0,
+        "ppl_ref": 5.007748494675265,
+        "ppl_cand": 5.007748494675265,
+        "delta_ppl": 0.0,
+        "greedy_token_match_pct": 100.0,
+        "bit_exact_logits": true
+      },
+      "audio_summary": {},
+      "per_prompt": {
+        "text_decode_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 1.8338810693690453,
+            "ppl_cand": 1.8338810693690453,
+            "delta_ppl": 0.0,
+            "n_positions": 32,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": false
+          },
+          "ref_text_preview": "",
+          "cand_text_preview": ""
+        },
+        "img_urban_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 10.012186159872755,
+            "ppl_cand": 10.012186159872755,
+            "delta_ppl": 0.0,
+            "n_positions": 32,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": false
+          },
+          "ref_text_preview": "",
+          "cand_text_preview": ""
+        },
+        "aud_short_5s_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0,
+            "top64_kl_p95": 0.0,
+            "top64_kl_p99": 0.0,
+            "top64_kl_max": 0.0,
+            "logit_rel_l2": 0.0,
+            "bit_exact_logits": true,
+            "ppl_ref": 3.177178254783993,
+            "ppl_cand": 3.177178254783993,
+            "delta_ppl": 0.0,
+            "n_positions": 32,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": false
+          },
+          "ref_text_preview": "",
+          "cand_text_preview": ""
+        }
+      }
+    },
+    "zipomni": {
+      "text_summary": {
+        "top1_agreement_pct": 97.91666666666667,
+        "top64_kl_mean": 0.005644336963693301,
+        "top64_kl_p99": 0.05735892057418823,
+        "logit_rel_l2": 0.05318576086847828,
+        "ppl_ref": 5.007748494675265,
+        "ppl_cand": 4.776832622782412,
+        "delta_ppl": -0.23091587189285248,
+        "greedy_token_match_pct": 100.0,
+        "bit_exact_logits": false
+      },
+      "audio_summary": {},
+      "per_prompt": {
+        "text_decode_01": {
+          "text": {
+            "top1_agreement_pct": 96.875,
+            "top64_kl_mean": 0.008441425859928131,
+            "top64_kl_p95": 0.030678801238536835,
+            "top64_kl_p99": 0.05735892057418823,
+            "top64_kl_max": 0.06823578476905823,
+            "logit_rel_l2": 0.07041419440212342,
+            "bit_exact_logits": false,
+            "ppl_ref": 1.8338810693690453,
+            "ppl_cand": 1.783649420025005,
+            "delta_ppl": -0.05023164934404023,
+            "n_positions": 32,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": false
+          },
+          "ref_text_preview": "",
+          "cand_text_preview": "Pipeline parallelism splits a large multimodal transformer into sequential stages, each placed on a different GPU, so each GPU only stores the parameters and ac"
+        },
+        "img_urban_01": {
+          "text": {
+            "top1_agreement_pct": 100.0,
+            "top64_kl_mean": 0.0046331495977938175,
+            "top64_kl_p95": 0.014121869578957558,
+            "top64_kl_p99": 0.0183823611587286,
+            "top64_kl_max": 0.01911153830587864,
+            "logit_rel_l2": 0.057535954630692165,
+            "bit_exact_logits": false,
+            "ppl_ref": 10.012186159872755,
+            "ppl_cand": 9.319840808017645,
+            "delta_ppl": -0.6923453518551099,
+            "n_positions": 32,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": false
+          },
+          "ref_text_preview": "",
+          "cand_text_preview": "Of course. Here is the description of the description of the description of the description of the description of the description of the image:\n\nA city skyline:"
+        },
+        "aud_short_5s_01": {
+          "text": {
+            "top1_agreement_pct": 96.875,
+            "top64_kl_mean": 0.003858435433357954,
+            "top64_kl_p95": 0.012168848887085915,
+            "top64_kl_p99": 0.022377977147698402,
+            "top64_kl_max": 0.026183120906352997,
+            "logit_rel_l2": 0.03160713357261924,
+            "bit_exact_logits": false,
+            "ppl_ref": 3.177178254783993,
+            "ppl_cand": 3.2270076403045858,
+            "delta_ppl": 0.049829385520592684,
+            "n_positions": 32,
+            "greedy_token_match_pct": 100.0,
+            "greedy_exact_match": true
+          },
+          "audio": {
+            "available": false
+          },
+          "ref_text_preview": "",
+          "cand_text_preview": "*   **Acoustic Rhythm:** The sound is a simple, slow, and steady rhythm. It consists of three distinct sounds in sequence: a short,"
+        }
+      }
+    }
+  }
+}

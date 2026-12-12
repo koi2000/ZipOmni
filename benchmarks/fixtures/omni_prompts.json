@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.0",
+  "fixture_root": "/data2/koi/worktrees/zipomni/benchmarks/fixtures",
+  "description": "Structured multimodal evaluation prompt suite for ZipOmni (Text, Image+Text, Audio+Text, Video+Audio+Text, and Text->Video DiT).",
+  "assets": {
+    "images": [
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/images/scene_urban_1024.png",
+        "relpath": "images/scene_urban_1024.png",
+        "width": 1024,
+        "height": 1024,
+        "source": "synthetic_urban_scene"
+      },
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/images/scene_chart_768.png",
+        "relpath": "images/scene_chart_768.png",
+        "width": 768,
+        "height": 768,
+        "source": "synthetic_scientific_chart"
+      },
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/images/scene_objects_768.png",
+        "relpath": "images/scene_objects_768.png",
+        "width": 768,
+        "height": 768,
+        "source": "synthetic_studio_objects"
+      },
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/images/scene_h3_real_1344x768.png",
+        "relpath": "images/scene_h3_real_1344x768.png",
+        "width": 1344,
+        "height": 768,
+        "source": "/data/koi/h3/profiling/prod768_20nfe_raw_20261127t070120z/outputs/raw20.mp4"
+      },
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/images/scene_h3_real_768.png",
+        "relpath": "images/scene_h3_real_768.png",
+        "width": 768,
+        "height": 768,
+        "source": "/data/koi/h3/profiling/prod768_20nfe_raw_20261127t070120z/outputs/raw20.mp4"
+      },
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/images/scene_h3_real_1024.png",
+        "relpath": "images/scene_h3_real_1024.png",
+        "width": 1024,
+        "height": 1024,
+        "source": "/data/koi/h3/profiling/prod768_20nfe_raw_20261127t070120z/outputs/raw20.mp4"
+      }
+    ],
+    "audio": [
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/audio/speech_harmonic_5s_16k.wav",
+        "relpath": "audio/speech_harmonic_5s_16k.wav",
+        "sample_rate": 16000,
+        "channels": 1,
+        "duration_s": 5.0,
+        "rms": 0.13206,
+        "size_bytes": 160044,
+        "source": "synthetic_formant_speech"
+      },
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/audio/speech_harmonic_15s_16k.wav",
+        "relpath": "audio/speech_harmonic_15s_16k.wav",
+        "sample_rate": 16000,
+        "channels": 1,
+        "duration_s": 15.0,
+        "rms": 0.12549,
+        "size_bytes": 480044,
+        "source": "synthetic_formant_speech"
+      },
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/audio/speech_harmonic_30s_16k.wav",
+        "relpath": "audio/speech_harmonic_30s_16k.wav",
+        "sample_rate": 16000,
+        "channels": 1,
+        "duration_s": 30.0,
+        "rms": 0.12857,
+        "size_bytes": 960044,
+        "source": "synthetic_formant_speech"
+      },
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/audio/h3_real_audio_4s_16k.wav",
+        "relpath": "audio/h3_real_audio_4s_16k.wav",
+        "sample_rate": 16000,
+        "channels": 1,
+        "duration_s": 4.48,
+        "rms": 0.0307,
+        "size_bytes": 143404,
+        "source": "/data/koi/h3/profiling/prod768_20nfe_raw_20261127t070120z/outputs/raw20.mp4"
+      }
+    ],
+    "videos": [
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/videos/clip_synthetic_motion_4s_24fps.mp4",
+        "relpath": "videos/clip_synthetic_motion_4s_24fps.mp4",
+        "width": 768,
+        "height": 432,
+        "fps": 24,
+        "frames": 96,
+        "duration_s": 4.0,
+        "has_audio": true,
+        "audio_sample_rate": 16000,
+        "size_bytes": 261797,
+        "source": "synthetic_multiobject_av"
+      },
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/videos/clip_h3_real_768p_24fps.mp4",
+        "relpath": "videos/clip_h3_real_768p_24fps.mp4",
+        "width": 1344,
+        "height": 768,
+        "fps": 24.0,
+        "frames": 107,
+        "duration_s": 4.458,
+        "has_audio": true,
+        "audio_sample_rate": 32000,
+        "size_bytes": 532651,
+        "source": "/data/koi/h3/profiling/prod768_20nfe_raw_20261127t070120z/outputs/raw20.mp4"
+      },
+      {
+        "path": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/videos/clip_h3_baseline_768p_24fps.mp4",
+        "relpath": "videos/clip_h3_baseline_768p_24fps.mp4",
+        "width": 1344,
+        "height": 768,
+        "fps": 24.0,
+        "frames": 107,
+        "duration_s": 4.458,
+        "has_audio": true,
+        "audio_sample_rate": 32000,
+        "size_bytes": 424504,
+        "source": "/data/koi/h3/profiling/sage_768_20261127t162521z/baseline/outputs/baseline.mp4"
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "id": "text_decode_01",
+      "category": "text_only",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text",
+        "audio"
+      ],
+      "workload_profile": "decode_heavy",
+      "system_prompt": "You are Qwen, a virtual human developed by the Qwen Team, Alibaba Group, capable of perceiving auditory and visual inputs, as well as generating text and speech.",
+      "user_text": "Explain how pipeline parallelism reduces memory pressure when serving large multimodal transformers across two GPUs, in four concise sentences.",
+      "max_new_tokens": 128
+    },
+    {
+      "id": "text_prefill_02",
+      "category": "text_only",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "workload_profile": "prefill_heavy",
+      "system_prompt": "You are a helpful systems engineering assistant.",
+      "user_text": "Analyze the following GPU serving telemetry log and summarize the top three bottlenecks across prefill compute saturation, PCIe host-staged inter-GPU transfers, and software power-cap clock throttling. [t=000s gpu0_pwr=425W gpu0_clk=2310MHz gpu1_pwr=240W stage=decode itl_ms=18.4] [t=001s gpu0_pwr=426W gpu0_clk=2250MHz gpu1_pwr=241W stage=prefill itl_ms=19.7] [t=002s gpu0_pwr=427W gpu0_clk=2190MHz gpu1_pwr=242W stage=prefill itl_ms=21.0] [t=003s gpu0_pwr=428W gpu0_clk=2130MHz gpu1_pwr=243W stage=decode itl_ms=22.3] [t=004s gpu0_pwr=429W gpu0_clk=2070MHz gpu1_pwr=244W stage=prefill itl_ms=23.6] [t=005s gpu0_pwr=430W gpu0_clk=2310MHz gpu1_pwr=245W stage=prefill itl_ms=24.9] [t=006s gpu0_pwr=431W gpu0_clk=2250MHz gpu1_pwr=246W stage=decode itl_ms=26.2] [t=007s gpu0_pwr=432W gpu0_clk=2190MHz gpu1_pwr=247W stage=prefill itl_ms=18.4] [t=008s gpu0_pwr=433W gpu0_clk=2130MHz gpu1_pwr=248W stage=prefill itl_ms=19.7] [t=009s gpu0_pwr=434W gpu0_clk=2070MHz gpu1_pwr=249W stage=decode itl_ms=21.0] [t=010s gpu0_pwr=435W gpu0_clk=2310MHz gpu1_pwr=250W stage=prefill itl_ms=22.3] [t=011s gpu0_pwr=436W gpu0_clk=2250MHz gpu1_pwr=251W stage=prefill itl_ms=23.6] [t=012s gpu0_pwr=437W gpu0_clk=2190MHz gpu1_pwr=252W stage=decode itl_ms=24.9] [t=013s gpu0_pwr=438W gpu0_clk=2130MHz gpu1_pwr=253W stage=prefill itl_ms=26.2] [t=014s gpu0_pwr=439W gpu0_clk=2070MHz gpu1_pwr=254W stage=prefill itl_ms=18.4] [t=015s gpu0_pwr=440W gpu0_clk=2310MHz gpu1_pwr=255W stage=decode itl_ms=19.7] [t=016s gpu0_pwr=441W gpu0_clk=2250MHz gpu1_pwr=256W stage=prefill itl_ms=21.0] [t=017s gpu0_pwr=442W gpu0_clk=2190MHz gpu1_pwr=257W stage=prefill itl_ms=22.3] [t=018s gpu0_pwr=443W gpu0_clk=2130MHz gpu1_pwr=258W stage=decode itl_ms=23.6] [t=019s gpu0_pwr=444W gpu0_clk=2070MHz gpu1_pwr=259W stage=prefill itl_ms=24.9] [t=020s gpu0_pwr=445W gpu0_clk=2310MHz gpu1_pwr=260W stage=prefill itl_ms=26.2] [t=021s gpu0_pwr=446W gpu0_clk=2250MHz gpu1_pwr=261W stage=decode itl_ms=18.4] [t=022s gpu0_pwr=447W gpu0_clk=2190MHz gpu1_pwr=262W stage=prefill itl_ms=19.7] [t=023s gpu0_pwr=448W gpu0_clk=2130MHz gpu1_pwr=263W stage=prefill itl_ms=21.0] [t=024s gpu0_pwr=449W gpu0_clk=2070MHz gpu1_pwr=264W stage=decode itl_ms=22.3] [t=025s gpu0_pwr=425W gpu0_clk=2310MHz gpu1_pwr=265W stage=prefill itl_ms=23.6] [t=026s gpu0_pwr=426W gpu0_clk=2250MHz gpu1_pwr=266W stage=prefill itl_ms=24.9] [t=027s gpu0_pwr=427W gpu0_clk=2190MHz gpu1_pwr=267W stage=decode itl_ms=26.2] [t=028s gpu0_pwr=428W gpu0_clk=2130MHz gpu1_pwr=268W stage=prefill itl_ms=18.4] [t=029s gpu0_pwr=429W gpu0_clk=2070MHz gpu1_pwr=269W stage=prefill itl_ms=19.7] [t=030s gpu0_pwr=430W gpu0_clk=2310MHz gpu1_pwr=270W stage=decode itl_ms=21.0] [t=031s gpu0_pwr=431W gpu0_clk=2250MHz gpu1_pwr=271W stage=prefill itl_ms=22.3] [t=032s gpu0_pwr=432W gpu0_clk=2190MHz gpu1_pwr=272W stage=prefill itl_ms=23.6] [t=033s gpu0_pwr=433W gpu0_clk=2130MHz gpu1_pwr=273W stage=decode itl_ms=24.9] [t=034s gpu0_pwr=434W gpu0_clk=2070MHz gpu1_pwr=274W stage=prefill itl_ms=26.2] [t=035s gpu0_pwr=435W gpu0_clk=2310MHz gpu1_pwr=275W stage=prefill itl_ms=18.4] [t=036s gpu0_pwr=436W gpu0_clk=2250MHz gpu1_pwr=276W stage=decode itl_ms=19.7] [t=037s gpu0_pwr=437W gpu0_clk=2190MHz gpu1_pwr=277W stage=prefill itl_ms=21.0] [t=038s gpu0_pwr=438W gpu0_clk=2130MHz gpu1_pwr=278W stage=prefill itl_ms=22.3] [t=039s gpu0_pwr=439W gpu0_clk=2070MHz gpu1_pwr=279W stage=decode itl_ms=23.6] [t=040s gpu0_pwr=440W gpu0_clk=2310MHz gpu1_pwr=240W stage=prefill itl_ms=24.9] [t=041s gpu0_pwr=441W gpu0_clk=2250MHz gpu1_pwr=241W stage=prefill itl_ms=26.2] [t=042s gpu0_pwr=442W gpu0_clk=2190MHz gpu1_pwr=242W stage=decode itl_ms=18.4] [t=043s gpu0_pwr=443W gpu0_clk=2130MHz gpu1_pwr=243W stage=prefill itl_ms=19.7] [t=044s gpu0_pwr=444W gpu0_clk=2070MHz gpu1_pwr=244W stage=prefill itl_ms=21.0] [t=045s gpu0_pwr=445W gpu0_clk=2310MHz gpu1_pwr=245W stage=decode itl_ms=22.3] [t=046s gpu0_pwr=446W gpu0_clk=2250MHz gpu1_pwr=246W stage=prefill itl_ms=23.6] [t=047s gpu0_pwr=447W gpu0_clk=2190MHz gpu1_pwr=247W stage=prefill itl_ms=24.9] [t=048s gpu0_pwr=448W gpu0_clk=2130MHz gpu1_pwr=248W stage=decode itl_ms=26.2] [t=049s gpu0_pwr=449W gpu0_clk=2070MHz gpu1_pwr=249W stage=prefill itl_ms=18.4] [t=050s gpu0_pwr=425W gpu0_clk=2310MHz gpu1_pwr=250W stage=prefill itl_ms=19.7] [t=051s gpu0_pwr=426W gpu0_clk=2250MHz gpu1_pwr=251W stage=decode itl_ms=21.0] [t=052s gpu0_pwr=427W gpu0_clk=2190MHz gpu1_pwr=252W stage=prefill itl_ms=22.3] [t=053s gpu0_pwr=428W gpu0_clk=2130MHz gpu1_pwr=253W stage=prefill itl_ms=23.6] [t=054s gpu0_pwr=429W gpu0_clk=2070MHz gpu1_pwr=254W stage=decode itl_ms=24.9] [t=055s gpu0_pwr=430W gpu0_clk=2310MHz gpu1_pwr=255W stage=prefill itl_ms=26.2] [t=056s gpu0_pwr=431W gpu0_clk=2250MHz gpu1_pwr=256W stage=prefill itl_ms=18.4] [t=057s gpu0_pwr=432W gpu0_clk=2190MHz gpu1_pwr=257W stage=decode itl_ms=19.7] [t=058s gpu0_pwr=433W gpu0_clk=2130MHz gpu1_pwr=258W stage=prefill itl_ms=21.0] [t=059s gpu0_pwr=434W gpu0_clk=2070MHz gpu1_pwr=259W stage=prefill itl_ms=22.3] [t=060s gpu0_pwr=435W gpu0_clk=2310MHz gpu1_pwr=260W stage=decode itl_ms=23.6] [t=061s gpu0_pwr=436W gpu0_clk=2250MHz gpu1_pwr=261W stage=prefill itl_ms=24.9] [t=062s gpu0_pwr=437W gpu0_clk=2190MHz gpu1_pwr=262W stage=prefill itl_ms=26.2] [t=063s gpu0_pwr=438W gpu0_clk=2130MHz gpu1_pwr=263W stage=decode itl_ms=18.4]",
+      "max_new_tokens": 96
+    },
+    {
+      "id": "img_urban_01",
+      "category": "image_text_to_text_audio",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text",
+        "audio"
+      ],
+      "workload_profile": "balanced",
+      "image": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/images/scene_urban_1024.png",
+      "image_relpath": "images/scene_urban_1024.png",
+      "user_text": "Describe the waterfront skyline in this image and read out the station sign text aloud.",
+      "max_new_tokens": 128
+    },
+    {
+      "id": "img_chart_02",
+      "category": "image_text_to_text_audio",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text",
+        "audio"
+      ],
+      "workload_profile": "balanced",
+      "image": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/images/scene_chart_768.png",
+      "image_relpath": "images/scene_chart_768.png",
+      "user_text": "Summarize the throughput trend in the top chart and identify which stage has the highest latency in the bottom bar chart.",
+      "max_new_tokens": 128
+    },
+    {
+      "id": "img_objects_03",
+      "category": "image_text_to_text_audio",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text",
+        "audio"
+      ],
+      "workload_profile": "balanced",
+      "image": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/images/scene_objects_768.png",
+      "image_relpath": "images/scene_objects_768.png",
+      "user_text": "List the geometric objects visible in this scene, their colors, and their relative positions.",
+      "max_new_tokens": 96
+    },
+    {
+      "id": "img_h3_real_04",
+      "category": "image_text_to_text_audio",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text",
+        "audio"
+      ],
+      "workload_profile": "balanced",
+      "image": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/images/scene_h3_real_1024.png",
+      "image_relpath": "images/scene_h3_real_1024.png",
+      "user_text": "Describe the lighting, subject, and environment in this frame in vivid spoken detail.",
+      "max_new_tokens": 128
+    },
+    {
+      "id": "aud_short_5s_01",
+      "category": "audio_text_to_text_audio",
+      "input_modalities": [
+        "audio",
+        "text"
+      ],
+      "output_modalities": [
+        "text",
+        "audio"
+      ],
+      "workload_profile": "streaming_audio",
+      "audio": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/audio/speech_harmonic_5s_16k.wav",
+      "audio_relpath": "audio/speech_harmonic_5s_16k.wav",
+      "audio_duration_s": 5.0,
+      "user_text": "Listen to this 5-second audio clip and describe its acoustic rhythm, pitch contour, and cadence.",
+      "max_new_tokens": 96
+    },
+    {
+      "id": "aud_med_15s_02",
+      "category": "audio_text_to_text_audio",
+      "input_modalities": [
+        "audio",
+        "text"
+      ],
+      "output_modalities": [
+        "text",
+        "audio"
+      ],
+      "workload_profile": "streaming_audio",
+      "audio": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/audio/speech_harmonic_15s_16k.wav",
+      "audio_relpath": "audio/speech_harmonic_15s_16k.wav",
+      "audio_duration_s": 15.0,
+      "user_text": "Analyze the phrasing, pauses, and tonal structure of this 15-second audio recording and respond conversationally.",
+      "max_new_tokens": 128
+    },
+    {
+      "id": "aud_long_30s_03",
+      "category": "audio_text_to_text_audio",
+      "input_modalities": [
+        "audio",
+        "text"
+      ],
+      "output_modalities": [
+        "text",
+        "audio"
+      ],
+      "workload_profile": "prefill_heavy",
+      "audio": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/audio/speech_harmonic_30s_16k.wav",
+      "audio_relpath": "audio/speech_harmonic_30s_16k.wav",
+      "audio_duration_s": 30.0,
+      "user_text": "Provide a concise audio summary of this full 30-second clip, noting tempo shifts and silent intervals.",
+      "max_new_tokens": 128
+    },
+    {
+      "id": "vid_synthetic_av_01",
+      "category": "video_audio_text_to_text_audio",
+      "input_modalities": [
+        "video",
+        "audio",
+        "text"
+      ],
+      "output_modalities": [
+        "text",
+        "audio"
+      ],
+      "workload_profile": "prefill_heavy",
+      "video": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/videos/clip_synthetic_motion_4s_24fps.mp4",
+      "video_relpath": "videos/clip_synthetic_motion_4s_24fps.mp4",
+      "use_audio_in_video": true,
+      "user_text": "Describe the moving objects in this 4-second video, their trajectories, and the accompanying audio.",
+      "max_new_tokens": 128
+    },
+    {
+      "id": "vid_h3_real_av_02",
+      "category": "video_audio_text_to_text_audio",
+      "input_modalities": [
+        "video",
+        "audio",
+        "text"
+      ],
+      "output_modalities": [
+        "text",
+        "audio"
+      ],
+      "workload_profile": "prefill_heavy",
+      "video": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/videos/clip_h3_real_768p_24fps.mp4",
+      "video_relpath": "videos/clip_h3_real_768p_24fps.mp4",
+      "use_audio_in_video": true,
+      "user_text": "Watch this video and listen to its soundtrack. Summarize what happens visually and aurally from start to finish.",
+      "max_new_tokens": 128
+    },
+    {
+      "id": "dit_t2v_01",
+      "category": "text_to_video_dit",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "video"
+      ],
+      "workload_profile": "dit_video",
+      "prompt": "A golden retriever running joyfully along a sunlit ocean beach at sunset, cinematic slow motion, sparkling waves, warm volumetric lighting, 4k detailed fur.",
+      "negative_prompt": "blurry, distorted, low quality, static, watermark, artifacts",
+      "height": 480,
+      "width": 832,
+      "num_frames": 33,
+      "fps": 16,
+      "num_inference_steps": 20,
+      "guidance_scale": 5.0,
+      "seed": 42
+    },
+    {
+      "id": "dit_t2v_02",
+      "category": "text_to_video_dit",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "video"
+      ],
+      "workload_profile": "dit_video",
+      "prompt": "Aerial drone glide over a neon-lit cyberpunk harbor city at night after rain, reflections rippling on dark water, autonomous ferries moving smoothly, ultra-detailed cinematography.",
+      "negative_prompt": "blurry, flickering, deformed, text overlay, low contrast",
+      "height": 480,
+      "width": 832,
+      "num_frames": 49,
+      "fps": 16,
+      "num_inference_steps": 30,
+      "guidance_scale": 5.0,
+      "seed": 1337
+    },
+    {
+      "id": "dit_t2v_03",
+      "category": "text_to_video_dit",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "video"
+      ],
+      "workload_profile": "dit_video",
+      "prompt": "Close-up studio macro shot of a glass prism rotating on dark slate, splitting a beam of white light into crisp rainbow caustics, smooth camera dolly.",
+      "negative_prompt": "grainy, jittery, overexposed, low resolution",
+      "height": 480,
+      "width": 832,
+      "num_frames": 33,
+      "fps": 16,
+      "num_inference_steps": 20,
+      "guidance_scale": 5.0,
+      "seed": 2026
+    }
+  ]
+}

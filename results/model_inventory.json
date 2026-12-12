@@ -1,0 +1,990 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-12T18:21:15Z",
+  "compression_assumptions": {
+    "ziptc_bytes_per_elem": 1.016,
+    "ziptc_ratio_vs_bf16": 1.969,
+    "zipfloat_bytes_per_elem": 1.3889,
+    "zipfloat_ratio_vs_bf16": 1.44,
+    "hardware_target": "2x NVIDIA RTX 4090 (24 GiB each, 48 GiB total, SM89, P2P=False)",
+    "notes": "Non-compressible layers (embeddings, lm_head, codec_head, norms, biases, MoE routers, convs, FP32 BigVGAN/DiT vocoders) remain lossless in BF16/FP32."
+  },
+  "storage_hygiene": {
+    "deepseek_archive_dir": "/data/koi/deepseek_archive",
+    "migrated_from_data2": [
+      "kllm_dsv4",
+      "sybil_image",
+      "sybil-image.tar",
+      "dsv4_dataset",
+      "strata-dsv41-engine",
+      "models/DeepSeek-V4.1-Flash-engram",
+      "models/Mia-DeepSeek-V4.1-Flash-EXL3-3.0bpw"
+    ],
+    "skipped_root_owned_0600": [
+      "/data2/koi/models/DSV41-EXL3-3090-D010 (2.8 GiB, root:root mode 0600)"
+    ],
+    "preserved_untouched": [
+      "/data2/koi/models/Qwen*",
+      "/data/koi/h3/weights/MiniMax-H3"
+    ]
+  },
+  "disk_usage": {
+    "/data2": {
+      "total_gib": 7391.25,
+      "used_gib": 6650.99,
+      "free_gib": 367.69,
+      "used_pct": 90.0
+    },
+    "/data": {
+      "total_gib": 22261.79,
+      "used_gib": 10139.52,
+      "free_gib": 11004.67,
+      "used_pct": 45.5
+    }
+  },
+  "fixtures_manifest": "/data2/koi/worktrees/zipomni/benchmarks/fixtures/omni_prompts.json",
+  "models": {
+    "Qwen2.5-Omni-3B": {
+      "repo_id": "Qwen/Qwen2.5-Omni-3B",
+      "priority": "priority_1",
+      "local_path": "/data2/koi/omni_models/Qwen2.5-Omni-3B",
+      "complete": true,
+      "incomplete_files": [],
+      "disk_size_bytes": 11989104612,
+      "disk_size_gb": 11.989,
+      "disk_size_gib": 11.166,
+      "safetensors_files": 3,
+      "architecture": {
+        "family": "Qwen2.5-Omni (Dense Thinker-Talker-DiT)",
+        "is_moe": false,
+        "thinker_text": {
+          "num_layers": 36,
+          "hidden_size": 2048,
+          "intermediate_size": 11008,
+          "num_attention_heads": 16,
+          "num_key_value_heads": 2,
+          "head_dim": 128,
+          "vocab_size": 151936
+        },
+        "vision_encoder": {
+          "num_layers": 32,
+          "hidden_size": 1280,
+          "num_heads": 16,
+          "out_hidden_size": 2048,
+          "patch_size": 14
+        },
+        "audio_encoder": {
+          "num_layers": 32,
+          "d_model": 1280,
+          "num_heads": 20,
+          "ffn_dim": 5120
+        },
+        "talker": {
+          "num_layers": 24,
+          "hidden_size": 896,
+          "intermediate_size": 4864,
+          "num_attention_heads": 14,
+          "num_key_value_heads": 2,
+          "vocab_size": 8448
+        },
+        "token2wav_dit": {
+          "num_layers": 22,
+          "dim": 1024,
+          "heads": 16,
+          "head_dim": 64,
+          "ff_mult": 2,
+          "mel_dim": 80,
+          "forced_dtype": "float32"
+        },
+        "token2wav_bigvgan": {
+          "upsample_initial_channel": 1536,
+          "upsample_rates": [
+            5,
+            3,
+            2,
+            2,
+            2,
+            2
+          ],
+          "mel_dim": 80
+        }
+      },
+      "total_params": 5537120672,
+      "total_params_B": 5.5371,
+      "compressible_params_B": 4.6173,
+      "compressible_fraction": 0.8339,
+      "dtypes_B": {
+        "BF16": 5.0881,
+        "F32": 0.4491
+      },
+      "vram_weights_gib": {
+        "raw_checkpoint": 11.15,
+        "bf16": 11.15,
+        "zipfloat_lossless": 8.627,
+        "ziptc": 7.088,
+        "zipomni_hybrid": 7.213
+      },
+      "fits_hardware_weights": {
+        "bf16_1x4090_24GiB": true,
+        "bf16_2x4090_48GiB": true,
+        "ziptc_1x4090_24GiB": true,
+        "ziptc_2x4090_48GiB": true,
+        "zipomni_hybrid_2x4090_48GiB": true,
+        "zipfloat_2x4090_48GiB": true
+      },
+      "stages": {
+        "thinker_llm": {
+          "params_B": 3.3971,
+          "compressible_fraction": 0.8167,
+          "dtypes_B": {
+            "BF16": 3.3971
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 6.328,
+            "bf16": 6.328,
+            "zipfloat_lossless": 4.748,
+            "ziptc": 3.785,
+            "zipomni_hybrid": 3.785
+          }
+        },
+        "vision_encoder": {
+          "params_B": 0.6687,
+          "compressible_fraction": 0.997,
+          "dtypes_B": {
+            "BF16": 0.6687
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 1.246,
+            "bf16": 1.246,
+            "zipfloat_lossless": 0.866,
+            "ziptc": 0.635,
+            "zipomni_hybrid": 0.635
+          }
+        },
+        "audio_encoder": {
+          "params_B": 0.6377,
+          "compressible_fraction": 0.9907,
+          "dtypes_B": {
+            "BF16": 0.6377
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 1.188,
+            "bf16": 1.188,
+            "zipfloat_lossless": 0.828,
+            "ziptc": 0.609,
+            "zipomni_hybrid": 0.609
+          }
+        },
+        "talker_ar": {
+          "params_B": 0.3846,
+          "compressible_fraction": 0.9351,
+          "dtypes_B": {
+            "BF16": 0.3846
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 0.716,
+            "bf16": 0.716,
+            "zipfloat_lossless": 0.512,
+            "ziptc": 0.387,
+            "zipomni_hybrid": 0.512
+          }
+        },
+        "token2wav_dit": {
+          "params_B": 0.3336,
+          "compressible_fraction": 0.5534,
+          "dtypes_B": {
+            "F32": 0.3336
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 1.243,
+            "bf16": 1.243,
+            "zipfloat_lossless": 1.243,
+            "ziptc": 1.243,
+            "zipomni_hybrid": 1.243
+          }
+        },
+        "token2wav_vocoder": {
+          "params_B": 0.1154,
+          "compressible_fraction": 0.0,
+          "dtypes_B": {
+            "F32": 0.1154
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 0.43,
+            "bf16": 0.43,
+            "zipfloat_lossless": 0.43,
+            "ziptc": 0.43,
+            "zipomni_hybrid": 0.43
+          }
+        }
+      }
+    },
+    "Wan2.1-T2V-1.3B-Diffusers": {
+      "repo_id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "priority": "priority_1_diffusers",
+      "local_path": "/data2/koi/omni_models/Wan2.1-T2V-1.3B-Diffusers",
+      "complete": true,
+      "incomplete_files": [],
+      "disk_size_bytes": 28935653617,
+      "disk_size_gb": 28.936,
+      "disk_size_gib": 26.948,
+      "safetensors_files": 8,
+      "architecture": {
+        "family": "Wan2.1 T2V 1.3B (Diffusers: UMT5-XXL + 3D DiT + 3D Causal VAE)",
+        "is_moe": false,
+        "dit_transformer": {
+          "num_layers": 30,
+          "hidden_size": 1536,
+          "ffn_dim": 8960,
+          "num_attention_heads": 12,
+          "attention_head_dim": 128,
+          "in_channels": 16,
+          "out_channels": 16,
+          "patch_size": [
+            1,
+            2,
+            2
+          ],
+          "text_dim": 4096
+        },
+        "text_encoder": {
+          "model_type": "umt5",
+          "d_model": 4096,
+          "num_layers": 24,
+          "num_heads": 64,
+          "d_ff": 10240,
+          "vocab_size": 256384
+        },
+        "vae": {
+          "z_dim": 16,
+          "base_dim": 96,
+          "dim_mult": [
+            1,
+            2,
+            4,
+            4
+          ]
+        }
+      },
+      "total_params": 7226799667,
+      "total_params_B": 7.2268,
+      "compressible_params_B": 7.0772,
+      "compressible_fraction": 0.9793,
+      "dtypes_B": {
+        "F32": 7.2268
+      },
+      "vram_weights_gib": {
+        "raw_checkpoint": 26.922,
+        "bf16": 13.461,
+        "zipfloat_lossless": 9.433,
+        "ziptc": 6.975,
+        "zipomni_hybrid": 6.975
+      },
+      "fits_hardware_weights": {
+        "bf16_1x4090_24GiB": true,
+        "bf16_2x4090_48GiB": true,
+        "ziptc_1x4090_24GiB": true,
+        "ziptc_2x4090_48GiB": true,
+        "zipomni_hybrid_2x4090_48GiB": true,
+        "zipfloat_2x4090_48GiB": true
+      },
+      "stages": {
+        "text_encoder_umt5": {
+          "params_B": 5.6809,
+          "compressible_fraction": 1.0,
+          "dtypes_B": {
+            "F32": 5.6809
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 21.163,
+            "bf16": 10.582,
+            "zipfloat_lossless": 7.348,
+            "ziptc": 5.376,
+            "zipomni_hybrid": 5.376
+          }
+        },
+        "dit_video_transformer": {
+          "params_B": 1.419,
+          "compressible_fraction": 0.981,
+          "dtypes_B": {
+            "F32": 1.419
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 5.286,
+            "bf16": 2.643,
+            "zipfloat_lossless": 1.851,
+            "ziptc": 1.367,
+            "zipomni_hybrid": 1.367
+          }
+        },
+        "video_vae": {
+          "params_B": 0.1269,
+          "compressible_fraction": 0.0348,
+          "dtypes_B": {
+            "F32": 0.1269
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 0.473,
+            "bf16": 0.236,
+            "zipfloat_lossless": 0.234,
+            "ziptc": 0.232,
+            "zipomni_hybrid": 0.232
+          }
+        }
+      }
+    },
+    "Wan2.1-T2V-1.3B": {
+      "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+      "priority": "priority_1_raw",
+      "local_path": "/data2/koi/omni_models/Wan2.1-T2V-1.3B",
+      "complete": true,
+      "incomplete_files": [],
+      "disk_size_bytes": 17573830997,
+      "disk_size_gb": 17.574,
+      "disk_size_gib": 16.367,
+      "safetensors_files": 1,
+      "architecture": {
+        "family": "Wan2.1 T2V 1.3B (Native PyTorch Layout)",
+        "is_moe": false,
+        "dit_transformer": {
+          "_class_name": "WanModel",
+          "_diffusers_version": "0.30.0",
+          "dim": 1536,
+          "eps": 1e-06,
+          "ffn_dim": 8960,
+          "freq_dim": 256,
+          "in_dim": 16,
+          "model_type": "t2v",
+          "num_heads": 12,
+          "num_layers": 30,
+          "out_dim": 16,
+          "text_len": 512
+        }
+      },
+      "total_params": 1418996800,
+      "total_params_B": 1.419,
+      "compressible_params_B": 1.4062,
+      "compressible_fraction": 0.991,
+      "dtypes_B": {
+        "F32": 1.419
+      },
+      "vram_weights_gib": {
+        "raw_checkpoint": 5.286,
+        "bf16": 2.643,
+        "zipfloat_lossless": 1.843,
+        "ziptc": 1.354,
+        "zipomni_hybrid": 1.354
+      },
+      "fits_hardware_weights": {
+        "bf16_1x4090_24GiB": true,
+        "bf16_2x4090_48GiB": true,
+        "ziptc_1x4090_24GiB": true,
+        "ziptc_2x4090_48GiB": true,
+        "zipomni_hybrid_2x4090_48GiB": true,
+        "zipfloat_2x4090_48GiB": true
+      },
+      "stages": {
+        "dit_video_transformer": {
+          "params_B": 1.419,
+          "compressible_fraction": 0.991,
+          "dtypes_B": {
+            "F32": 1.419
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 5.286,
+            "bf16": 2.643,
+            "zipfloat_lossless": 1.843,
+            "ziptc": 1.354,
+            "zipomni_hybrid": 1.354
+          }
+        }
+      },
+      "additional_pth_bytes": 11869530298,
+      "additional_pth_gib": 11.054
+    },
+    "Qwen2.5-Omni-7B": {
+      "repo_id": "Qwen/Qwen2.5-Omni-7B",
+      "priority": "priority_2",
+      "local_path": "/data2/koi/omni_models/Qwen2.5-Omni-7B",
+      "complete": true,
+      "incomplete_files": [],
+      "disk_size_bytes": 22379298293,
+      "disk_size_gb": 22.379,
+      "disk_size_gib": 20.842,
+      "safetensors_files": 5,
+      "architecture": {
+        "family": "Qwen2.5-Omni (Dense Thinker-Talker-DiT)",
+        "is_moe": false,
+        "thinker_text": {
+          "num_layers": 28,
+          "hidden_size": 3584,
+          "intermediate_size": 18944,
+          "num_attention_heads": 28,
+          "num_key_value_heads": 4,
+          "head_dim": 128,
+          "vocab_size": 152064
+        },
+        "vision_encoder": {
+          "num_layers": 32,
+          "hidden_size": 1280,
+          "num_heads": 16,
+          "out_hidden_size": 3584,
+          "patch_size": 14
+        },
+        "audio_encoder": {
+          "num_layers": 32,
+          "d_model": 1280,
+          "num_heads": 20,
+          "ffn_dim": 5120
+        },
+        "talker": {
+          "num_layers": 24,
+          "hidden_size": 896,
+          "intermediate_size": 18944,
+          "num_attention_heads": 12,
+          "num_key_value_heads": 4,
+          "vocab_size": 8448
+        },
+        "token2wav_dit": {
+          "num_layers": 22,
+          "dim": 1024,
+          "heads": 16,
+          "head_dim": 64,
+          "ff_mult": 2,
+          "mel_dim": 80,
+          "forced_dtype": "float32"
+        },
+        "token2wav_bigvgan": {
+          "upsample_initial_channel": 1536,
+          "upsample_rates": [
+            5,
+            3,
+            2,
+            2,
+            2,
+            2
+          ],
+          "mel_dim": 80
+        }
+      },
+      "total_params": 10732225440,
+      "total_params_B": 10.7322,
+      "compressible_params_B": 9.3316,
+      "compressible_fraction": 0.8695,
+      "dtypes_B": {
+        "BF16": 10.2832,
+        "F32": 0.4491
+      },
+      "vram_weights_gib": {
+        "raw_checkpoint": 20.827,
+        "bf16": 20.827,
+        "zipfloat_lossless": 15.621,
+        "ziptc": 12.444,
+        "zipomni_hybrid": 12.9
+      },
+      "fits_hardware_weights": {
+        "bf16_1x4090_24GiB": true,
+        "bf16_2x4090_48GiB": true,
+        "ziptc_1x4090_24GiB": true,
+        "ziptc_2x4090_48GiB": true,
+        "zipomni_hybrid_2x4090_48GiB": true,
+        "zipfloat_2x4090_48GiB": true
+      },
+      "stages": {
+        "thinker_llm": {
+          "params_B": 7.6156,
+          "compressible_fraction": 0.8568,
+          "dtypes_B": {
+            "BF16": 7.6156
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 14.185,
+            "bf16": 14.185,
+            "zipfloat_lossless": 10.471,
+            "ziptc": 8.205,
+            "zipomni_hybrid": 8.205
+          }
+        },
+        "talker_ar": {
+          "params_B": 1.3514,
+          "compressible_fraction": 0.9719,
+          "dtypes_B": {
+            "BF16": 1.3514
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 2.517,
+            "bf16": 2.517,
+            "zipfloat_lossless": 1.77,
+            "ziptc": 1.313,
+            "zipomni_hybrid": 1.77
+          }
+        },
+        "vision_encoder": {
+          "params_B": 0.6766,
+          "compressible_fraction": 0.997,
+          "dtypes_B": {
+            "BF16": 0.6766
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 1.26,
+            "bf16": 1.26,
+            "zipfloat_lossless": 0.876,
+            "ziptc": 0.642,
+            "zipomni_hybrid": 0.642
+          }
+        },
+        "audio_encoder": {
+          "params_B": 0.6396,
+          "compressible_fraction": 0.9908,
+          "dtypes_B": {
+            "BF16": 0.6396
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 1.191,
+            "bf16": 1.191,
+            "zipfloat_lossless": 0.831,
+            "ziptc": 0.611,
+            "zipomni_hybrid": 0.611
+          }
+        },
+        "token2wav_dit": {
+          "params_B": 0.3336,
+          "compressible_fraction": 0.5534,
+          "dtypes_B": {
+            "F32": 0.3336
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 1.243,
+            "bf16": 1.243,
+            "zipfloat_lossless": 1.243,
+            "ziptc": 1.243,
+            "zipomni_hybrid": 1.243
+          }
+        },
+        "token2wav_vocoder": {
+          "params_B": 0.1154,
+          "compressible_fraction": 0.0,
+          "dtypes_B": {
+            "F32": 0.1154
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 0.43,
+            "bf16": 0.43,
+            "zipfloat_lossless": 0.43,
+            "ziptc": 0.43,
+            "zipomni_hybrid": 0.43
+          }
+        }
+      }
+    },
+    "Qwen3-Omni-30B-A3B-Instruct": {
+      "repo_id": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+      "priority": "priority_3",
+      "local_path": "/data2/koi/omni_models/Qwen3-Omni-30B-A3B-Instruct",
+      "complete": true,
+      "incomplete_files": [],
+      "disk_size_bytes": 70530597320,
+      "disk_size_gb": 70.531,
+      "disk_size_gib": 65.687,
+      "safetensors_files": 15,
+      "architecture": {
+        "family": "Qwen3-Omni (MoE Thinker + MoE Talker + Causal Code2Wav)",
+        "is_moe": true,
+        "active_params_B_approx": 3.3,
+        "thinker_text_moe": {
+          "num_layers": 48,
+          "hidden_size": 2048,
+          "num_attention_heads": 32,
+          "num_key_value_heads": 4,
+          "head_dim": 128,
+          "num_experts": 128,
+          "num_experts_per_tok": 8,
+          "moe_intermediate_size": 768,
+          "vocab_size": 152064
+        },
+        "vision_encoder": {
+          "num_layers": 27,
+          "hidden_size": 1152,
+          "intermediate_size": 4304,
+          "num_heads": 16,
+          "out_hidden_size": 2048,
+          "patch_size": 16
+        },
+        "audio_encoder": {
+          "num_layers": 32,
+          "num_heads": 20,
+          "ffn_dim": 5120,
+          "output_dim": 2048,
+          "num_mel_bins": 128
+        },
+        "talker_moe": {
+          "num_layers": 20,
+          "hidden_size": 1024,
+          "num_attention_heads": 16,
+          "num_key_value_heads": 2,
+          "head_dim": 128,
+          "num_experts": 128,
+          "num_experts_per_tok": 6,
+          "moe_intermediate_size": 384,
+          "shared_expert_intermediate_size": 768,
+          "vocab_size": 3072
+        },
+        "talker_code_predictor": {
+          "num_layers": 5,
+          "hidden_size": 1024,
+          "intermediate_size": 3072,
+          "num_attention_heads": 16,
+          "num_key_value_heads": 8,
+          "num_code_groups": 16
+        },
+        "code2wav": {
+          "num_layers": 8,
+          "hidden_size": 1024,
+          "intermediate_size": 3072,
+          "num_attention_heads": 16,
+          "decoder_dim": 1536,
+          "codebook_dim": 512,
+          "num_quantizers": 16
+        }
+      },
+      "total_params": 35259818545,
+      "total_params_B": 35.2598,
+      "compressible_params_B": 34.4259,
+      "compressible_fraction": 0.9763,
+      "dtypes_B": {
+        "BF16": 35.2598
+      },
+      "vram_weights_gib": {
+        "raw_checkpoint": 65.677,
+        "bf16": 65.677,
+        "zipfloat_lossless": 46.083,
+        "ziptc": 34.128,
+        "zipomni_hybrid": 34.193
+      },
+      "fits_hardware_weights": {
+        "bf16_1x4090_24GiB": false,
+        "bf16_2x4090_48GiB": false,
+        "ziptc_1x4090_24GiB": false,
+        "ziptc_2x4090_48GiB": true,
+        "zipomni_hybrid_2x4090_48GiB": true,
+        "zipfloat_2x4090_48GiB": false
+      },
+      "stages": {
+        "thinker_moe_llm": {
+          "params_B": 30.5326,
+          "compressible_fraction": 0.9792,
+          "dtypes_B": {
+            "BF16": 30.5326
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 56.871,
+            "bf16": 56.871,
+            "zipfloat_lossless": 39.856,
+            "ziptc": 29.473,
+            "zipomni_hybrid": 29.473
+          }
+        },
+        "talker_moe_ar": {
+          "params_B": 3.183,
+          "compressible_fraction": 0.9972,
+          "dtypes_B": {
+            "BF16": 3.183
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 5.929,
+            "bf16": 5.929,
+            "zipfloat_lossless": 4.122,
+            "ziptc": 3.02,
+            "zipomni_hybrid": 3.02
+          }
+        },
+        "audio_encoder": {
+          "params_B": 0.6479,
+          "compressible_fraction": 0.9776,
+          "dtypes_B": {
+            "BF16": 0.6479
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 1.207,
+            "bf16": 1.207,
+            "zipfloat_lossless": 0.846,
+            "ziptc": 0.626,
+            "zipomni_hybrid": 0.626
+          }
+        },
+        "vision_encoder": {
+          "params_B": 0.5386,
+          "compressible_fraction": 0.9909,
+          "dtypes_B": {
+            "BF16": 0.5386
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 1.003,
+            "bf16": 1.003,
+            "zipfloat_lossless": 0.699,
+            "ziptc": 0.514,
+            "zipomni_hybrid": 0.514
+          }
+        },
+        "code2wav_conv_vocoder": {
+          "params_B": 0.216,
+          "compressible_fraction": 0.5048,
+          "dtypes_B": {
+            "BF16": 0.216
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 0.402,
+            "bf16": 0.402,
+            "zipfloat_lossless": 0.34,
+            "ziptc": 0.302,
+            "zipomni_hybrid": 0.34
+          }
+        },
+        "talker_code_predictor": {
+          "params_B": 0.1416,
+          "compressible_fraction": 0.5555,
+          "dtypes_B": {
+            "BF16": 0.1416
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 0.264,
+            "bf16": 0.264,
+            "zipfloat_lossless": 0.219,
+            "ziptc": 0.192,
+            "zipomni_hybrid": 0.219
+          }
+        }
+      }
+    },
+    "MiniCPM-o-2_6": {
+      "repo_id": "OpenBMB/MiniCPM-o-2_6",
+      "priority": "priority_4",
+      "local_path": "/data2/koi/omni_models/MiniCPM-o-2_6",
+      "complete": true,
+      "incomplete_files": [],
+      "disk_size_bytes": 17432639091,
+      "disk_size_gb": 17.433,
+      "disk_size_gib": 16.235,
+      "safetensors_files": 4,
+      "architecture": {
+        "family": "OpenBMB MiniCPM-o 2.6 (SigLIP + Whisper-Medium + Qwen2.5-7B + ChatTTS)",
+        "is_moe": false,
+        "thinker_llm": {
+          "num_layers": 28,
+          "hidden_size": 3584,
+          "intermediate_size": 18944,
+          "num_attention_heads": 28,
+          "num_key_value_heads": 4,
+          "head_dim": 128,
+          "vocab_size": 151700
+        },
+        "vision_encoder": {
+          "model_type": "siglip_vision_model",
+          "num_layers": 27,
+          "hidden_size": 1152,
+          "intermediate_size": 4304,
+          "num_heads": 16,
+          "patch_size": 14
+        },
+        "audio_encoder": {
+          "model_type": "whisper",
+          "num_layers": 24,
+          "d_model": 1024,
+          "num_heads": 16,
+          "ffn_dim": 4096
+        },
+        "tts": {
+          "model_type": "conditional_chattts",
+          "llm_dim": 3584
+        }
+      },
+      "total_params": 8674997028,
+      "total_params_B": 8.675,
+      "compressible_params_B": 7.5356,
+      "compressible_fraction": 0.8687,
+      "dtypes_B": {
+        "BF16": 8.675
+      },
+      "vram_weights_gib": {
+        "raw_checkpoint": 16.158,
+        "bf16": 16.158,
+        "zipfloat_lossless": 11.87,
+        "ziptc": 9.253,
+        "zipomni_hybrid": 9.326
+      },
+      "fits_hardware_weights": {
+        "bf16_1x4090_24GiB": true,
+        "bf16_2x4090_48GiB": true,
+        "ziptc_1x4090_24GiB": true,
+        "ziptc_2x4090_48GiB": true,
+        "zipomni_hybrid_2x4090_48GiB": true,
+        "zipfloat_2x4090_48GiB": true
+      },
+      "stages": {
+        "thinker_llm": {
+          "params_B": 7.613,
+          "compressible_fraction": 0.8571,
+          "dtypes_B": {
+            "BF16": 7.613
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 14.18,
+            "bf16": 14.18,
+            "zipfloat_lossless": 10.467,
+            "ziptc": 8.2,
+            "zipomni_hybrid": 8.2
+          }
+        },
+        "vision_encoder_siglip": {
+          "params_B": 0.4864,
+          "compressible_fraction": 0.9861,
+          "dtypes_B": {
+            "BF16": 0.4864
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 0.906,
+            "bf16": 0.906,
+            "zipfloat_lossless": 0.633,
+            "ziptc": 0.466,
+            "zipomni_hybrid": 0.466
+          }
+        },
+        "audio_encoder_whisper": {
+          "params_B": 0.3237,
+          "compressible_fraction": 0.9838,
+          "dtypes_B": {
+            "BF16": 0.3237
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 0.603,
+            "bf16": 0.603,
+            "zipfloat_lossless": 0.422,
+            "ziptc": 0.311,
+            "zipomni_hybrid": 0.311
+          }
+        },
+        "talker_chattts": {
+          "params_B": 0.2518,
+          "compressible_fraction": 0.8426,
+          "dtypes_B": {
+            "BF16": 0.2518
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 0.469,
+            "bf16": 0.469,
+            "zipfloat_lossless": 0.348,
+            "ziptc": 0.275,
+            "zipomni_hybrid": 0.348
+          }
+        }
+      }
+    },
+    "MiniMax-H3": {
+      "repo_id": "local/MiniMax-H3",
+      "priority": "cross_validation_readonly",
+      "local_path": "/data/koi/h3/weights/MiniMax-H3",
+      "complete": true,
+      "incomplete_files": [],
+      "disk_size_bytes": 144051194512,
+      "disk_size_gb": 144.051,
+      "disk_size_gib": 134.158,
+      "safetensors_files": 29,
+      "architecture": {
+        "family": "MiniMax-H3 (Joint Audio-Video 37.8B DiT Reference, Read-Only)",
+        "is_moe": false,
+        "joint_av_dit": {
+          "num_layers": 50,
+          "hidden_size": 5376,
+          "ffn_hidden_size": 14336,
+          "num_attention_heads": 56,
+          "attention_head_dim": 128,
+          "latents_dim": 24,
+          "audio_latents_dim": 32,
+          "text_dim": 5120
+        }
+      },
+      "total_params": 69235580593,
+      "total_params_B": 69.2356,
+      "compressible_params_B": 67.4128,
+      "compressible_fraction": 0.9737,
+      "dtypes_B": {
+        "F32": 2.7724,
+        "BF16": 66.4632
+      },
+      "vram_weights_gib": {
+        "raw_checkpoint": 134.125,
+        "bf16": 128.961,
+        "zipfloat_lossless": 90.594,
+        "ziptc": 67.183,
+        "zipomni_hybrid": 67.183
+      },
+      "fits_hardware_weights": {
+        "bf16_1x4090_24GiB": false,
+        "bf16_2x4090_48GiB": false,
+        "ziptc_1x4090_24GiB": false,
+        "ziptc_2x4090_48GiB": false,
+        "zipomni_hybrid_2x4090_48GiB": false,
+        "zipfloat_2x4090_48GiB": false
+      },
+      "stages": {
+        "text_encoder_mllm": {
+          "params_B": 33.3574,
+          "compressible_fraction": 0.9532,
+          "dtypes_B": {
+            "BF16": 33.3574
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 62.133,
+            "bf16": 62.133,
+            "zipfloat_lossless": 44.037,
+            "ziptc": 32.994,
+            "zipomni_hybrid": 32.994
+          }
+        },
+        "joint_av_dit_transformer": {
+          "params_B": 33.123,
+          "compressible_fraction": 0.9994,
+          "dtypes_B": {
+            "F32": 0.0172,
+            "BF16": 33.1058
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 61.728,
+            "bf16": 61.696,
+            "zipfloat_lossless": 42.857,
+            "ziptc": 31.361,
+            "zipomni_hybrid": 31.361
+          }
+        },
+        "video_vae": {
+          "params_B": 2.6039,
+          "compressible_fraction": 0.9305,
+          "dtypes_B": {
+            "F32": 2.6039
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 9.7,
+            "bf16": 4.85,
+            "zipfloat_lossless": 3.471,
+            "ziptc": 2.63,
+            "zipomni_hybrid": 2.63
+          }
+        },
+        "audio_vae": {
+          "params_B": 0.1513,
+          "compressible_fraction": 0.6094,
+          "dtypes_B": {
+            "F32": 0.1513
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 0.564,
+            "bf16": 0.282,
+            "zipfloat_lossless": 0.229,
+            "ziptc": 0.197,
+            "zipomni_hybrid": 0.197
+          }
+        }
+      }
+    }
+  }
+}

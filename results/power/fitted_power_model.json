@@ -1,0 +1,63 @@
+{
+ "p0_w": 199.9999999999743,
+ "gamma": 3.4022544657320295,
+ "activity_w": {
+  "prefill_bf16": 360.6463425093863,
+  "prefill_int8": 355.7863525545852,
+  "attn_prefill": 270.79473663465166,
+  "dit_block": 288.1909713541109,
+  "decode_bf16": 153.38731718939965,
+  "decode_w8a16": 97.461033333359,
+  "talker_step": 118.0232903226063,
+  "vocoder": 145.75693880758735,
+  "h2d_dma": 30.0,
+  "idle_spin": 40.0,
+  "gemm4096_bf16": 430.0,
+  "gemv_bf16": 235.0
+ },
+ "beta": {
+  "0": 1.0,
+  "1": 1.0
+ },
+ "tau_pmu_ms": 69.00080057123861,
+ "int8_bw_eff": 0.75,
+ "int8_quant_launch_ms": 0.015,
+ "w8a16_alu_eff": 0.095,
+ "w8a16_bm": 4,
+ "clock_sensitivity": {
+  "prefill_bf16": 0.48,
+  "prefill_int8": 0.22,
+  "attn_prefill": 0.35,
+  "dit_block": 0.45,
+  "decode_bf16": 0.0,
+  "decode_w8a16": 0.0,
+  "talker_step": 0.0,
+  "vocoder": 0.15,
+  "h2d_dma": 0.0
+ },
+ "spec": {
+  "name": "RTX 4090",
+  "p_cap_w": 450.0,
+  "f_boost_mhz": 2730.0,
+  "f_ref_mhz": 2730.0,
+  "bw_gbps": 910.0,
+  "bf16_tflops_at_ref": 158.2,
+  "int8_tops_at_ref": 640.0,
+  "sm_count": 128
+ },
+ "fit_info": {
+  "n_points": 12,
+  "cost": 9.35638158659104,
+  "tasks": [
+   "attn_prefill",
+   "decode_bf16",
+   "decode_w8a16",
+   "dit_block",
+   "prefill_bf16",
+   "prefill_int8",
+   "talker_step",
+   "vocoder"
+  ],
+  "success": true
+ }
+}

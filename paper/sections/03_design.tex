@@ -1,0 +1,68 @@
+\section{\sys{} Design}
+\label{sec:design}
+
+\sys{} is designed around one guiding principle: \emph{make every optimization general across model architectures, zero-calibration from stock BF16 checkpoints, and unprivileged on commodity GPUs}. No component depends on model-specific weight names, offline calibration datasets, or root-only GPU clock locks.
+
+\subsection{Unified Dual-Regime Zip Execution}
+\label{sec:design-kernels}
+
+\paragraph{Single-Copy Block-Aligned Layout.}
+Every eligible linear weight $W \in \mathbb{R}^{N \times K}$ is converted online (layer-by-layer directly from CPU RAM onto the target GPU, preventing peak BF16 OOM) into a single $1.016$~B/elem \ziptc{} tensor ($1.97\times$ compression over BF16): for each K-block of $B_k = 128$ elements along row $n$, we compute the block scale $s_{n,b} = \max_{k \in b} |W_{n,k}| / 127$ (stored in BF16) and symmetric INT8 payload $q_{n,k} = \mathrm{round}(W_{n,k}/s_{n,b}) \in [-127, 127]$. For layers requiring strict bit-exactness (e.g., sensitive vocoder projections or ablation baselines), \sys{} also provides a self-contained lossless \zipfloat{} representation that separates BF16 sign+mantissa (\texttt{plane8}, 8~bits) from 3-bit bit-plane exponent codes indexing a per-block 8-entry exponent LUT plus an in-order escape stream ($\approx 1.40$--$1.45\times$ bit-exact compression, verified \texttt{torch.equal} to BF16).
+
+\paragraph{Roofline-Guided Regime Dispatch (\ziplinear{}).}
+At runtime, \ziplinear{} inspects the active token count $M$ of the incoming activation $X \in \mathbb{R}^{M \times K}$ and switches kernel without touching the stored weight layout:
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item \textbf{Bandwidth-bound regime ($M \le M^*$):} Dispatches to our fused W8A16 decode GEMV kernel (\texttt{real\_gemv\_decode\_into}), which streams $(q_w, s_w)$ at $1.016$~B/elem ($1.97\times$ less HBM traffic than BF16), dequantizes in registers, and accumulates against exact BF16 activations. Under \texttt{zipfloat} mode, a fused Triton register-decode GEMV (\texttt{\_zf\_decode\_gemv\_kernel}) achieves bit-exact decode without materializing BF16 weights in HBM.
+  \item \textbf{Compute-bound regime ($M > M^*$):} Dispatches the \emph{exact same} $(q_w, s_w)$ tensor to our zero-spill SM89 INT8 Tensor-Core GEMM (\texttt{mma.sync.m16n8k32.s32.s8.s8.s32}) with a \emph{Zero-Duplicate Compact Top-$K$ Outlier Epilogue}. The epilogue detects the top $K_{\text{out}} \in \{32, 64\}$ activation outlier columns online, reconstructs only those $<1.3\%$ weight columns on the fly from $(q_w, s_w)$ (zero extra weight VRAM), and fuses their exact BF16 MMA contribution in registers.
+\end{itemize}
+Because $W$ is stored only once, \sys{} achieves both decode speedups (via $1.97\times$ lower HBM traffic) and prefill/DiT speedups (via $4\times$ higher INT8 TC peak) across every stage of an omni graph.
+
+\paragraph{Dual-Regime MoE (\zipmoe{}) and Attention (\zipattn{}).}
+Modern MoE omni models such as Qwen3-Omni-30B-A3B store experts as fused 3D parameters (\texttt{gate\_up\_proj} $[E, 2I, H]$, \texttt{down\_proj} $[E, H, I]$). \zipmoe{} replaces these blocks transparently as a drop-in module, compressing all $E=128$ experts expert-by-expert into contiguous $1.016$~B/elem buffers (shrinking Qwen3-Omni's \QwenThreeBFSize~GiB BF16 weights to \QwenThreeZipSize~GiB so the entire model fits on two RTX~4090s with over 11~GiB of activation and KV headroom). During decode ($T \le 8$), \zipmoe{} invokes W8A16 GEMV exclusively on the $k=8$ active experts; during prefill ($T > 8$), it sorts token--expert pairs and launches our ragged INT8 Tensor-Core grouped GEMM (\texttt{ziptc\_moe\_grouped\_gemm}).
+
+For attention, \zipattn{} inspects head dimension $D$, sequence length $S$, and causality: bidirectional $D=128$ stages (vision/audio encoders, Wan2.1 and MiniMax-H3 DiTs) execute our direct-NHD Continuous-FP32 INT8 attention kernel ($V3\text{+++}$, Global Smooth-$K$, zero-copy layout); causal $D=128$ GQA/MHA prefill executes \texttt{ziptc\_attn\_v3}; and decode ($S_q = 1$), cross-attention, or non-128 heads (e.g., Qwen2.5-Omni Talker $D=64$) fall back automatically to exact PyTorch SDPA.
+
+\subsection{\stagedag{} and Pipeline-Parallel Execution}
+\label{sec:design-dag}
+
+Following the disaggregated stage abstraction of \vllmomni{}~\cite{yin2026vllmomni} and \sglangomni{}~\cite{sglangomni2026}, \sys{} represents any omni model as a \stagedag{} of typed \texttt{OmniStage} nodes (\texttt{ENCODER}, \texttt{THINKER\_PREFILL}, \texttt{THINKER\_DECODE}, \texttt{TALKER}, \texttt{DIT\_GEN}, \texttt{VOCODER}). Each node runs on a dedicated worker thread and CUDA stream, connected by bounded queues. Streaming stages yield micro-chunks (e.g., Thinker hidden states per token group, or Talker codec packets) so downstream stages start immediately rather than waiting for full upstream completion—directly slashing TTFA and Real-Time Factor (RTF).
+
+To scale across GPUs, \sys{} supports both:
+\begin{enumerate}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item \textbf{Disaggregated Stage-PP (\texttt{StagePPEngine}):} Places whole stages on distinct GPUs (e.g., GPU~0 hosts Encoders + Thinker; GPU~1 hosts Talker + Token2Wav DiT + Vocoder) with asynchronous streaming hand-off.
+  \item \textbf{Intra-Stage Layer-PP (\texttt{ZipPPEngine}):} Partitions a stage's transformer blocks across $P$ GPUs with an \emph{arbitrary asymmetric layer split} $[L_0, \dots, L_{P-1}]$ that can be updated online via \texttt{set\_split()}. Micro-batches are pipelined under a bounded-inflight 1F1B forward schedule with dedicated compute and copy streams so inter-GPU activation transfer overlaps computation.
+\end{enumerate}
+
+\subsection{Zip-Compressed Inter-GPU Transport and Offloading}
+\label{sec:design-connector}
+
+On \texttt{P2P=False} PCIe servers, naive \texttt{tensor.to(dst)} allocates transient host buffers and serializes D2H and H2D. \zipconn{} replaces this with two optimizations:
+\begin{itemize}[leftmargin=*, topsep=2pt, itemsep=1pt]
+  \item \textbf{Pipelined Chunked Pinned-Host DMA / \zippipe{}:} Splits each transfer into $C=8$ chunks across a pre-allocated pinned-host ring (or lock-free POSIX shared memory in multi-process mode) using separate D2H and H2D CUDA streams, saturating bidirectional PCIe Gen4 simultaneously.
+  \item \textbf{Online Wire Compression (\zipact{} and \zipfloat{}):} Before D2H, \zipconn{} optionally compresses floating-point activations using block-aligned symmetric INT8 (\zipact{}, $1.97\times$ wire reduction, $<0.7\%$ Rel-L2) or bit-exact \zipfloat{} ($1.40\times$ wire reduction, zero error), doubling effective inter-GPU bandwidth without hardware P2P.
+\end{itemize}
+When a model exceeds aggregate GPU memory (e.g., single-GPU execution of 30B+ models), \zipoffload{} asynchronously double-buffers \ziptc{} ($1.97\times$ smaller) or \zipfloat{} ($1.44\times$ lossless) layers from pinned CPU RAM over PCIe. A lightweight \emph{PCIe Time-Division Multiplexing (TDM)} arbiter defers background offload prefetches whenever \zipconn{} holds the PCIe bus for inter-GPU PP activation transfer, preventing bus contention.
+
+\subsection{\zippower{}: Unprivileged Power-Aware Anti-Throttling}
+\label{sec:design-power}
+
+\zippower{} addresses GPU downclocking without root privileges, power-limit edits, or application clock locks. It combines three general mechanisms driven solely by 10~Hz in-process \texttt{pynvml} telemetry (zero subprocess overhead):
+
+\paragraph{1. Power-Aware Unified Roofline.}
+Extending the classic Roofline~\cite{williams2009roofline} with \wattdelta{}'s power-throttled clock response~\cite{huang2026wattdelta}, we model the instantaneous SM clock of GPU $g$ as a saturating function of the moving-average power $\bar{P}_g(t; \tau_{\text{PMU}})$ over the firmware PMU window $\tau_{\text{PMU}}$:
+\begin{equation}
+  f_g(t) = \min\!\Big(f_g^{\text{boost}},\; \beta_g \cdot \big(P_{\text{cap}} / \max(\bar{P}_g(t), P_{\text{knee}})\big)^{\gamma}\Big),
+  \label{eq:clock}
+\end{equation}
+where $\beta_g$ captures GPU $g$'s silicon binning and thermal state. Effective throughput at arithmetic intensity $I$ is then $T_g(I, t) = \min\!\big(B_{\text{HBM}}\cdot I,\; C_{\text{peak}} \cdot f_g(t)/f^{\text{ref}}\big)$, yielding both the regime crossover $M^*$ and the energy-per-operation advantage of INT8 TC over BF16.
+
+\paragraph{2. Watt-Balanced Heterogeneous Micro-Batch Interleaving.}
+Every \stagedag{} node carries a power class: \hipwr{} (Prefill, Vision/Audio Encoders, DiT: $\approx 440$--$\PwrPrefillBFW$~W) or \lopwr{} (AR Decode, Talker, Vocoder, DMA: $\PwrDmaW$--$\PwrDecodeW$~W). Naive batch-first serving drains all \hipwr{} bursts consecutively, saturating $\bar{P}_g(t) \to P_{\text{cap}}$ within the empirically measured firmware PMU window $\tau_{\text{PMU}} \approx \PwrTauPMU$~ms and collapsing $f_g(t)$ for all subsequent work. \zippower{}'s \texttt{PowerAwareScheduler} instead bounds each \hipwr{} chunk to a sub-PMU quantum ($B_{\text{chunk}} \in [4, 16]$~ms, defaulting to 4--8~ms on RTX~4090 and dynamically adapted by a \texttt{HeadroomGuard} when die temperature $> 80^\circ$C or \texttt{SW\_Power\_Cap} $> 90\%$) and interleaves queued \lopwr{} micro-steps between chunks. Interleaving achieves two wins simultaneously: it keeps the moving-average power $\bar{P}_g(t)$ below $P_{\text{cap}}$ so both classes execute at higher average SM clocks, and it eliminates head-of-line blocking for latency-sensitive decode/Talker steps.
+
+\paragraph{3. Frequency-Balanced Asymmetric Layer-PP}
+At startup (a 3-second dual-GPU sustained probe) and continuously online via an exponential moving average (EMA) of per-stage wall times and NVML clocks, \texttt{FreqBalancedPP} measures each GPU's sustained power-capped rate $r_g$ (including fixed per-stage overhead $c_g$ such as embeddings, encoders, or LM head) and solves the integer layer split $[L_0, \dots, L_{P-1}]$ that minimizes the bottleneck stage latency:
+\begin{equation}
+  \min_{\sum_g L_g = L} \;\max_{g \in \{0,\dots,P-1\}} \Big(c_g + \frac{L_g}{r_g}\Big).
+  \label{eq:fbpp}
+\end{equation}
+With hysteresis to prevent thrashing, \texttt{ZipPPEngine.set\_split()} applies the resulting asymmetric partition (e.g., shifting layers onto the higher-clocking GPU or offloading layers from the GPU hosting encoders/LM head), directly reducing pipeline bubbles across any transformer backbone.

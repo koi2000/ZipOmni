@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T03:09:52+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "/data2/koi/worktrees/zipomni/benchmarks/bench_wan_dit.py",
+      "--mode",
+      "bf16",
+      "--nfe",
+      "20",
+      "--frames",
+      "81"
+    ],
+    "git_rev": "uncommitted",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "benchmark": "wan2.1_t2v_1.3b_dit",
+  "run": "bf16_f81_nfe20_dit_t2v_03",
+  "mode": "bf16",
+  "tag": "",
+  "cfg_parallel": false,
+  "applied": {
+    "zip_linear": false,
+    "zip_attention": false,
+    "cfg_parallel": false
+  },
+  "protocol": {
+    "height": 480,
+    "width": 832,
+    "num_frames": 81,
+    "nfe": 20,
+    "guidance_scale": 5.0,
+    "seed": 2026,
+    "prompt_id": "dit_t2v_03",
+    "prompt": "Close-up studio macro shot of a glass prism rotating on dark slate, splitting a beam of white light into crisp rainbow caustics, smooth camera dolly.",
+    "negative_prompt": "grainy, jittery, overexposed, low resolution",
+    "scheduler": "UniPCMultistepScheduler",
+    "flow_shift": 3.0,
+    "dit_forwards_per_step": 2,
+    "model_path": "/data2/koi/omni_models/Wan2.1-T2V-1.3B-Diffusers",
+    "transformer_dtype": "bf16",
+    "text_encoder_dtype": "bf16",
+    "vae_dtype": "torch.float32",
+    "warmup": "1 generation, NFE=2, same shape, excluded"
+  },
+  "latency_s": {
+    "e2e": 106.18166044354439,
+    "TEXT_ENCODER": 7.03712342120707,
+    "DIT_GEN": 90.45444775186479,
+    "VAE_DECODE": 8.684219369664788
+  },
+  "step_s": {
+    "per_step": [
+      4.476141924038529,
+      4.4986011032015085,
+      4.50330869294703,
+      4.510106153786182,
+      4.52240103110671,
+      4.51885849237442,
+      4.521883074194193,
+      4.522815939038992,
+      4.52006053738296,
+      4.523389650508761,
+      4.531157415360212,
+      4.535543508827686,
+      4.525111811235547,
+      4.533486511558294,
+      4.537846997380257,
+      4.5350933987647295,
+      4.534788051620126,
+      4.534878760576248,
+      4.53423410654068,
+      4.534264735877514
+    ],
+    "median": 4.524250730872154,
+    "mean": 4.522698594816029,
+    "min": 4.476141924038529,
+    "max": 4.537846997380257
+  },
+  "dit_seq_len": 32760,
+  "latents_shape": [
+    1,
+    16,
+    21,
+    60,
+    104
+  ],
+  "peak_vram_alloc_gib": [
+    14.219951152801514,
+    0.0
+  ],
+  "telemetry": {
+    "kind": "zipomni.power",
+    "summary": {
+      "devices": [
+        0,
+        1
+      ],
+      "hz": 10.0,
+      "static": [
+        {
+          "gpu": 0,
+          "name": "NVIDIA GeForce RTX 4090",
+          "pci_bus_id": "00000000:01:00.0",
+          "power_limit_w": 450.0,
+          "default_power_limit_w": 450.0,
+          "max_sm_clock_mhz": 3105,
+          "max_mem_clock_mhz": 10501
+        },
+        {
+          "gpu": 1,
+          "name": "NVIDIA GeForce RTX 4090",
+          "pci_bus_id": "00000000:41:00.0",
+          "power_limit_w": 450.0,
+          "default_power_limit_w": 450.0,
+          "max_sm_clock_mhz": 3105,
+          "max_mem_clock_mhz": 10501
+        }
+      ],
+      "tokens": 0,
+      "requests": 0,
+      "gpus": {
+        "0": {
+          "n_samples": 1062,
+          "duration_s": 106.19288279116154,
+          "energy_j": 43168.530699727286,
+          "energy_j_trapezoid": 43168.530699727286,
+          "energy_j_hw_counter": 39696.662,
+          "mean_power_w": 406.70500188323916,
+          "peak_power_w": 451.685,
+          "mean_sm_clock_mhz": 2666.299435028249,
+          "busy_mean_sm_clock_mhz": 2672.4570273003033,
+          "busy_mean_power_w": 430.6951971688574,
+          "busy_fraction": 0.931261770244821,
+          "min_sm_clock_mhz": 2520,
+          "max_sm_clock_mhz": 2730,
+          "mean_mem_clock_mhz": 10251.0,
+          "mean_temp_c": 78.80320150659134,
+          "max_temp_c": 84,
+          "mean_util_gpu": 93.8135593220339,
+          "sw_power_cap_pct": 9.416195856873824,
+          "busy_sw_power_cap_pct": 10.111223458038422,
+          "thermal_slowdown_pct": 1.4124293785310735,
+          "hw_slowdown_pct": 0.0,
+          "idle_pct": 0.0
+        },
+        "1": {
+          "n_samples": 1062,
+          "duration_s": 106.19288279116154,
+          "energy_j": 2060.779589401852,
+          "energy_j_trapezoid": 2060.779589401852,
+          "energy_j_hw_counter": 1167.08,
+          "mean_power_w": 19.422900188323915,
+          "peak_power_w": 20.097,
+          "mean_sm_clock_mhz": 210.0,
+          "busy_mean_sm_clock_mhz": null,
+          "busy_mean_power_w": null,
+          "busy_fraction": 0.0,
+          "min_sm_clock_mhz": 210,
+          "max_sm_clock_mhz": 210,
+          "mean_mem_clock_mhz": 405.0,
+          "mean_temp_c": 37.0,
+          "max_temp_c": 37,
+          "mean_util_gpu": 0.0,
+          "sw_power_cap_pct": 0.0,
+          "busy_sw_power_cap_pct": null,
+          "thermal_slowdown_pct": 0.0,
+          "hw_slowdown_pct": 0.0,
+          "idle_pct": 100.0
+        }
+      },
+      "total_energy_j": 45229.310289129135,
+      "mean_sm_clock_mhz": 1438.1497175141244,
+      "sw_power_cap_pct": 4.708097928436912,
+      "busy_mean_sm_clock_mhz": 2672.4570273003033
+    },
+    "per_stage": {
+      "TEXT_ENCODER": {
+        "energy_j": 700.0788612132901,
+        "mean_sm_clock_mhz": 1397.7857142857142,
+        "sw_power_cap_pct": 0.0,
+        "gpus": {
+          "0": {
+            "energy_j": 565.7577785580643,
+            "mean_power_w": 81.94094285714286,
+            "mean_sm_clock_mhz": 2585.5714285714284,
+            "busy_mean_sm_clock_mhz": null
+          },
+          "1": {
+            "energy_j": 134.32108265522587,
+            "mean_power_w": 19.465785714285715,
+            "mean_sm_clock_mhz": 210.0,
+            "busy_mean_sm_clock_mhz": null
+          }
+        }
+      },
+      "DIT_GEN": {
+        "energy_j": 40863.96168559067,
+        "mean_sm_clock_mhz": 1439.112278761062,
+        "sw_power_cap_pct": 5.530973451327434,
+        "gpus": {
+          "0": {
+            "energy_j": 39108.765888376125,
+            "mean_power_w": 432.9014225663717,
+            "mean_sm_clock_mhz": 2668.224557522124,
+            "busy_mean_sm_clock_mhz": 2668.5532150776053
+          },
+          "1": {
+            "energy_j": 1755.1957972145442,
+            "mean_power_w": 19.437183628318586,
+            "mean_sm_clock_mhz": 210.0,
+            "busy_mean_sm_clock_mhz": null
+          }
+        }
+      },
+      "VAE_DECODE": {
+        "energy_j": 3600.2581314974186,
+        "mean_sm_clock_mhz": 1461.4655172413793,
+        "sw_power_cap_pct": 0.0,
+        "gpus": {
+          "0": {
+            "energy_j": 3434.778767772913,
+            "mean_power_w": 399.54262068965517,
+            "mean_sm_clock_mhz": 2712.9310344827586,
+            "busy_mean_sm_clock_mhz": 2712.9310344827586
+          },
+          "1": {
+            "energy_j": 165.47936372450556,
+            "mean_power_w": 19.24135632183908,
+            "mean_sm_clock_mhz": 210.0,
+            "busy_mean_sm_clock_mhz": null
+          }
+        }
+      }
+    },
+    "trace_csv": "/data2/koi/worktrees/zipomni/results/wan/traces/bf16_f81_nfe20_dit_t2v_03.csv"
+  },
+  "frames_npz": "/data2/koi/worktrees/zipomni/results/wan/frames/bf16_f81_nfe20_dit_t2v_03.npz",
+  "frames_shape": [
+    81,
+    480,
+    832,
+    3
+  ],
+  "load_s": 7.958221942186356
+}

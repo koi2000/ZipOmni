@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T03:00:42+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "/data2/koi/worktrees/zipomni/benchmarks/bench_wan_dit.py",
+      "--mode",
+      "bf16",
+      "--nfe",
+      "20",
+      "--frames",
+      "33",
+      "--verify"
+    ],
+    "git_rev": "uncommitted",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "verify_vs_pipeline": {
+    "bit_equal": true,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
+  },
+  "applied": {
+    "zip_linear": false,
+    "zip_attention": false,
+    "cfg_parallel": false
+  }
+}

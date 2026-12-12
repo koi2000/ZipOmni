@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zipomni"
+version = "0.1.0"
+description = "ZipOmni: unified Zip execution (ZipTC / ZipFloat / ZipAct) and power-aware pipelining for omni-modal serving"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "triton", "numpy"]
+
+[project.optional-dependencies]
+power = ["pynvml"]
+models = ["transformers>=4.50", "diffusers", "soundfile"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["zipomni*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: requires CUDA", "multigpu: requires >=2 GPUs", "slow: long benchmark"]
