@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T08:31:46+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "benchmarks/bench_wan_dit.py",
+      "--mode",
+      "bf16",
+      "--verify",
+      "--model-path",
+      "/data2/koi/omni_models/Wan2.2-TI2V-5B-Diffusers",
+      "--out-dir",
+      "results/wan22",
+      "--bench-name",
+      "wan22_ti2v_5b",
+      "--height",
+      "704",
+      "--width",
+      "1280",
+      "--frames",
+      "49",
+      "--nfe",
+      "20",
+      "--flow-shift",
+      "5.0",
+      "--prompts",
+      "dit_t2v_01,dit_t2v_02"
+    ],
+    "git_rev": "38dd40f",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "verify_vs_pipeline": {
+    "bit_equal": true,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
+  },
+  "applied": {
+    "zip_linear": false,
+    "zip_attention": false,
+    "cfg_parallel": false
+  }
+}

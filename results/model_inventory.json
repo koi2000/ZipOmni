@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-12T18:21:15Z",
+  "generated_at_utc": "2026-12-13T00:07:42Z",
   "compression_assumptions": {
     "ziptc_bytes_per_elem": 1.016,
     "ziptc_ratio_vs_bf16": 1.969,
@@ -31,14 +31,14 @@
   "disk_usage": {
     "/data2": {
       "total_gib": 7391.25,
-      "used_gib": 6650.99,
-      "free_gib": 367.69,
-      "used_pct": 90.0
+      "used_gib": 6720.12,
+      "free_gib": 298.56,
+      "used_pct": 90.9
     },
     "/data": {
       "total_gib": 22261.79,
-      "used_gib": 10139.52,
-      "free_gib": 11004.67,
+      "used_gib": 10139.53,
+      "free_gib": 11004.66,
       "used_pct": 45.5
     }
   },
@@ -875,6 +875,160 @@
             "zipfloat_lossless": 0.348,
             "ziptc": 0.275,
             "zipomni_hybrid": 0.348
+          }
+        }
+      }
+    },
+    "MiniCPM-o-4_5": {
+      "repo_id": "OpenBMB/MiniCPM-o-4_5",
+      "priority": "priority_2026_1",
+      "local_path": "/data2/koi/omni_models/MiniCPM-o-4_5",
+      "complete": true,
+      "incomplete_files": [],
+      "disk_size_bytes": 20048637101,
+      "disk_size_gb": 20.049,
+      "disk_size_gib": 18.672,
+      "safetensors_files": 4,
+      "architecture": {},
+      "total_params": 9371787666,
+      "total_params_B": 9.3718,
+      "compressible_params_B": 8.0917,
+      "compressible_fraction": 0.8634,
+      "dtypes_B": {
+        "BF16": 9.3718
+      },
+      "vram_weights_gib": {
+        "raw_checkpoint": 17.456,
+        "bf16": 17.456,
+        "zipfloat_lossless": 12.851,
+        "ziptc": 10.041,
+        "zipomni_hybrid": 10.041
+      },
+      "fits_hardware_weights": {
+        "bf16_1x4090_24GiB": true,
+        "bf16_2x4090_48GiB": true,
+        "ziptc_1x4090_24GiB": true,
+        "ziptc_2x4090_48GiB": true,
+        "zipomni_hybrid_2x4090_48GiB": true,
+        "zipfloat_2x4090_48GiB": true
+      },
+      "stages": {
+        "other": {
+          "params_B": 9.3718,
+          "compressible_fraction": 0.8634,
+          "dtypes_B": {
+            "BF16": 9.3718
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 17.456,
+            "bf16": 17.456,
+            "zipfloat_lossless": 12.851,
+            "ziptc": 10.041,
+            "zipomni_hybrid": 10.041
+          }
+        }
+      }
+    },
+    "Wan2.2-TI2V-5B-Diffusers": {
+      "repo_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "priority": "priority_2026_2",
+      "local_path": "/data2/koi/omni_models/Wan2.2-TI2V-5B-Diffusers",
+      "complete": true,
+      "incomplete_files": [],
+      "disk_size_bytes": 34203022185,
+      "disk_size_gb": 34.203,
+      "disk_size_gib": 31.854,
+      "safetensors_files": 9,
+      "architecture": {},
+      "total_params": 11385386716,
+      "total_params_B": 11.3854,
+      "compressible_params_B": 10.6205,
+      "compressible_fraction": 0.9328,
+      "dtypes_B": {
+        "F32": 5.7045,
+        "BF16": 5.6809
+      },
+      "vram_weights_gib": {
+        "raw_checkpoint": 31.832,
+        "bf16": 21.207,
+        "zipfloat_lossless": 15.162,
+        "ziptc": 11.474,
+        "zipomni_hybrid": 11.474
+      },
+      "fits_hardware_weights": {
+        "bf16_1x4090_24GiB": true,
+        "bf16_2x4090_48GiB": true,
+        "ziptc_1x4090_24GiB": true,
+        "ziptc_2x4090_48GiB": true,
+        "zipomni_hybrid_2x4090_48GiB": true,
+        "zipfloat_2x4090_48GiB": true
+      },
+      "stages": {
+        "other": {
+          "params_B": 11.3854,
+          "compressible_fraction": 0.9328,
+          "dtypes_B": {
+            "F32": 5.7045,
+            "BF16": 5.6809
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 31.832,
+            "bf16": 21.207,
+            "zipfloat_lossless": 15.162,
+            "ziptc": 11.474,
+            "zipomni_hybrid": 11.474
+          }
+        }
+      }
+    },
+    "Qwen3.5-9B": {
+      "repo_id": "Qwen/Qwen3.5-9B",
+      "priority": "priority_2026_3",
+      "local_path": "/data2/koi/omni_models/Qwen3.5-9B",
+      "complete": true,
+      "incomplete_files": [],
+      "disk_size_bytes": 19329394438,
+      "disk_size_gb": 19.329,
+      "disk_size_gib": 18.002,
+      "safetensors_files": 4,
+      "architecture": {},
+      "total_params": 9653104368,
+      "total_params_B": 9.6531,
+      "compressible_params_B": 7.613,
+      "compressible_fraction": 0.7887,
+      "dtypes_B": {
+        "BF16": 9.6531,
+        "F32": 0.0
+      },
+      "vram_weights_gib": {
+        "raw_checkpoint": 17.98,
+        "bf16": 17.98,
+        "zipfloat_lossless": 13.647,
+        "ziptc": 11.004,
+        "zipomni_hybrid": 11.004
+      },
+      "fits_hardware_weights": {
+        "bf16_1x4090_24GiB": true,
+        "bf16_2x4090_48GiB": true,
+        "ziptc_1x4090_24GiB": true,
+        "ziptc_2x4090_48GiB": true,
+        "zipomni_hybrid_2x4090_48GiB": true,
+        "zipfloat_2x4090_48GiB": true
+      },
+      "stages": {
+        "other": {
+          "params_B": 9.6531,
+          "compressible_fraction": 0.7887,
+          "dtypes_B": {
+            "BF16": 9.6531,
+            "F32": 0.0
+          },
+          "vram_weights_gib": {
+            "raw_checkpoint": 17.98,
+            "bf16": 17.98,
+            "zipfloat_lossless": 13.647,
+            "ziptc": 11.004,
+            "zipomni_hybrid": 11.004
           }
         }
       }

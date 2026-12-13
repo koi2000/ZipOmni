@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T08:20:10+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "benchmarks/bench_new_models_2026.py",
+      "--target",
+      "all"
+    ],
+    "git_rev": "38dd40f",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "model": "Qwen3-Omni-30B-A3B-Instruct",
+  "mode": "bf16_2gpu_layer_offload",
+  "num_gpus": 2,
+  "resident_layers_per_gpu": 14,
+  "offloaded_layers_total": 20,
+  "summary": {
+    "n_prompts": 5,
+    "mean_ttft_s": 1.2781413350254298,
+    "mean_tpot_s": 1.0647549878805875,
+    "mean_thinker_wall_48tok_s": 51.62415459342301,
+    "mean_energy_j_48tok": 8222.095431309499,
+    "peak_vram_max_gib": 21.49978256225586,
+    "peak_vram_sum_gib": 40.177762031555176,
+    "mean_sm_clock_mhz": 2750.2715930902114
+  },
+  "records": [
+    {
+      "prompt_id": "text_decode_01",
+      "status": "ok",
+      "gen_tokens": 48,
+      "ttft_s": 1.1467808317393064,
+      "tpot_s": 1.0863904654979706,
+      "thinker_wall_48tok_s": 52.036097936332226,
+      "thinker_tok_per_s": 0.9224365758310603,
+      "peak_vram_gib": [
+        20.50906276702881,
+        18.131362438201904
+      ],
+      "peak_vram_max_gib": 20.50906276702881,
+      "peak_vram_sum_gib": 38.64042520523071,
+      "energy_j_48tok": 8175.826201826572,
+      "mean_sm_clock_mhz": 2741.357965451056,
+      "sw_power_cap_pct": 0.0
+    },
+    {
+      "prompt_id": "text_prefill_02",
+      "status": "ok",
+      "gen_tokens": 48,
+      "ttft_s": 1.4022967126220465,
+      "tpot_s": 1.0605277493596077,
+      "thinker_wall_48tok_s": 51.68751843646169,
+      "thinker_tok_per_s": 0.9286574680308037,
+      "peak_vram_gib": [
+        21.49978256225586,
+        18.677979469299316
+      ],
+      "peak_vram_max_gib": 21.49978256225586,
+      "peak_vram_sum_gib": 40.177762031555176,
+      "energy_j_48tok": 8285.095824793356,
+      "mean_sm_clock_mhz": 2752.5,
+      "sw_power_cap_pct": 0.0
+    },
+    {
+      "prompt_id": "img_urban_01",
+      "status": "ok",
+      "gen_tokens": 48,
+      "ttft_s": 1.3215780779719353,
+      "tpot_s": 1.0598211959004402,
+      "thinker_wall_48tok_s": 51.625631941482425,
+      "thinker_tok_per_s": 0.929770701003872,
+      "peak_vram_gib": [
+        20.89683961868286,
+        18.467031478881836
+      ],
+      "peak_vram_max_gib": 20.89683961868286,
+      "peak_vram_sum_gib": 39.3638710975647,
+      "energy_j_48tok": 8215.282254094323,
+      "mean_sm_clock_mhz": 2752.5,
+      "sw_power_cap_pct": 0.0
+    },
+    {
+      "prompt_id": "aud_short_5s_01",
+      "status": "ok",
+      "gen_tokens": 48,
+      "ttft_s": 1.162081466987729,
+      "tpot_s": 1.0576035249978304,
+      "thinker_wall_48tok_s": 51.22986438125372,
+      "thinker_tok_per_s": 0.9369534856228195,
+      "peak_vram_gib": [
+        20.574091911315918,
+        18.204862117767334
+      ],
+      "peak_vram_max_gib": 20.574091911315918,
+      "peak_vram_sum_gib": 38.77895402908325,
+      "energy_j_48tok": 8152.95104590824,
+      "mean_sm_clock_mhz": 2752.5,
+      "sw_power_cap_pct": 0.0
+    },
+    {
+      "prompt_id": "vid_synthetic_av_01",
+      "status": "ok",
+      "gen_tokens": 48,
+      "ttft_s": 1.3579695858061314,
+      "tpot_s": 1.059432003647089,
+      "thinker_wall_48tok_s": 51.54166027158499,
+      "thinker_tok_per_s": 0.9312854833755227,
+      "peak_vram_gib": [
+        20.990285873413086,
+        18.392357349395752
+      ],
+      "peak_vram_max_gib": 20.990285873413086,
+      "peak_vram_sum_gib": 39.38264322280884,
+      "energy_j_48tok": 8281.321829925002,
+      "mean_sm_clock_mhz": 2752.5,
+      "sw_power_cap_pct": 0.0
+    }
+  ]
+}

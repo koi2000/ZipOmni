@@ -1,42 +1,44 @@
 \section{Background and Motivation}
 \label{sec:background}
 
-Omni-modal serving differs fundamentally from text-only LLM serving because a single user request traverses multiple sub-models whose arithmetic intensities, memory footprints, and power envelopes vary by an order of magnitude. We ground our design in empirical measurements on our dual-RTX~4090 server (SM89, 24~GB GDDR6X per GPU, 450~W board power limit, PCIe Gen4 $\times$16 with peer-to-peer disabled, \texttt{NODE} topology).
+Omni-modal serving differs fundamentally from text-only LLM serving because a single user request traverses multiple sub-models whose arithmetic intensities, memory footprints, and power envelopes vary by an order of magnitude. We ground our design in empirical measurements on our dual-RTX~4090 server (SM89, $2\times 24$~GB GDDR6X, 450~W board power limit, PCIe Gen4 $\times$16 with peer-to-peer disabled, \texttt{NODE} topology).
 
-\subsection{Anatomy of Omni-Modal Stage Graphs}
+\subsection{Anatomy of Modern Omni-Modal Architectures}
 \label{sec:bg-dag}
 
-Table~\ref{tab:models} summarizes the five omni-modal checkpoints evaluated in this paper, spanning four architectural families: dense Thinker--Talker--DiT (Qwen2.5-Omni-3B and 7B~\cite{xu2025qwen25omni}), Mixture-of-Experts Thinker--Talker--ConvNet (Qwen3-Omni-30B-A3B~\cite{xu2025qwen3omni}), full-duplex multimodal streaming (MiniCPM-o~2.6~\cite{minicpmo26}), and video diffusion transformers (Wan2.1-T2V-1.3B~\cite{wan2025} and cross-validated 37.8B MiniMax-H3).
+Table~\ref{tab:models} summarizes the seven 2025--2026 checkpoints evaluated in this paper across five architectural paradigms and four model families: dense Thinker--Talker--DiT (Qwen2.5-Omni-3B/7B~\cite{xu2025qwen25omni}), 128-expert MoE Thinker--Talker--ConvNet (Qwen3-Omni-30B-A3B~\cite{xu2025qwen3omni}), full-duplex multimodal omni (MiniCPM-o~4.5~\cite{cui2026minicpmo45}, April 2026), hybrid linear-/full-attention VLM (Qwen3.5-9B~\cite{qwen35blog2026}, February 2026, interleaving 24 Gated DeltaNet~\cite{yang2025gateddeltanet} layers with 8 full-attention layers), and video/audio--video diffusion transformers (720p Wan2.2-TI2V-5B~\cite{wan22repo2025}, 480p Wan2.1-T2V-1.3B~\cite{wan2025}, plus cross-scale validation on 37.8B MiniMax-H3).
 
-A request entering Qwen2.5-Omni or Qwen3-Omni triggers four distinct computational regimes:
+Across these architectures, a single request triggers four distinct execution regimes:
 \begin{enumerate}[leftmargin=*, topsep=2pt, itemsep=1pt]
-  \item \textbf{Multimodal Encoding (\texttt{ENCODER}):} Vision ViT and Whisper-style audio towers process hundreds to thousands of patch and acoustic frames in parallel ($M \in [256, 8192]$), operating deep in the compute-bound regime.
-  \item \textbf{Thinker Prefill (\texttt{THINKER\_PREFILL}):} The backbone LLM ingests interleaved text, vision, and audio tokens ($M \ge 512$), saturating GEMM and attention Tensor Cores.
-  \item \textbf{Autoregressive Decode (\texttt{THINKER\_DECODE}, \texttt{TALKER}):} Generating text tokens and audio codec tokens operates at $M = 1$ (or small batch $B \le 8$), streaming every active weight parameter from DRAM per step. In Qwen3-Omni-30B-A3B, the 128-expert Thinker and Talker require \QwenThreeBFSize~GiB in BF16—exceeding the 48~GiB aggregate VRAM of two RTX~4090s—while activating only 8 experts per token.
-  \item \textbf{Acoustic / Visual Synthesis (\texttt{DIT\_GEN}, \texttt{VOCODER}):} Token2Wav diffusion (Qwen2.5-Omni) and Video DiT denoising (Wan2.1, MiniMax-H3) perform tens of compute-bound full-sequence forward passes, whereas causal ConvNet vocoders (Qwen3-Omni Code2Wav, BigVGAN) are lightweight and latency-sensitive.
+  \item \textbf{Multimodal Encoding (\texttt{ENCODER}):} Vision ViTs (SigLIP, Qwen-ViT) and Whisper-style audio towers process hundreds to thousands of patch and acoustic frames in parallel ($M \in [256, 8192]$), operating deep in the compute-bound regime.
+  \item \textbf{Backbone Prefill (\texttt{THINKER\_PREFILL}):} Dense, MoE, or hybrid Gated-DeltaNet+Full-Attention backbones ingest interleaved text, visual, and audio tokens ($M \ge 512$), saturating GEMM Tensor Cores and board power limits.
+  \item \textbf{Autoregressive Decode (\texttt{THINKER\_DECODE}, \texttt{TALKER}):} Generating text tokens and speech codec tokens operates at $M = 1$ (or small batch $B \le 8$), streaming all active weights from DRAM per step. In Qwen3-Omni-30B-A3B, the 128-expert Thinker and Talker require \QwenThreeBFSize~GiB in BF16—exceeding the 48~GiB aggregate VRAM of two RTX~4090s—while activating only 8 experts per token.
+  \item \textbf{Acoustic / Visual Synthesis (\texttt{DIT\_GEN}, \texttt{VOCODER}):} Token2Wav diffusion (Qwen2.5-Omni) and Video/AV DiT denoising (Wan2.2-TI2V-5B, Wan2.1-T2V-1.3B, MiniMax-H3) perform tens of compute-bound full-sequence forward passes, whereas causal ConvNet vocoders (Qwen3-Omni Code2Wav, BigVGAN) are lightweight and latency-sensitive.
 \end{enumerate}
 
 \begin{table}[t]
   \centering
-  \caption{Omni-modal models evaluated in \sys{}. BF16 weight footprints are measured directly from stock safetensors; \ziptc{} ($1.016$~B/elem) shrinks Qwen3-Omni-30B-A3B from \QwenThreeBFSize~GiB (OOM on 2$\times$RTX~4090) to \QwenThreeZipSize~GiB.}
+  \caption{2025--2026 omni-modal and multimodal models evaluated in \sys{} (plus cross-scale 37.8B MiniMax-H3 A/V DiT). Footprints are measured directly from stock safetensors; \ziptc{} ($1.016$~B/elem) shrinks Qwen3-Omni-30B-A3B from \QwenThreeBFSize~GiB (resident OOM on 2$\times$RTX~4090) to \QwenThreeZipSize~GiB.}
   \label{tab:models}
   \footnotesize
-  \setlength{\tabcolsep}{3.0pt}
+  \setlength{\tabcolsep}{2.4pt}
   \resizebox{\columnwidth}{!}{%
   \begin{tabular}{@{}llrrrr@{}}
     \toprule
-    \textbf{Model} & \textbf{Paradigm} & \textbf{Params} & \textbf{BF16} & \textbf{\zipfloat{}} & \textbf{\ziptc{}} \\
+    \textbf{Model (Year)} & \textbf{Paradigm} & \textbf{Params} & \textbf{BF16} & \textbf{\zipfloat{}} & \textbf{\ziptc{}} \\
     \midrule
-    Qwen2.5-Omni-3B & Dense T-T-DiT & 5.54B & 11.2~GiB & 8.6~GiB & 7.1~GiB \\
-    Qwen2.5-Omni-7B & Dense T-T-DiT & 10.73B & 20.8~GiB & 15.6~GiB & 12.4~GiB \\
-    Qwen3-Omni-30B-A3B & MoE T-T-Conv & 35.26B & \QwenThreeBFSize~GiB & \QwenThreeZFSize~GiB & \QwenThreeZipSize~GiB \\
-    MiniCPM-o 2.6 & SigLIP+Whisp+LLM & 8.67B & 16.2~GiB & 11.9~GiB & 9.3~GiB \\
-    Wan2.1-T2V-1.3B & Video DiT & 1.42B\textsuperscript{$\dagger$} & 2.6~GiB\textsuperscript{$\dagger$} & 1.8~GiB\textsuperscript{$\dagger$} & 1.4~GiB\textsuperscript{$\dagger$} \\
+    Qwen2.5-Omni-3B (2025) & Dense T--T--DiT & 5.54B & 11.2~GiB & 8.6~GiB & 7.1~GiB \\
+    Qwen2.5-Omni-7B (2025) & Dense T--T--DiT & 10.73B & 20.8~GiB & 15.6~GiB & 12.4~GiB \\
+    Qwen3-Omni-30B-A3B (2025) & 128-Exp MoE Omni & 35.26B & \QwenThreeBFSize~GiB & \QwenThreeZFSize~GiB & \QwenThreeZipSize~GiB \\
+    MiniCPM-o 4.5 (2026) & Full-Duplex Omni & 9.37B & \MiniCpmBFSize~GiB & \MiniCpmZFSize~GiB & \MiniCpmZipSize~GiB \\
+    Qwen3.5-9B (2026) & Hybrid GDN+Full VLM & 9.65B & \QThirtyFiveBFSize~GiB & \QThirtyFiveZFSize~GiB & \QThirtyFiveZipSize~GiB \\
+    Wan2.2-TI2V-5B (2025) & 720p Video DiT & 5.00B\textsuperscript{$\dagger$} & 9.3~GiB\textsuperscript{$\dagger$} & 6.5~GiB\textsuperscript{$\dagger$} & 4.8~GiB\textsuperscript{$\dagger$} \\
+    Wan2.1-T2V-1.3B (2025) & 480p Video DiT & 1.42B\textsuperscript{$\dagger$} & 2.6~GiB\textsuperscript{$\dagger$} & 1.8~GiB\textsuperscript{$\dagger$} & 1.4~GiB\textsuperscript{$\dagger$} \\
     \bottomrule
   \end{tabular}%
   }
   \vspace{1pt}
-  {\scriptsize \textsuperscript{$\dagger$}DiT transformer backbone only (full pipeline incl.\ UMT5-XXL FP32 text encoder + VAE is 27.0~GiB on disk).}
+  {\scriptsize \textsuperscript{$\dagger$}DiT transformer backbone only (full pipeline incl.\ UMT5-XXL text encoder + VAE is 31.8~GiB on disk for Wan2.2-TI2V-5B and 26.9~GiB for Wan2.1-T2V-1.3B).}
 \end{table}
 
 \subsection{Why Existing Systems Hit Three Simultaneous Walls}
@@ -45,8 +47,8 @@ A request entering Qwen2.5-Omni or Qwen3-Omni triggers four distinct computation
 \paragraph{Wall 1: The Bandwidth--Compute Split.}
 Lossless exponent-compression formats such as \dfeleven{}~\cite{zhang2025dfloat11}, \zipserv{}~\cite{fan2026zipserv}, and \zipmoe{}~\cite{yang2026zipmoe} exploit the low Shannon entropy of BF16 exponents ($\approx 2.6$~bits vs.\ 8~bits raw) to reduce memory traffic by $\approx 1.4\times$. However, because they decompress back to BF16 before executing a BF16 GEMM, they help only when $M$ is below the arithmetic-intensity ridge point ($M^* \approx 84$ on RTX~4090). Above $M^*$, decompression overhead and the 165.2~TFLOPS BF16 Tensor-Core ceiling become the bottleneck. Conversely, on Ada (SM89) and Blackwell (SM120) consumer/workstation GPUs, INT8 Tensor Cores deliver 660.6~TOPS ($4\times$ BF16$\to$FP32), but naive offline quantization (AWQ/GPTQ/FP8) either requires fragile per-stage calibration across mixed vision/audio/LLM/DiT distributions or forces storing separate weight copies for decode and prefill.
 
-\paragraph{Wall 2: P2P=False Inter-Stage and PP Communication.}
-Disaggregated omni runtimes (\vllmomni{}~\cite{yin2026vllmomni}, \sglangomni{}~\cite{sglangomni2026}) place stages across GPUs to overlap Thinker decode with Talker and vocoder execution. On commodity multi-GPU workstations without NVLink or PCIe peer-to-peer (P2P=False), every cross-GPU hidden-state or KV transfer traverses host memory twice (D2H + H2D). Naive \texttt{tensor.to(dst)} or default NCCL SHM serializes these hops at \ConnNaiveGBps~GB/s, inflating pipeline bubbles and Time-To-First-Audio (TTFA).
+\paragraph{Wall 2: \texttt{P2P=False} Inter-Stage and PP Communication.}
+Disaggregated omni runtimes (\vllmomni{}~\cite{yin2026vllmomni}, \sglangomni{}~\cite{sglangomni2026}) place stages across GPUs to overlap Thinker decode with Talker and vocoder execution. On commodity multi-GPU workstations without NVLink or PCIe peer-to-peer (\texttt{P2P=False}), every cross-GPU hidden-state or KV transfer traverses host memory twice (D2H + H2D). Naive \texttt{tensor.to(dst)} or default NCCL SHM serializes these hops at \ConnNaiveGBps~GB/s, inflating pipeline bubbles and Time-To-First-Audio (TTFA).
 
 \paragraph{Wall 3: Power-Cap Downclocking and Inter-GPU Binning Skew.}
 Figure~\ref{fig:power_roofline} illustrates our hardware characterization on two RTX~4090 GPUs running identical CUDA-graphed workloads concurrently (Exp~P1, \S\ref{sec:eval-power}). Compute-bound BF16 prefill and DiT kernels draw \PwrPrefillBFW~W—saturating the 450~W board TDP for \PwrPrefillCapPct\% of the run—causing NVIDIA's firmware PMU (moving-average window $\tau_{\text{PMU}} \approx \PwrTauPMU$~ms) to clamp SM clocks from \PwrBoostMHz~MHz down to \PwrSteadyBFMHz~MHz, degrading per-call latency by \PwrSlowdownPct\% from cold start to steady state. By contrast, memory-bound AR decode draws \PwrDecodeW~W in BF16 and only \PwrDecodeZipW~W under \ziplinear{} W8A16 (\PwrDecodeCapPct\% power-cap duty, full 2730~MHz boost), while Talker steps draw \PwrTalkerW~W and PCIe DMA draws \PwrDmaW~W, leaving 94--361~W of unused power headroom.

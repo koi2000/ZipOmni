@@ -1,13 +1,13 @@
 {
   "meta": {
-    "timestamp": "2026-12-13T03:30:42+0800",
+    "timestamp": "2026-12-13T08:10:12+0800",
     "host": "tdbase",
     "python": "3.12.13",
     "argv": [
       "/data2/koi/worktrees/zipomni/benchmarks/bench_wan_dit.py",
       "--aggregate"
     ],
-    "git_rev": "uncommitted",
+    "git_rev": "38dd40f",
     "torch": "2.14.1+cu130",
     "cuda": "13.0",
     "gpus": [
@@ -17,7 +17,7 @@
     "transformers": "5.19.0",
     "diffusers": "0.37.0"
   },
-  "benchmark": "wan2.1_t2v_1.3b_dit",
+  "benchmark": "wan2.1_t2v_1.3b_diffusers",
   "reference": "mode=bf16 (same prompt, seed, NFE, frames)",
   "lpips": "not computed (lpips not installed in venv)",
   "table": [
@@ -25,6 +25,7 @@
       "mode": "bf16",
       "tag": "",
       "cfg_parallel": false,
+      "num_gpus": 1,
       "num_frames": 81,
       "nfe": 20,
       "n_prompts": 3,
@@ -52,12 +53,61 @@
         "/data2/koi/worktrees/zipomni/results/wan/run_bf16_f81_nfe20_dit_t2v_01.json",
         "/data2/koi/worktrees/zipomni/results/wan/run_bf16_f81_nfe20_dit_t2v_02.json",
         "/data2/koi/worktrees/zipomni/results/wan/run_bf16_f81_nfe20_dit_t2v_03.json"
-      ]
+      ],
+      "speedup_e2e_vs_same_gpu_bf16": 1.0,
+      "speedup_dit_vs_same_gpu_bf16": 1.0,
+      "energy_saving_pct_vs_same_gpu_bf16": 0.0
+    },
+    {
+      "mode": "bf16",
+      "tag": "",
+      "cfg_parallel": true,
+      "num_gpus": 2,
+      "num_frames": 81,
+      "nfe": 20,
+      "n_prompts": 3,
+      "prompts": [
+        "dit_t2v_01",
+        "dit_t2v_02",
+        "dit_t2v_03"
+      ],
+      "applied": {
+        "zip_linear": false,
+        "zip_attention": false,
+        "cfg_parallel": true
+      },
+      "e2e_s_mean": 60.75772170225779,
+      "text_encoder_s_mean": 6.97210446683069,
+      "dit_gen_s_mean": 45.10157113956908,
+      "vae_decode_s_mean": 8.679779247691235,
+      "s_per_step_median_mean": 2.2567281632994614,
+      "peak_vram_alloc_gib_max": 14.244515895843506,
+      "energy_j_mean": 44229.94639145987,
+      "mean_sm_clock_mhz_mean": 2631.3083862195326,
+      "busy_sm_clock_mhz_mean": 2700.2316405369315,
+      "sw_power_cap_pct_mean": 17.820687771610224,
+      "source_runs": [
+        "/data2/koi/worktrees/zipomni/results/wan/run_bf16_cfgp_f81_nfe20_dit_t2v_01.json",
+        "/data2/koi/worktrees/zipomni/results/wan/run_bf16_cfgp_f81_nfe20_dit_t2v_02.json",
+        "/data2/koi/worktrees/zipomni/results/wan/run_bf16_cfgp_f81_nfe20_dit_t2v_03.json"
+      ],
+      "speedup_e2e_vs_bf16": 1.7464099984137957,
+      "speedup_dit_vs_bf16": 2.0037065769031104,
+      "speedup_e2e_vs_same_gpu_bf16": 1.0,
+      "speedup_dit_vs_same_gpu_bf16": 1.0,
+      "energy_saving_pct_vs_same_gpu_bf16": 0.0,
+      "fid_global_psnr_db_mean": Infinity,
+      "fid_mean_frame_psnr_db_mean": Infinity,
+      "fid_mean_ssim_mean": 1.0,
+      "fid_mae_u8_mean": 0.0,
+      "fid_min_ssim": 1.0,
+      "fid_pixel_identical_all": true
     },
     {
       "mode": "zipomni",
       "tag": "",
       "cfg_parallel": false,
+      "num_gpus": 1,
       "num_frames": 81,
       "nfe": 20,
       "n_prompts": 3,
@@ -102,6 +152,9 @@
       ],
       "speedup_e2e_vs_bf16": 1.4118612842287857,
       "speedup_dit_vs_bf16": 1.520099655610687,
+      "speedup_e2e_vs_same_gpu_bf16": 1.4118612842287857,
+      "speedup_dit_vs_same_gpu_bf16": 1.520099655610687,
+      "energy_saving_pct_vs_same_gpu_bf16": 33.379294713416776,
       "fid_global_psnr_db_mean": 28.124038008081726,
       "fid_mean_frame_psnr_db_mean": 28.185002628082277,
       "fid_mean_ssim_mean": 0.9004621776422335,
@@ -113,6 +166,7 @@
       "mode": "zipomni",
       "tag": "",
       "cfg_parallel": true,
+      "num_gpus": 2,
       "num_frames": 81,
       "nfe": 20,
       "n_prompts": 3,
@@ -157,6 +211,9 @@
       ],
       "speedup_e2e_vs_bf16": 2.310705555315957,
       "speedup_dit_vs_bf16": 3.034780657194182,
+      "speedup_e2e_vs_same_gpu_bf16": 1.3231174566194028,
+      "speedup_dit_vs_same_gpu_bf16": 1.5145833687309045,
+      "energy_saving_pct_vs_same_gpu_bf16": 32.53854748990301,
       "fid_global_psnr_db_mean": 28.124038008081726,
       "fid_mean_frame_psnr_db_mean": 28.185002628082277,
       "fid_mean_ssim_mean": 0.9004621776422335,
@@ -166,6 +223,51 @@
     }
   ],
   "fidelity": [
+    {
+      "pixel_identical": true,
+      "global_psnr_db": Infinity,
+      "mean_frame_psnr_db": Infinity,
+      "min_frame_psnr_db": Infinity,
+      "mean_ssim": 1.0,
+      "min_ssim": 1.0,
+      "mae_u8": 0.0,
+      "max_abs_diff_u8": 0,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "bf16_cfgp_f81_nfe20_dit_t2v_01",
+      "ref_run": "bf16_f81_nfe20_dit_t2v_01",
+      "prompt_id": "dit_t2v_01"
+    },
+    {
+      "pixel_identical": true,
+      "global_psnr_db": Infinity,
+      "mean_frame_psnr_db": Infinity,
+      "min_frame_psnr_db": Infinity,
+      "mean_ssim": 1.0,
+      "min_ssim": 1.0,
+      "mae_u8": 0.0,
+      "max_abs_diff_u8": 0,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "bf16_cfgp_f81_nfe20_dit_t2v_02",
+      "ref_run": "bf16_f81_nfe20_dit_t2v_02",
+      "prompt_id": "dit_t2v_02"
+    },
+    {
+      "pixel_identical": true,
+      "global_psnr_db": Infinity,
+      "mean_frame_psnr_db": Infinity,
+      "min_frame_psnr_db": Infinity,
+      "mean_ssim": 1.0,
+      "min_ssim": 1.0,
+      "mae_u8": 0.0,
+      "max_abs_diff_u8": 0,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "bf16_cfgp_f81_nfe20_dit_t2v_03",
+      "ref_run": "bf16_f81_nfe20_dit_t2v_03",
+      "prompt_id": "dit_t2v_03"
+    },
     {
       "pixel_identical": false,
       "global_psnr_db": 22.28507457929856,

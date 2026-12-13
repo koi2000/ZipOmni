@@ -1,0 +1,305 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T08:25:34+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "benchmarks/bench_new_models_2026.py",
+      "--target",
+      "minicpm45"
+    ],
+    "git_rev": "38dd40f",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "model": "MiniCPM-o-4_5",
+  "year": 2026,
+  "paradigm": "Full-Duplex Omni (SigLIP+Whisper+Qwen3-8B)",
+  "modes": {
+    "bf16": {
+      "load_vram_gib": 16.89203643798828,
+      "precision_report": {},
+      "fidelity": {
+        "top1_agreement_pct": 100.0,
+        "top64_kl_mean": 0.0,
+        "top64_kl_p99": 0.0,
+        "logit_rel_l2": 0.0,
+        "bit_exact_logits": true,
+        "n_positions": 144
+      },
+      "decode_1gpu": {
+        "prompt_tokens": 512,
+        "decode_steps": 48,
+        "ttft_s": 0.057647937908768654,
+        "tpot_ms_median": 30.179642140865326,
+        "tpot_ms_mean": 30.28635118001451,
+        "decode_tok_per_s": 33.13491907334218,
+        "peak_vram_gib": 17.2173113822937,
+        "energy_j": 307.9479841152355,
+        "mean_sm_clock_mhz": 2745.0,
+        "sw_power_cap_pct": 0.0
+      },
+      "prefill_1gpu_b4s2048": {
+        "B": 4,
+        "S": 2048,
+        "total_tokens": 8192,
+        "num_gpus": 1,
+        "median_s": 0.9333271812647581,
+        "tok_per_s": 8777.200712079299,
+        "peak_vram_gib": [
+          17.71639394760132,
+          0.0
+        ],
+        "peak_vram_max_gib": 17.71639394760132,
+        "energy_j_per_iter": 400.7364637333382,
+        "mean_sm_clock_mhz": 2636.25,
+        "sw_power_cap_pct": 100.0
+      },
+      "vision_encoder_ms": 23.578692227602005,
+      "layer_pp_2gpu_b4s2048": {
+        "B": 4,
+        "S": 2048,
+        "total_tokens": 8192,
+        "num_gpus": 2,
+        "layer_split": [
+          18,
+          18
+        ],
+        "num_microbatches": 4,
+        "wire_codec": "none",
+        "median_s": 0.5265332739800215,
+        "tok_per_s": 15558.37096120697,
+        "peak_vram_gib": [
+          10.710119724273682,
+          6.744829177856445
+        ],
+        "peak_vram_max_gib": 10.710119724273682,
+        "peak_vram_sum_gib": 17.454948902130127,
+        "energy_j_per_iter": 466.18165557181834,
+        "mean_sm_clock_mhz": 2700.0,
+        "sw_power_cap_pct": 53.125,
+        "pp_bubble_fraction": 0.205
+      },
+      "layer_pp_2gpu_b4s4096": {
+        "B": 4,
+        "S": 4096,
+        "total_tokens": 16384,
+        "num_gpus": 2,
+        "layer_split": [
+          18,
+          18
+        ],
+        "num_microbatches": 4,
+        "wire_codec": "none",
+        "median_s": 1.1784898173063993,
+        "tok_per_s": 13902.5384516668,
+        "peak_vram_gib": [
+          10.985907077789307,
+          7.02061653137207
+        ],
+        "peak_vram_max_gib": 10.985907077789307,
+        "peak_vram_sum_gib": 18.006523609161377,
+        "energy_j_per_iter": 894.2145915891623,
+        "mean_sm_clock_mhz": 2692.916666666667,
+        "sw_power_cap_pct": 56.94444444444444,
+        "pp_bubble_fraction": 0.211
+      }
+    },
+    "zipfloat_only": {
+      "load_vram_gib": 19.09549045562744,
+      "precision_report": {
+        "llm": {
+          "mode": "zipfloat",
+          "replaced": 252,
+          "skipped": 0,
+          "raw_bytes": 13891534848,
+          "zip_bytes": 9856014499,
+          "compression_ratio": 1.4094,
+          "mode_counts": {
+            "zipfloat": 252
+          },
+          "skip_reasons": {}
+        },
+        "vpm": {
+          "mode": "zipfloat",
+          "replaced": 162,
+          "skipped": 0,
+          "raw_bytes": 822140928,
+          "zip_bytes": 613233642,
+          "compression_ratio": 1.3407,
+          "mode_counts": {
+            "zipfloat": 162
+          },
+          "skip_reasons": {}
+        },
+        "apm": {
+          "mode": "zipfloat",
+          "replaced": 144,
+          "skipped": 0,
+          "raw_bytes": 603979776,
+          "zip_bytes": 427831451,
+          "compression_ratio": 1.4117,
+          "mode_counts": {
+            "zipfloat": 144
+          },
+          "skip_reasons": {}
+        }
+      },
+      "fidelity": {
+        "top1_agreement_pct": 99.3056,
+        "top64_kl_mean": 0.0008463013218715787,
+        "top64_kl_p99": 0.021092498674988747,
+        "logit_rel_l2": 0.015636848741111847,
+        "bit_exact_logits": false,
+        "n_positions": 144
+      }
+    },
+    "zipomni": {
+      "load_vram_gib": 19.09549045562744,
+      "precision_report": {
+        "llm": {
+          "mode": "auto",
+          "replaced": 252,
+          "skipped": 0,
+          "raw_bytes": 13891534848,
+          "zip_bytes": 7054295040,
+          "compression_ratio": 1.9692,
+          "mode_counts": {
+            "auto": 252
+          },
+          "skip_reasons": {}
+        },
+        "vpm": {
+          "mode": "auto",
+          "replaced": 108,
+          "skipped": 54,
+          "raw_bytes": 286654464,
+          "zip_bytes": 145815552,
+          "compression_ratio": 1.9659,
+          "mode_counts": {
+            "auto": 108
+          },
+          "skip_reasons": {
+            "unaligned_shape": 54
+          }
+        },
+        "apm": {
+          "mode": "auto",
+          "replaced": 144,
+          "skipped": 0,
+          "raw_bytes": 603979776,
+          "zip_bytes": 306708480,
+          "compression_ratio": 1.9692,
+          "mode_counts": {
+            "auto": 144
+          },
+          "skip_reasons": {}
+        }
+      },
+      "fidelity": {
+        "top1_agreement_pct": 99.3056,
+        "top64_kl_mean": 0.001971437828615308,
+        "top64_kl_p99": 0.029364706948399544,
+        "logit_rel_l2": 0.028098880388620105,
+        "bit_exact_logits": false,
+        "n_positions": 144
+      },
+      "decode_1gpu": {
+        "prompt_tokens": 512,
+        "decode_steps": 48,
+        "ttft_s": 0.051520394161343575,
+        "tpot_ms_median": 30.189414508640766,
+        "tpot_ms_mean": 30.203302352068324,
+        "decode_tok_per_s": 33.124193240441336,
+        "peak_vram_gib": 10.581708908081055,
+        "energy_j": 262.34493161600454,
+        "mean_sm_clock_mhz": 2745.0,
+        "sw_power_cap_pct": 0.0
+      },
+      "prefill_1gpu_b4s2048": {
+        "B": 4,
+        "S": 2048,
+        "total_tokens": 8192,
+        "num_gpus": 1,
+        "median_s": 0.6013198997825384,
+        "tok_per_s": 13623.364207574967,
+        "peak_vram_gib": [
+          11.184226989746094,
+          0.015869140625
+        ],
+        "peak_vram_max_gib": 11.184226989746094,
+        "energy_j_per_iter": 254.78876505105356,
+        "mean_sm_clock_mhz": 2730.0,
+        "sw_power_cap_pct": 0.0
+      },
+      "vision_encoder_ms": 26.747677475214005,
+      "layer_pp_2gpu_b4s2048": {
+        "B": 4,
+        "S": 2048,
+        "total_tokens": 8192,
+        "num_gpus": 2,
+        "layer_split": [
+          18,
+          18
+        ],
+        "num_microbatches": 4,
+        "wire_codec": "zipact",
+        "median_s": 0.42064739763736725,
+        "tok_per_s": 19474.743088895037,
+        "peak_vram_gib": [
+          7.349691390991211,
+          3.632983684539795
+        ],
+        "peak_vram_max_gib": 7.349691390991211,
+        "peak_vram_sum_gib": 10.982675075531006,
+        "energy_j_per_iter": 238.48361276846973,
+        "mean_sm_clock_mhz": 2742.1153846153848,
+        "sw_power_cap_pct": 0.0,
+        "pp_bubble_fraction": 0.3861
+      },
+      "layer_pp_2gpu_b4s4096": {
+        "B": 4,
+        "S": 4096,
+        "total_tokens": 16384,
+        "num_gpus": 2,
+        "layer_split": [
+          18,
+          18
+        ],
+        "num_microbatches": 4,
+        "wire_codec": "zipact",
+        "median_s": 0.9790324699133635,
+        "tok_per_s": 16734.889294784934,
+        "peak_vram_gib": [
+          7.617544174194336,
+          3.93281888961792
+        ],
+        "peak_vram_max_gib": 7.617544174194336,
+        "peak_vram_sum_gib": 11.550363063812256,
+        "energy_j_per_iter": 529.9164696688057,
+        "mean_sm_clock_mhz": 2741.75,
+        "sw_power_cap_pct": 0.0,
+        "pp_bubble_fraction": 0.3836
+      }
+    }
+  },
+  "summary_equal_gpu": {
+    "1gpu_vram_saving_pct": 38.54,
+    "1gpu_decode_speedup": 1.0,
+    "1gpu_prefill_speedup_b4s2048": 1.552,
+    "1gpu_prefill_energy_save_pct": 36.42,
+    "2gpu_pp_speedup_b4s2048": 1.252,
+    "2gpu_pp_speedup_b4s4096": 1.204,
+    "2gpu_pp_vram_saving_pct": 30.66,
+    "2gpu_pp_energy_save_pct": 40.74,
+    "zipfloat_bit_exact": false,
+    "zipomni_top1_pct": 99.3056,
+    "zipomni_top64_kl": 0.001971437828615308
+  }
+}

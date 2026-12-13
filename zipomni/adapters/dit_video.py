@@ -166,7 +166,7 @@ class WanDiTAdapter:
             pipe.scheduler = UniPCMultistepScheduler.from_config(pipe.scheduler.config, flow_shift=self.flow_shift)
         pipe.text_encoder.to(dtype=torch.bfloat16, device="cpu")
         pipe.transformer.to(self.device)
-        pipe.vae.to(self.device)
+        pipe.vae.to("cpu")
         pipe.set_progress_bar_config(disable=True)
         self.pipe = pipe
         if self.mode == "zipomni":
@@ -265,16 +265,19 @@ class WanDiTAdapter:
         latents = pipe.prepare_latents(1, tr.config.in_channels, height, width, num_frames, torch.float32,
                                        self.device, gen, None)
         do_cfg = guidance_scale > 1.0
+        expand_ts = bool(getattr(pipe.config, "expand_timesteps", False))
+        p_sz = tr.config.patch_size
+        seq_len = (latents.shape[2] // p_sz[0]) * (latents.shape[3] // p_sz[1]) * (latents.shape[4] // p_sz[2])
         npe_u = npe.to(self.cfg_device) if (do_cfg and self.transformer_uncond is not None) else npe
         for t in timesteps:
             ts = time.perf_counter()
             x = latents.to(torch.bfloat16)
-            tt = t.expand(x.shape[0])
+            tt = t.expand(x.shape[0], seq_len) if expand_ts else t.expand(x.shape[0])
             if do_cfg and self.transformer_uncond is not None:
                 out = {}
 
                 def _uncond():
-                    with torch.cuda.device(self.cfg_device):
+                    with torch.no_grad(), torch.cuda.device(self.cfg_device):
                         o = self.transformer_uncond(hidden_states=x.to(self.cfg_device),
                                                     timestep=tt.to(self.cfg_device), encoder_hidden_states=npe_u,
                                                     return_dict=False)[0]
@@ -284,6 +287,8 @@ class WanDiTAdapter:
                 with tr.cache_context("cond"):
                     noise = tr(hidden_states=x, timestep=tt, encoder_hidden_states=pe, return_dict=False)[0]
                 th.join()
+                if "u" not in out:
+                    raise RuntimeError("CFG-parallel unconditional thread failed on secondary GPU")
                 noise = out["u"] + guidance_scale * (noise - out["u"])
             else:
                 with tr.cache_context("cond"):
@@ -301,14 +306,24 @@ class WanDiTAdapter:
     @torch.no_grad()
     def decode(self, latents) -> np.ndarray:
         vae = self.pipe.vae
-        z = latents.to(vae.dtype)
-        mean = torch.tensor(vae.config.latents_mean).view(1, vae.config.z_dim, 1, 1, 1).to(z.device, z.dtype)
-        inv_std = 1.0 / torch.tensor(vae.config.latents_std).view(1, vae.config.z_dim, 1, 1, 1).to(z.device, z.dtype)
-        z = z / inv_std + mean
-        video = vae.decode(z, return_dict=False)[0]            # [1, 3, F, H, W] in [-1, 1]
-        # Same as VideoProcessor.postprocess_video(output_type="np") followed by uint8 quantisation
-        v = (video[0].float() / 2 + 0.5).clamp(0, 1).permute(1, 2, 3, 0)  # F,H,W,3
-        return (v * 255).round().to(torch.uint8).cpu().numpy()
+        # For 720p+ latent grids (e.g. Wan2.2-TI2V-5B 704x1280), enable VAE tiling identically for
+        # BF16 and ZipOmni so FP32 VAE decode fits cleanly alongside the 9.3 GiB BF16 DiT on 24 GiB.
+        sf = int(getattr(self.pipe, "vae_scale_factor_spatial", 8))
+        if latents.shape[-2] * sf * latents.shape[-1] * sf > 480 * 832 and hasattr(vae, "enable_tiling"):
+            vae.enable_tiling()
+        vae.to(self.device)
+        try:
+            z = latents.to(vae.dtype)
+            mean = torch.tensor(vae.config.latents_mean).view(1, vae.config.z_dim, 1, 1, 1).to(z.device, z.dtype)
+            inv_std = 1.0 / torch.tensor(vae.config.latents_std).view(1, vae.config.z_dim, 1, 1, 1).to(z.device, z.dtype)
+            z = z / inv_std + mean
+            video = vae.decode(z, return_dict=False)[0]            # [1, 3, F, H, W] in [-1, 1]
+            # Same as VideoProcessor.postprocess_video(output_type="np") followed by uint8 quantisation
+            v = (video[0].float() / 2 + 0.5).clamp(0, 1).permute(1, 2, 3, 0)  # F,H,W,3
+            return (v * 255).round().to(torch.uint8).cpu().numpy()
+        finally:
+            vae.to("cpu")
+            torch.cuda.empty_cache()
 
     # ------------------------------------------------------------- end-to-end
     def generate(self, prompt: str, negative_prompt: str = "", height=480, width=832, num_frames=81, nfe=50,
@@ -343,10 +358,18 @@ class WanDiTAdapter:
         """Check the custom loop reproduces `WanPipeline.__call__` (latent output)."""
         pe, npe = self.encode_text(prompt, negative_prompt)
         ours = self.denoise(pe, npe, height, width, num_frames, nfe, guidance_scale, seed)
-        gen = torch.Generator(device=self.device).manual_seed(seed)
-        ref = self.pipe(prompt_embeds=pe, negative_prompt_embeds=npe, height=height, width=width,
-                        num_frames=num_frames, num_inference_steps=nfe, guidance_scale=guidance_scale,
-                        generator=gen, output_type="latent", return_dict=False)[0]
+        te = self.pipe.text_encoder
+        self.pipe.text_encoder = None
+        self.pipe.vae.to(self.device)
+        try:
+            gen = torch.Generator(device=self.device).manual_seed(seed)
+            ref = self.pipe(prompt_embeds=pe, negative_prompt_embeds=npe, height=height, width=width,
+                            num_frames=num_frames, num_inference_steps=nfe, guidance_scale=guidance_scale,
+                            generator=gen, output_type="latent", return_dict=False)[0]
+        finally:
+            self.pipe.text_encoder = te
+            self.pipe.vae.to("cpu")
+            torch.cuda.empty_cache()
         d = (ours.float() - ref.float()).abs()
         return {"bit_equal": bool(torch.equal(ours, ref)), "max_abs_diff": float(d.max()),
                 "mean_abs_diff": float(d.mean())}

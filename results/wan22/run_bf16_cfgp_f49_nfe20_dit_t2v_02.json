@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T08:42:13+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "benchmarks/bench_wan_dit.py",
+      "--mode",
+      "bf16",
+      "--cfg-parallel",
+      "--model-path",
+      "/data2/koi/omni_models/Wan2.2-TI2V-5B-Diffusers",
+      "--out-dir",
+      "results/wan22",
+      "--bench-name",
+      "wan22_ti2v_5b",
+      "--height",
+      "704",
+      "--width",
+      "1280",
+      "--frames",
+      "49",
+      "--nfe",
+      "20",
+      "--flow-shift",
+      "5.0",
+      "--prompts",
+      "dit_t2v_01,dit_t2v_02"
+    ],
+    "git_rev": "38dd40f",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "benchmark": "wan22_ti2v_5b",
+  "run": "bf16_cfgp_f49_nfe20_dit_t2v_02",
+  "mode": "bf16",
+  "tag": "",
+  "cfg_parallel": true,
+  "applied": {
+    "zip_linear": false,
+    "zip_attention": false,
+    "cfg_parallel": true
+  },
+  "protocol": {
+    "height": 704,
+    "width": 1280,
+    "num_frames": 49,
+    "nfe": 20,
+    "guidance_scale": 5.0,
+    "seed": 1337,
+    "prompt_id": "dit_t2v_02",
+    "prompt": "Aerial drone glide over a neon-lit cyberpunk harbor city at night after rain, reflections rippling on dark water, autonomous ferries moving smoothly, ultra-detailed cinematography.",
+    "negative_prompt": "blurry, flickering, deformed, text overlay, low contrast",
+    "scheduler": "UniPCMultistepScheduler",
+    "flow_shift": 5.0,
+    "dit_forwards_per_step": 2,
+    "model_path": "/data2/koi/omni_models/Wan2.2-TI2V-5B-Diffusers",
+    "transformer_dtype": "bf16",
+    "text_encoder_dtype": "bf16",
+    "vae_dtype": "torch.float32",
+    "warmup": "1 generation, NFE=2, same shape, excluded"
+  },
+  "latency_s": {
+    "e2e": 62.13048700615764,
+    "TEXT_ENCODER": 6.976142954081297,
+    "DIT_GEN": 28.788509901612997,
+    "VAE_DECODE": 26.359004383906722
+  },
+  "step_s": {
+    "per_step": [
+      1.437179785221815,
+      1.4310982637107372,
+      1.4321292228996754,
+      1.4336684290319681,
+      1.4346989840269089,
+      1.43774632550776,
+      1.4390059411525726,
+      1.439745346084237,
+      1.4406432025134563,
+      1.441107027232647,
+      1.4412150792777538,
+      1.4398570153862238,
+      1.4415796995162964,
+      1.4399649556726217,
+      1.4409870952367783,
+      1.4411735981702805,
+      1.4432382602244616,
+      1.442049479112029,
+      1.4410155974328518,
+      1.4419475253671408
+    ],
+    "median": 1.440304079093039,
+    "mean": 1.4390025416389107,
+    "min": 1.4310982637107372,
+    "max": 1.4432382602244616
+  },
+  "dit_seq_len": 11440,
+  "latents_shape": [
+    1,
+    48,
+    13,
+    44,
+    80
+  ],
+  "peak_vram_alloc_gib": [
+    20.43404769897461,
+    11.475837707519531
+  ],
+  "telemetry": {
+    "kind": "zipomni.power",
+    "summary": {
+      "devices": [
+        0,
+        1
+      ],
+      "hz": 10.0,
+      "static": [
+        {
+          "gpu": 0,
+          "name": "NVIDIA GeForce RTX 4090",
+          "pci_bus_id": "00000000:01:00.0",
+          "power_limit_w": 450.0,
+          "default_power_limit_w": 450.0,
+          "max_sm_clock_mhz": 3105,
+          "max_mem_clock_mhz": 10501
+        },
+        {
+          "gpu": 1,
+          "name": "NVIDIA GeForce RTX 4090",
+          "pci_bus_id": "00000000:41:00.0",
+          "power_limit_w": 450.0,
+          "default_power_limit_w": 450.0,
+          "max_sm_clock_mhz": 3105,
+          "max_mem_clock_mhz": 10501
+        }
+      ],
+      "tokens": 0,
+      "requests": 0,
+      "gpus": {
+        "0": {
+          "n_samples": 622,
+          "duration_s": 62.15520141646266,
+          "energy_j": 24210.423844498186,
+          "energy_j_trapezoid": 24210.423844498186,
+          "energy_j_hw_counter": 21474.553,
+          "mean_power_w": 389.3939003215434,
+          "peak_power_w": 452.666,
+          "mean_sm_clock_mhz": 2677.837620578778,
+          "busy_mean_sm_clock_mhz": 2686.3888888888887,
+          "busy_mean_power_w": 431.60751851851853,
+          "busy_fraction": 0.8681672025723473,
+          "min_sm_clock_mhz": 2520,
+          "max_sm_clock_mhz": 2730,
+          "mean_mem_clock_mhz": 10251.0,
+          "mean_temp_c": 75.46141479099678,
+          "max_temp_c": 82,
+          "mean_util_gpu": 88.45659163987138,
+          "sw_power_cap_pct": 29.742765273311896,
+          "busy_sw_power_cap_pct": 33.333333333333336,
+          "thermal_slowdown_pct": 0.0,
+          "hw_slowdown_pct": 0.0,
+          "idle_pct": 0.0
+        },
+        "1": {
+          "n_samples": 622,
+          "duration_s": 62.15520141646266,
+          "energy_j": 14192.208171146473,
+          "energy_j_trapezoid": 14192.208171146473,
+          "energy_j_hw_counter": 11237.345,
+          "mean_power_w": 228.20815594855304,
+          "peak_power_w": 448.689,
+          "mean_sm_clock_mhz": 2024.5900321543409,
+          "busy_mean_sm_clock_mhz": 2726.1206896551726,
+          "busy_mean_power_w": 431.6563620689655,
+          "busy_fraction": 0.4662379421221865,
+          "min_sm_clock_mhz": 210,
+          "max_sm_clock_mhz": 2745,
+          "mean_mem_clock_mhz": 7693.118971061093,
+          "mean_temp_c": 60.72829581993569,
+          "max_temp_c": 79,
+          "mean_util_gpu": 46.20578778135048,
+          "sw_power_cap_pct": 16.881028938906752,
+          "busy_sw_power_cap_pct": 36.206896551724135,
+          "thermal_slowdown_pct": 0.0,
+          "hw_slowdown_pct": 0.0,
+          "idle_pct": 27.65273311897106
+        }
+      },
+      "total_energy_j": 38402.63201564466,
+      "mean_sm_clock_mhz": 2351.2138263665593,
+      "sw_power_cap_pct": 23.311897106109324,
+      "busy_mean_sm_clock_mhz": 2706.2547892720304
+    },
+    "per_stage": {
+      "TEXT_ENCODER": {
+        "energy_j": 722.1758722948906,
+        "mean_sm_clock_mhz": 1395.4347826086957,
+        "sw_power_cap_pct": 0.0,
+        "gpus": {
+          "0": {
+            "energy_j": 573.3187229265476,
+            "mean_power_w": 84.25353623188406,
+            "mean_sm_clock_mhz": 2580.8695652173915,
+            "busy_mean_sm_clock_mhz": 2520.0
+          },
+          "1": {
+            "energy_j": 148.857149368343,
+            "mean_power_w": 21.891217391304348,
+            "mean_sm_clock_mhz": 210.0,
+            "busy_mean_sm_clock_mhz": null
+          }
+        }
+      },
+      "DIT_GEN": {
+        "energy_j": 24891.721790552278,
+        "mean_sm_clock_mhz": 2700.364583333333,
+        "sw_power_cap_pct": 48.611111111111114,
+        "gpus": {
+          "0": {
+            "energy_j": 12568.121999137209,
+            "mean_power_w": 437.2915694444444,
+            "mean_sm_clock_mhz": 2692.1354166666665,
+            "busy_mean_sm_clock_mhz": 2693.3391608391607
+          },
+          "1": {
+            "energy_j": 12323.599791415068,
+            "mean_power_w": 428.7026701388889,
+            "mean_sm_clock_mhz": 2708.59375,
+            "busy_mean_sm_clock_mhz": 2726.0664335664337
+          }
+        }
+      },
+      "VAE_DECODE": {
+        "energy_j": 12678.145791124038,
+        "mean_sm_clock_mhz": 2223.863636363636,
+        "sw_power_cap_pct": 1.893939393939394,
+        "gpus": {
+          "0": {
+            "energy_j": 11007.765906397584,
+            "mean_power_w": 418.05222348484847,
+            "mean_sm_clock_mhz": 2688.181818181818,
+            "busy_mean_sm_clock_mhz": 2685.061475409836
+          },
+          "1": {
+            "energy_j": 1670.379884726454,
+            "mean_power_w": 64.19093181818181,
+            "mean_sm_clock_mhz": 1759.5454545454545,
+            "busy_mean_sm_clock_mhz": 2730.0
+          }
+        }
+      }
+    },
+    "trace_csv": "/data2/koi/worktrees/zipomni/results/results/wan22/traces/bf16_cfgp_f49_nfe20_dit_t2v_02.csv"
+  },
+  "frames_npz": "results/wan22/frames/bf16_cfgp_f49_nfe20_dit_t2v_02.npz",
+  "frames_shape": [
+    49,
+    704,
+    1280,
+    3
+  ],
+  "load_s": 13.528082825243473
+}

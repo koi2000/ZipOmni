@@ -59,23 +59,29 @@ def bench(args):
     import torch
     from zipomni.adapters import dit_video
 
+    out_dir = Path(args.out_dir).resolve() if args.out_dir else OUT_DIR
+    frames_dir = out_dir / "frames"
+    height, width = args.height, args.width
+    model_path = args.model_path or dit_video.DEFAULT_MODEL
+    bench_name = args.bench_name or Path(model_path).name.lower().replace("-", "_")
+
     prompts = load_prompts(args.prompts.split(",") if args.prompts else None)
     assert prompts, "no text_to_video_dit prompts found"
     devices = tuple(range(torch.cuda.device_count()))
     t_load = time.perf_counter()
-    ad = dit_video.load(args.mode, "cuda:0", cfg_parallel=args.cfg_parallel, flow_shift=args.flow_shift)
+    ad = dit_video.load(args.mode, "cuda:0", model_path=model_path, cfg_parallel=args.cfg_parallel, flow_shift=args.flow_shift)
     load_s = time.perf_counter() - t_load
-    print(f"[load] {load_s:.1f}s applied={ad.applied}", flush=True)
+    print(f"[load] {load_s:.1f}s model={model_path} applied={ad.applied}", flush=True)
     if args.verify:
-        v = ad.verify_against_pipeline(prompts[0]["prompt"], prompts[0]["negative_prompt"])
+        v = ad.verify_against_pipeline(prompts[0]["prompt"], prompts[0]["negative_prompt"], height=height, width=width)
         print(f"[verify vs WanPipeline.__call__] {v}", flush=True)
-        save_result(OUT_DIR / f"verify_loop_{args.mode}.json", {"verify_vs_pipeline": v,
-                                                                 "applied": ad.applied})
+        save_result(out_dir / f"verify_loop_{args.mode}.json", {"verify_vs_pipeline": v,
+                                                                "applied": ad.applied})
     # warm-up (excluded)
     p0 = prompts[0]
-    ad.generate(p0["prompt"], p0["negative_prompt"], HEIGHT, WIDTH, args.frames, 2, GUIDANCE, p0["seed"])
+    ad.generate(p0["prompt"], p0["negative_prompt"], height, width, args.frames, 2, GUIDANCE, p0["seed"])
     tag = run_tag(args.mode, args.nfe, args.tag, args.frames, args.cfg_parallel)
-    FRAMES_DIR.mkdir(parents=True, exist_ok=True)
+    frames_dir.mkdir(parents=True, exist_ok=True)
     for p in prompts:
         reset_peak_vram()
         timer = StageTimer(sync=True)
@@ -85,7 +91,7 @@ def bench(args):
             impl = tel.impl
             tnow = (lambda: impl.now()) if hasattr(impl, "now") else None
             t0 = time.perf_counter()
-            res = _generate_with_marks(ad, p, args, timer, tnow, stage_tel_t)
+            res = _generate_with_marks(ad, p, args, timer, tnow, stage_tel_t, height=height, width=width)
             e2e = time.perf_counter() - t0
         vram = peak_vram_gib()
         tsum = tel.result if isinstance(tel.result, dict) else {}
@@ -103,16 +109,16 @@ def bench(args):
                 except Exception as e:  # pragma: no cover
                     stage_energy[st] = {"error": repr(e)}
         name = f"{tag}_{p['id']}"
-        npz = FRAMES_DIR / f"{name}.npz"
+        npz = frames_dir / f"{name}.npz"
         np.savez_compressed(npz, frames=res.frames)
         rows = tel.impl.trace_rows() if hasattr(tel.impl, "trace_rows") else tel.trace()
-        csv = save_trace_csv(OUT_DIR / "traces" / f"{name}.csv", rows)
+        csv = save_trace_csv(out_dir / "traces" / f"{name}.csv", rows)
         steps = res.step_s
         payload = {
-            "benchmark": "wan2.1_t2v_1.3b_dit",
+            "benchmark": bench_name,
             "run": name, "mode": args.mode, "tag": args.tag, "cfg_parallel": args.cfg_parallel,
             "applied": ad.applied,
-            "protocol": {"height": HEIGHT, "width": WIDTH, "num_frames": args.frames, "nfe": args.nfe,
+            "protocol": {"height": height, "width": width, "num_frames": args.frames, "nfe": args.nfe,
                          "guidance_scale": GUIDANCE, "seed": p["seed"], "prompt_id": p["id"],
                          "prompt": p["prompt"], "negative_prompt": p["negative_prompt"],
                          "scheduler": type(ad.pipe.scheduler).__name__,
@@ -130,18 +136,18 @@ def bench(args):
                           "trace_csv": str(csv) if csv else None},
             "frames_npz": str(npz), "frames_shape": list(res.frames.shape), "load_s": load_s,
         }
-        out = save_result(OUT_DIR / f"run_{name}.json", payload)
+        out = save_result(out_dir / f"run_{name}.json", payload)
         print(f"[run] {name}: e2e={e2e:.2f}s te={res.stage_s['TEXT_ENCODER']:.2f} "
               f"dit={res.stage_s['DIT_GEN']:.2f} vae={res.stage_s['VAE_DECODE']:.2f} "
               f"step_med={statistics.median(steps):.3f}s vram={[round(x, 2) for x in vram]} "
               f"E={tsum.get('total_energy_j')} -> {out}", flush=True)
 
 
-def _generate_with_marks(ad, p, args, timer, tnow, marks):
+def _generate_with_marks(ad, p, args, timer, tnow, marks, height=HEIGHT, width=WIDTH):
     """Run ad.generate while recording telemetry-clock boundaries of each stage."""
     import torch
     if tnow is None:
-        return ad.generate(p["prompt"], p["negative_prompt"], HEIGHT, WIDTH, args.frames, args.nfe, GUIDANCE,
+        return ad.generate(p["prompt"], p["negative_prompt"], height, width, args.frames, args.nfe, GUIDANCE,
                            p["seed"], timer=timer)
 
     class _T:
@@ -161,7 +167,7 @@ def _generate_with_marks(ad, p, args, timer, tnow, marks):
                 marks[name] = (a, b)
             return cm()
 
-    return ad.generate(p["prompt"], p["negative_prompt"], HEIGHT, WIDTH, args.frames, args.nfe, GUIDANCE,
+    return ad.generate(p["prompt"], p["negative_prompt"], height, width, args.frames, args.nfe, GUIDANCE,
                        p["seed"], timer=_T(timer))
 
 
@@ -188,7 +194,8 @@ def fidelity(a, b) -> dict:
 
 def aggregate(args):
     import numpy as np
-    runs = [json.loads(p.read_text()) for p in sorted(OUT_DIR.glob("run_*.json"))]
+    out_dir = Path(args.out_dir).resolve() if args.out_dir else OUT_DIR
+    runs = [json.loads(p.read_text()) for p in sorted(out_dir.glob("run_*.json"))]
     by = {}
     for r in runs:
         pr = r["protocol"]
@@ -197,21 +204,22 @@ def aggregate(args):
     fid_rows, table = [], []
     for key, rs in sorted(by.items()):
         mode, tag, cfgp, nf, nfe = key
-        ref = by.get(("bf16", "", False, nf, nfe), {})
+        ref_1g = by.get(("bf16", "", False, nf, nfe), {})
+        ref_same = by.get(("bf16", "", cfgp, nf, nfe), {})
         fids = {}
         for pid, r in rs.items():
             if (mode, tag, cfgp) == ("bf16", "", False):
                 continue
-            if pid not in ref:
+            if pid not in ref_1g:
                 continue
             a = np.load(r["frames_npz"])["frames"]
-            b = np.load(ref[pid]["frames_npz"])["frames"]
+            b = np.load(ref_1g[pid]["frames_npz"])["frames"]
             f = fidelity(a, b)
-            f.update({"run": r["run"], "ref_run": ref[pid]["run"], "prompt_id": pid})
+            f.update({"run": r["run"], "ref_run": ref_1g[pid]["run"], "prompt_id": pid})
             fids[pid] = f
             fid_rows.append(f)
         lat = lambda k: [r["latency_s"][k] for r in rs.values()]  # noqa: E731
-        row = {"mode": mode, "tag": tag, "cfg_parallel": cfgp, "num_frames": nf, "nfe": nfe,
+        row = {"mode": mode, "tag": tag, "cfg_parallel": cfgp, "num_gpus": 2 if cfgp else 1, "num_frames": nf, "nfe": nfe,
                "n_prompts": len(rs), "prompts": sorted(rs),
                "applied": next(iter(rs.values()))["applied"],
                "e2e_s_mean": statistics.fmean(lat("e2e")),
@@ -227,12 +235,20 @@ def aggregate(args):
                                                       for r in rs.values()),
                "sw_power_cap_pct_mean": _mean_or_none(r["telemetry"]["summary"].get("sw_power_cap_pct")
                                                      for r in rs.values()),
-               "source_runs": [str(OUT_DIR / f"run_{r['run']}.json") for r in rs.values()]}
-        if ref and (mode, tag, cfgp) != ("bf16", "", False) and set(ref) >= set(rs):
-            base_e2e = statistics.fmean(ref[pid]["latency_s"]["e2e"] for pid in rs)
-            base_dit = statistics.fmean(ref[pid]["latency_s"]["DIT_GEN"] for pid in rs)
+               "source_runs": [str(out_dir / f"run_{r['run']}.json") for r in rs.values()]}
+        if ref_1g and (mode, tag, cfgp) != ("bf16", "", False) and set(ref_1g) >= set(rs):
+            base_e2e = statistics.fmean(ref_1g[pid]["latency_s"]["e2e"] for pid in rs)
+            base_dit = statistics.fmean(ref_1g[pid]["latency_s"]["DIT_GEN"] for pid in rs)
             row["speedup_e2e_vs_bf16"] = base_e2e / row["e2e_s_mean"]
             row["speedup_dit_vs_bf16"] = base_dit / row["dit_gen_s_mean"]
+        if ref_same and set(ref_same) >= set(rs):
+            sb_e2e = statistics.fmean(ref_same[pid]["latency_s"]["e2e"] for pid in rs)
+            sb_dit = statistics.fmean(ref_same[pid]["latency_s"]["DIT_GEN"] for pid in rs)
+            row["speedup_e2e_vs_same_gpu_bf16"] = sb_e2e / row["e2e_s_mean"]
+            row["speedup_dit_vs_same_gpu_bf16"] = sb_dit / row["dit_gen_s_mean"]
+            sb_e = _mean_or_none(ref_same[pid]["telemetry"]["summary"].get("total_energy_j") for pid in rs)
+            if sb_e and row["energy_j_mean"]:
+                row["energy_saving_pct_vs_same_gpu_bf16"] = (1.0 - row["energy_j_mean"] / sb_e) * 100.0
         if fids:
             for k in ("global_psnr_db", "mean_frame_psnr_db", "mean_ssim", "mae_u8"):
                 vals = [f[k] for f in fids.values()]
@@ -240,8 +256,9 @@ def aggregate(args):
             row["fid_min_ssim"] = float(min(f["min_ssim"] for f in fids.values()))
             row["fid_pixel_identical_all"] = all(f["pixel_identical"] for f in fids.values())
         table.append(row)
-    out = save_result(OUT_DIR / "wan_summary.json", {
-        "benchmark": "wan2.1_t2v_1.3b_dit", "reference": "mode=bf16 (same prompt, seed, NFE, frames)",
+    bench_name = next((r.get("benchmark", "wan_dit") for r in runs), "wan_dit")
+    out = save_result(out_dir / "wan_summary.json", {
+        "benchmark": bench_name, "reference": "mode=bf16 (same prompt, seed, NFE, frames)",
         "lpips": "not computed (lpips not installed in venv)", "table": table, "fidelity": fid_rows})
     print(f"wrote {out}")
     for r in table:
@@ -259,6 +276,11 @@ def main():
     ap.add_argument("--mode", choices=["bf16", "zipomni"], default="bf16")
     ap.add_argument("--nfe", type=int, default=20)
     ap.add_argument("--frames", type=int, default=NUM_FRAMES)
+    ap.add_argument("--height", type=int, default=HEIGHT)
+    ap.add_argument("--width", type=int, default=WIDTH)
+    ap.add_argument("--model-path", default="")
+    ap.add_argument("--out-dir", default="")
+    ap.add_argument("--bench-name", default="")
     ap.add_argument("--prompts", default="", help="comma-separated prompt ids (default: all T2V prompts)")
     ap.add_argument("--tag", default="", help="extra run label (e.g. 'rep' for a bf16 determinism repeat)")
     ap.add_argument("--cfg-parallel", action="store_true")

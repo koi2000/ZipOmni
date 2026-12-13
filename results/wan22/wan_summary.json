@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "timestamp": "2026-12-13T08:46:38+0800",
+    "host": "tdbase",
+    "python": "3.12.13",
+    "argv": [
+      "benchmarks/bench_wan_dit.py",
+      "--aggregate",
+      "--out-dir",
+      "/data2/koi/worktrees/zipomni/results/wan22"
+    ],
+    "git_rev": "38dd40f",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "transformers": "5.19.0",
+    "diffusers": "0.37.0"
+  },
+  "benchmark": "wan22_ti2v_5b",
+  "reference": "mode=bf16 (same prompt, seed, NFE, frames)",
+  "lpips": "not computed (lpips not installed in venv)",
+  "table": [
+    {
+      "mode": "bf16",
+      "tag": "",
+      "cfg_parallel": false,
+      "num_gpus": 1,
+      "num_frames": 49,
+      "nfe": 20,
+      "n_prompts": 2,
+      "prompts": [
+        "dit_t2v_01",
+        "dit_t2v_02"
+      ],
+      "applied": {
+        "zip_linear": false,
+        "zip_attention": false,
+        "cfg_parallel": false
+      },
+      "e2e_s_mean": 90.99471277929842,
+      "text_encoder_s_mean": 7.0594290951266885,
+      "dit_gen_s_mean": 57.54540617298335,
+      "vae_decode_s_mean": 26.38619060162455,
+      "s_per_step_median_mean": 2.879163749050349,
+      "peak_vram_alloc_gib_max": 20.434520721435547,
+      "energy_j_mean": 38623.92768274047,
+      "mean_sm_clock_mhz_mean": 1445.1675824175825,
+      "busy_sm_clock_mhz_mean": 2687.4397590361446,
+      "sw_power_cap_pct_mean": 25.824175824175825,
+      "source_runs": [
+        "/data2/koi/worktrees/zipomni/results/wan22/run_bf16_f49_nfe20_dit_t2v_01.json",
+        "/data2/koi/worktrees/zipomni/results/wan22/run_bf16_f49_nfe20_dit_t2v_02.json"
+      ],
+      "speedup_e2e_vs_same_gpu_bf16": 1.0,
+      "speedup_dit_vs_same_gpu_bf16": 1.0,
+      "energy_saving_pct_vs_same_gpu_bf16": 0.0
+    },
+    {
+      "mode": "bf16",
+      "tag": "",
+      "cfg_parallel": true,
+      "num_gpus": 2,
+      "num_frames": 49,
+      "nfe": 20,
+      "n_prompts": 2,
+      "prompts": [
+        "dit_t2v_01",
+        "dit_t2v_02"
+      ],
+      "applied": {
+        "zip_linear": false,
+        "zip_attention": false,
+        "cfg_parallel": true
+      },
+      "e2e_s_mean": 62.13690197095275,
+      "text_encoder_s_mean": 6.967583646997809,
+      "dit_gen_s_mean": 28.792822598479688,
+      "vae_decode_s_mean": 26.372993647120893,
+      "s_per_step_median_mean": 1.4402684951201081,
+      "peak_vram_alloc_gib_max": 20.43404769897461,
+      "energy_j_mean": 38278.39394456439,
+      "mean_sm_clock_mhz_mean": 2350.6893086816717,
+      "busy_sm_clock_mhz_mean": 2689.2992240466356,
+      "sw_power_cap_pct_mean": 23.713826366559484,
+      "source_runs": [
+        "/data2/koi/worktrees/zipomni/results/wan22/run_bf16_cfgp_f49_nfe20_dit_t2v_01.json",
+        "/data2/koi/worktrees/zipomni/results/wan22/run_bf16_cfgp_f49_nfe20_dit_t2v_02.json"
+      ],
+      "speedup_e2e_vs_bf16": 1.464423070558553,
+      "speedup_dit_vs_bf16": 1.9986024633799482,
+      "speedup_e2e_vs_same_gpu_bf16": 1.0,
+      "speedup_dit_vs_same_gpu_bf16": 1.0,
+      "energy_saving_pct_vs_same_gpu_bf16": 0.0,
+      "fid_global_psnr_db_mean": Infinity,
+      "fid_mean_frame_psnr_db_mean": Infinity,
+      "fid_mean_ssim_mean": 1.0,
+      "fid_mae_u8_mean": 0.0,
+      "fid_min_ssim": 1.0,
+      "fid_pixel_identical_all": true
+    },
+    {
+      "mode": "zipomni",
+      "tag": "",
+      "cfg_parallel": false,
+      "num_gpus": 1,
+      "num_frames": 49,
+      "nfe": 20,
+      "n_prompts": 2,
+      "prompts": [
+        "dit_t2v_01",
+        "dit_t2v_02"
+      ],
+      "applied": {
+        "zip_linear": true,
+        "zip_attention": 30,
+        "cfg_parallel": false,
+        "zip_linear_report": {
+          "mode": "auto",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 4984012800,
+          "compression_ratio": 1.9692,
+          "mode_counts": {
+            "auto": 300
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        }
+      },
+      "e2e_s_mean": 75.94299656711519,
+      "text_encoder_s_mean": 6.919527195394039,
+      "dit_gen_s_mean": 42.69836343731731,
+      "vae_decode_s_mean": 26.320791816338897,
+      "s_per_step_median_mean": 2.13557320414111,
+      "peak_vram_alloc_gib_max": 16.22130537033081,
+      "energy_j_mean": 30756.841011495148,
+      "mean_sm_clock_mhz_mean": 1453.0065789473683,
+      "busy_sm_clock_mhz_mean": 2705.349264705882,
+      "sw_power_cap_pct_mean": 2.7960526315789473,
+      "source_runs": [
+        "/data2/koi/worktrees/zipomni/results/wan22/run_zipomni_f49_nfe20_dit_t2v_01.json",
+        "/data2/koi/worktrees/zipomni/results/wan22/run_zipomni_f49_nfe20_dit_t2v_02.json"
+      ],
+      "speedup_e2e_vs_bf16": 1.198197554647204,
+      "speedup_dit_vs_bf16": 1.347719245901825,
+      "speedup_e2e_vs_same_gpu_bf16": 1.198197554647204,
+      "speedup_dit_vs_same_gpu_bf16": 1.347719245901825,
+      "energy_saving_pct_vs_same_gpu_bf16": 20.368427405586765,
+      "fid_global_psnr_db_mean": 24.95496693410867,
+      "fid_mean_frame_psnr_db_mean": 24.988080596392972,
+      "fid_mean_ssim_mean": 0.8840970907435888,
+      "fid_mae_u8_mean": 6.604537373143504,
+      "fid_min_ssim": 0.8235298241118337,
+      "fid_pixel_identical_all": false
+    },
+    {
+      "mode": "zipomni",
+      "tag": "",
+      "cfg_parallel": true,
+      "num_gpus": 2,
+      "num_frames": 49,
+      "nfe": 20,
+      "n_prompts": 2,
+      "prompts": [
+        "dit_t2v_01",
+        "dit_t2v_02"
+      ],
+      "applied": {
+        "zip_linear": true,
+        "zip_attention": 30,
+        "cfg_parallel": true,
+        "zip_linear_report": {
+          "mode": "auto",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 4984012800,
+          "compression_ratio": 1.9692,
+          "mode_counts": {
+            "auto": 300
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        }
+      },
+      "e2e_s_mean": 54.738628689199686,
+      "text_encoder_s_mean": 6.877442185766995,
+      "dit_gen_s_mean": 21.533898859284818,
+      "vae_decode_s_mean": 26.323041575029492,
+      "s_per_step_median_mean": 1.0768969170749187,
+      "peak_vram_alloc_gib_max": 16.22130537033081,
+      "energy_j_mean": 30093.78821515253,
+      "mean_sm_clock_mhz_mean": 2312.7782846715327,
+      "busy_sm_clock_mhz_mean": 2720.300128925129,
+      "sw_power_cap_pct_mean": 1.3686131386861313,
+      "source_runs": [
+        "/data2/koi/worktrees/zipomni/results/wan22/run_zipomni_cfgp_f49_nfe20_dit_t2v_01.json",
+        "/data2/koi/worktrees/zipomni/results/wan22/run_zipomni_cfgp_f49_nfe20_dit_t2v_02.json"
+      ],
+      "speedup_e2e_vs_bf16": 1.662349148276203,
+      "speedup_dit_vs_bf16": 2.6723171010052074,
+      "speedup_e2e_vs_same_gpu_bf16": 1.1351563504405582,
+      "speedup_dit_vs_same_gpu_bf16": 1.3370928686267616,
+      "energy_saving_pct_vs_same_gpu_bf16": 21.381789793127126,
+      "fid_global_psnr_db_mean": 24.95496693410867,
+      "fid_mean_frame_psnr_db_mean": 24.988080596392972,
+      "fid_mean_ssim_mean": 0.8840970907435888,
+      "fid_mae_u8_mean": 6.604537373143504,
+      "fid_min_ssim": 0.8235298241118337,
+      "fid_pixel_identical_all": false
+    }
+  ],
+  "fidelity": [
+    {
+      "pixel_identical": true,
+      "global_psnr_db": Infinity,
+      "mean_frame_psnr_db": Infinity,
+      "min_frame_psnr_db": Infinity,
+      "mean_ssim": 1.0,
+      "min_ssim": 1.0,
+      "mae_u8": 0.0,
+      "max_abs_diff_u8": 0,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "bf16_cfgp_f49_nfe20_dit_t2v_01",
+      "ref_run": "bf16_f49_nfe20_dit_t2v_01",
+      "prompt_id": "dit_t2v_01"
+    },
+    {
+      "pixel_identical": true,
+      "global_psnr_db": Infinity,
+      "mean_frame_psnr_db": Infinity,
+      "min_frame_psnr_db": Infinity,
+      "mean_ssim": 1.0,
+      "min_ssim": 1.0,
+      "mae_u8": 0.0,
+      "max_abs_diff_u8": 0,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "bf16_cfgp_f49_nfe20_dit_t2v_02",
+      "ref_run": "bf16_f49_nfe20_dit_t2v_02",
+      "prompt_id": "dit_t2v_02"
+    },
+    {
+      "pixel_identical": false,
+      "global_psnr_db": 25.84833169954394,
+      "mean_frame_psnr_db": 25.904181712718444,
+      "min_frame_psnr_db": 24.83236730448665,
+      "mean_ssim": 0.9209275972474259,
+      "min_ssim": 0.9040104433354554,
+      "mae_u8": 5.348821836529356,
+      "max_abs_diff_u8": 255,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "zipomni_f49_nfe20_dit_t2v_01",
+      "ref_run": "bf16_f49_nfe20_dit_t2v_01",
+      "prompt_id": "dit_t2v_01"
+    },
+    {
+      "pixel_identical": false,
+      "global_psnr_db": 24.0616021686734,
+      "mean_frame_psnr_db": 24.0719794800675,
+      "min_frame_psnr_db": 23.237249595773815,
+      "mean_ssim": 0.8472665842397518,
+      "min_ssim": 0.8235298241118337,
+      "mae_u8": 7.860252909757653,
+      "max_abs_diff_u8": 255,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "zipomni_f49_nfe20_dit_t2v_02",
+      "ref_run": "bf16_f49_nfe20_dit_t2v_02",
+      "prompt_id": "dit_t2v_02"
+    },
+    {
+      "pixel_identical": false,
+      "global_psnr_db": 25.84833169954394,
+      "mean_frame_psnr_db": 25.904181712718444,
+      "min_frame_psnr_db": 24.83236730448665,
+      "mean_ssim": 0.9209275972474259,
+      "min_ssim": 0.9040104433354554,
+      "mae_u8": 5.348821836529356,
+      "max_abs_diff_u8": 255,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "zipomni_cfgp_f49_nfe20_dit_t2v_01",
+      "ref_run": "bf16_f49_nfe20_dit_t2v_01",
+      "prompt_id": "dit_t2v_01"
+    },
+    {
+      "pixel_identical": false,
+      "global_psnr_db": 24.0616021686734,
+      "mean_frame_psnr_db": 24.0719794800675,
+      "min_frame_psnr_db": 23.237249595773815,
+      "mean_ssim": 0.8472665842397518,
+      "min_ssim": 0.8235298241118337,
+      "mae_u8": 7.860252909757653,
+      "max_abs_diff_u8": 255,
+      "lpips": null,
+      "lpips_note": "not computed: lpips package not installed in venv (not pip-installed by policy)",
+      "run": "zipomni_cfgp_f49_nfe20_dit_t2v_02",
+      "ref_run": "bf16_f49_nfe20_dit_t2v_02",
+      "prompt_id": "dit_t2v_02"
+    }
+  ]
+}

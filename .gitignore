@@ -4,8 +4,8 @@ __pycache__/
 build/
 *.egg-info/
 .pytest_cache/
-results/wan/frames/*.npz
-results/wan/frames/*.mp4
+results/**/frames/*.npz
+results/**/frames/*.mp4
 results/fidelity_refs/*.pt
 results/**/traces/*.csv
 paper/main.synctex.gz

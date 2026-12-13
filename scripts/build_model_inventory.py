@@ -482,6 +482,9 @@ def main() -> None:
         ("Qwen2.5-Omni-7B", "Qwen/Qwen2.5-Omni-7B", "priority_2", OMNI_ROOT / "Qwen2.5-Omni-7B", "single"),
         ("Qwen3-Omni-30B-A3B-Instruct", "Qwen/Qwen3-Omni-30B-A3B-Instruct", "priority_3", OMNI_ROOT / "Qwen3-Omni-30B-A3B-Instruct", "single"),
         ("MiniCPM-o-2_6", "OpenBMB/MiniCPM-o-2_6", "priority_4", OMNI_ROOT / "MiniCPM-o-2_6", "single"),
+        ("MiniCPM-o-4_5", "OpenBMB/MiniCPM-o-4_5", "priority_2026_1", OMNI_ROOT / "MiniCPM-o-4_5", "single"),
+        ("Wan2.2-TI2V-5B-Diffusers", "Wan-AI/Wan2.2-TI2V-5B-Diffusers", "priority_2026_2", OMNI_ROOT / "Wan2.2-TI2V-5B-Diffusers", "wan_diffusers"),
+        ("Qwen3.5-9B", "Qwen/Qwen3.5-9B", "priority_2026_3", OMNI_ROOT / "Qwen3.5-9B", "single"),
         ("MiniMax-H3", "local/MiniMax-H3", "cross_validation_readonly", H3_ROOT, "h3"),
     ]
 

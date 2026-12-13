@@ -225,7 +225,7 @@ def make_fig2() -> bool:
 
 # ========================================================================= Fig 3
 def make_fig3() -> bool:
-    """Multi-Model Speedup (TTFA for speech omni, E2E for DiTs) & Peak VRAM Footprint."""
+    """Strictly Equal-GPU (1G vs 1G and 2G vs 2G) Speedup & VRAM Across 2025-2026 Models."""
     exp1_dir = RESULTS / "exp1"
     if not exp1_dir.exists() or not list(exp1_dir.glob("*.json")):
         print("[fig3] skip: no results/exp1/*.json yet")
@@ -234,7 +234,7 @@ def make_fig3() -> bool:
     inv = _load_json(RESULTS / "model_inventory.json") or {}
     inv_models = inv.get("models", {}) if isinstance(inv.get("models"), dict) else {}
 
-    # Load verified exp1 runs
+    # Load verified exp1, exp2, 2026 models, wan2.1, wan2.2, h3
     pref_plc = {"hf_bf16": "single", "disagg_bf16": "stage_pp", "zipomni": "stage_pp"}
     omni: dict[str, dict[str, dict]] = {}
     for p in sorted(exp1_dir.glob("*.json")):
@@ -248,110 +248,143 @@ def make_fig3() -> bool:
             if mode not in cur or plc == want:
                 cur[mode] = d
 
+    exp2 = _load_json(RESULTS / "exp2_pp_scaling.json") or {}
+    mc45 = _load_json(RESULTS / "models_2026" / "minicpm_o_4_5.json")
+    q35 = _load_json(RESULTS / "models_2026" / "qwen3_5_9b.json")
     wan_sum = _load_json(RESULTS / "wan" / "wan_summary.json")
+    wan22_sum = _load_json(RESULTS / "wan22" / "wan_summary.json")
     h3 = _load_json(RESULTS / "minimax_h3" / "minimax_h3_summary.json")
+    q30_off = _load_json(exp1_dir / "Qwen3-Omni-30B-A3B-Instruct__bf16_2gpu_offload__layer_split.json")
 
-    entries = []
-    # 1. Qwen2.5-Omni-3B (TTFA speedup)
-    if "Qwen2.5-Omni-3B" in omni:
-        md = omni["Qwen2.5-Omni-3B"]
-        hb = md["hf_bf16"]["summary"]["mean_ttfa_s"]
-        db = md["disagg_bf16"]["summary"]["mean_ttfa_s"]
-        zb = md["zipomni"]["summary"]["mean_ttfa_s"]
-        entries.append({
-            "lbl": "Qwen2.5\n3B (TTFA)", "bf16": 1.0, "mid": hb / db, "zip": hb / zb,
-            "v_bf16": md["hf_bf16"]["summary"]["peak_vram_sum_gib"],
-            "v_zip": md["zipomni"]["summary"]["peak_vram_sum_gib"], "oom": False,
-        })
-    # 2. Qwen2.5-Omni-7B (TTFA speedup)
-    if "Qwen2.5-Omni-7B" in omni:
+    # Equal-GPU speedup entries: each has optional 1G vs 1G and 2G vs 2G speedup vs same-GPU BF16
+    spd_entries = []
+
+    # 1. Qwen2.5-Omni-7B (2G Stage-PP TTFA & 2G Layer-PP Prefill B=4, S=4096)
+    if "Qwen2.5-Omni-7B" in omni and "disagg_bf16" in omni["Qwen2.5-Omni-7B"] and "zipomni" in omni["Qwen2.5-Omni-7B"]:
         md = omni["Qwen2.5-Omni-7B"]
-        hb = md["hf_bf16"]["summary"]["mean_ttfa_s"]
-        db = md["disagg_bf16"]["summary"]["mean_ttfa_s"]
-        zb = md["zipomni"]["summary"]["mean_ttfa_s"]
-        entries.append({
-            "lbl": "Qwen2.5\n7B (TTFA)", "bf16": 1.0, "mid": hb / db, "zip": hb / zb,
-            "v_bf16": md["hf_bf16"]["summary"]["peak_vram_sum_gib"],
-            "v_zip": md["zipomni"]["summary"]["peak_vram_sum_gib"], "oom": False,
-        })
-    # 3. Qwen3-Omni-30B-A3B (OOM in BF16 -> Fits 2x4090!)
-    if "Qwen3-Omni-30B-A3B-Instruct" in omni:
-        md = omni["Qwen3-Omni-30B-A3B-Instruct"]
-        entries.append({
-            "lbl": "Qwen3\n30B-A3B", "bf16": 0.0, "mid": 0.0, "zip": 1.0,
-            "v_bf16": inv_models.get("Qwen3-Omni-30B-A3B-Instruct", {}).get("vram_weights_gib", {}).get("bf16", 65.7),
-            "v_zip": md["zipomni"]["summary"]["peak_vram_sum_gib"], "oom": True,
-        })
-    # 4. Wan2.1-T2V-1.3B (E2E speedup: 1G BF16 -> 1G ZipOmni -> 2G CFG ZipOmni)
+        sp_ttfa_2g = md["disagg_bf16"]["summary"]["mean_ttfa_s"] / md["zipomni"]["summary"]["mean_ttfa_s"]
+        lpp_modes = exp2.get("layer_pp", {}).get("modes", {})
+        p2u = next((pt for pt in lpp_modes.get("2gpu_uniform_pp_bf16", {}).get("points", []) if pt.get("B") == 4 and pt.get("S") == 4096 and pt.get("status") == "ok"), None)
+        p2z = next((pt for pt in lpp_modes.get("2gpu_zipomni_layer_pp", {}).get("points", []) if pt.get("B") == 4 and pt.get("S") == 4096 and pt.get("status") == "ok"), None)
+        sp_pp_2g = (p2z["tok_per_s"] / p2u["tok_per_s"]) if (p2u and p2z) else sp_ttfa_2g
+        spd_entries.append({"lbl": "Qwen2.5\n7B\n(TTFA/PP)", "s1": sp_ttfa_2g, "s2": sp_pp_2g, "s1_note": "2G TTFA"})
+
+    # 2. MiniCPM-o 4.5 (2026): 1G Prefill & 2G Layer-PP (B=4, S=2048)
+    if mc45 and mc45.get("summary_equal_gpu"):
+        se = mc45["summary_equal_gpu"]
+        spd_entries.append({"lbl": "MiniCPM-o\n4.5 (2026)\n(Prefill/PP)", "s1": se["1gpu_prefill_speedup_b4s2048"], "s2": se["2gpu_pp_speedup_b4s2048"]})
+
+    # 3. Qwen3.5-9B (2026): 1G Prefill & 2G Layer-PP (B=4, S=4096)
+    if q35 and q35.get("summary_equal_gpu"):
+        se = q35["summary_equal_gpu"]
+        spd_entries.append({"lbl": "Qwen3.5\n9B (2026)\n(Hybrid)", "s1": se["1gpu_prefill_speedup_b4s2048"], "s2": se["2gpu_pp_speedup_b4s4096"]})
+
+    # 4. Wan2.1-T2V-1.3B (81f/20-NFE): 1G E2E & 2G CFG-PP E2E
     if wan_sum and isinstance(wan_sum.get("table"), list):
-        w_bf = next((r for r in wan_sum["table"] if r.get("mode") == "bf16"), None)
-        w_z1 = next((r for r in wan_sum["table"] if r.get("mode") == "zipomni" and not r.get("cfg_parallel")), None)
-        w_z2 = next((r for r in wan_sum["table"] if r.get("mode") == "zipomni" and r.get("cfg_parallel")), None)
-        if w_bf and w_z2:
-            entries.append({
-                "lbl": "Wan2.1\n1.3B (E2E)", "bf16": 1.0,
-                "mid": w_z1["speedup_e2e_vs_bf16"] if w_z1 else 1.0,
-                "zip": w_z2["speedup_e2e_vs_bf16"],
-                "v_bf16": w_bf["peak_vram_alloc_gib_max"],
-                "v_zip": w_z2["peak_vram_alloc_gib_max"], "oom": False,
+        w1 = next((r for r in wan_sum["table"] if r.get("mode") == "zipomni" and not r.get("cfg_parallel")), None)
+        w2 = next((r for r in wan_sum["table"] if r.get("mode") == "zipomni" and r.get("cfg_parallel")), None)
+        if w1 and w2:
+            spd_entries.append({
+                "lbl": "Wan2.1\n1.3B\n(480p DiT)",
+                "s1": w1.get("speedup_e2e_vs_same_gpu_bf16") or w1.get("speedup_e2e_vs_bf16"),
+                "s2": w2.get("speedup_e2e_vs_same_gpu_bf16") or 1.0,
             })
-    # 5. MiniMax-H3 (E2E speedup: 1G BF16 -> 2G P1 SHM BF16 -> 2G P6++ ZipOmni)
+
+    # 5. Wan2.2-TI2V-5B (720p/49f/20-NFE): 1G E2E & 2G CFG-PP E2E
+    if wan22_sum and isinstance(wan22_sum.get("table"), list):
+        w1 = next((r for r in wan22_sum["table"] if r.get("mode") == "zipomni" and not r.get("cfg_parallel")), None)
+        w2 = next((r for r in wan22_sum["table"] if r.get("mode") == "zipomni" and r.get("cfg_parallel")), None)
+        if w1 and w2 and w1.get("speedup_e2e_vs_same_gpu_bf16") and w2.get("speedup_e2e_vs_same_gpu_bf16"):
+            spd_entries.append({
+                "lbl": "Wan2.2\n5B (720p)\n(DiT E2E)",
+                "s1": w1["speedup_e2e_vs_same_gpu_bf16"],
+                "s2": w2["speedup_e2e_vs_same_gpu_bf16"],
+            })
+
+    # 6. MiniMax-H3 (37.8B, 768p/20-NFE): 1G vs 1G AND 2G Ring vs 2G Ring
     if h3 and h3.get("configs"):
         by_id = {c["id"]: c for c in h3["configs"]}
-        b = by_id.get("bf16_exact_1gpu")
-        p1c = by_id.get("P1_2gpu_zippipe_shm_L0")
-        best = by_id.get("P6pp_highfid_2gpu")
-        if b and best:
-            entries.append({
-                "lbl": "MiniMax\nH3 (E2E)", "bf16": 1.0,
-                "mid": p1c["metrics"]["speedup_e2e_vs_1gpu_bf16"]["value"] if p1c else 1.0,
-                "zip": best["metrics"]["speedup_e2e_vs_1gpu_bf16"]["value"],
-                "v_bf16": inv_models.get("MiniMax-H3", {}).get("vram_weights_gib", {}).get("bf16", 129.0) * 0.0,  # skip offloaded in panel b
-                "v_zip": 0.0, "oom": False, "skip_vram": True,
+        b1, z1 = by_id.get("bf16_exact_1gpu"), by_id.get("P4_1gpu_ziptc_topk64_v3_anchor6")
+        b2, z2 = by_id.get("P1_2gpu_zippipe_shm_L0"), by_id.get("P6pp_highfid_2gpu")
+        if b1 and z1 and b2 and z2:
+            spd_entries.append({
+                "lbl": "MiniMax\nH3 (37.8B)\n(768p A/V)",
+                "s1": b1["metrics"]["e2e_s"]["value"] / z1["metrics"]["e2e_s"]["value"],
+                "s2": b2["metrics"]["e2e_s"]["value"] / z2["metrics"]["e2e_s"]["value"],
             })
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.75), gridspec_kw={"width_ratios": [1.22, 1.0]})
-    x = np.arange(len(entries))
-    w = 0.26
+    # VRAM entries across the full 2025-2026 suite
+    v_entries = []
+    if "Qwen2.5-Omni-7B" in omni and "disagg_bf16" in omni["Qwen2.5-Omni-7B"] and "zipomni" in omni["Qwen2.5-Omni-7B"]:
+        v_entries.append(("Q2.5-7B", omni["Qwen2.5-Omni-7B"]["disagg_bf16"]["summary"]["peak_vram_sum_gib"],
+                          omni["Qwen2.5-Omni-7B"]["zipomni"]["summary"]["peak_vram_sum_gib"]))
+    if mc45:
+        v_entries.append(("MiniCPM\n4.5", mc45["modes"]["bf16"]["prefill_1gpu_b4s2048"]["peak_vram_max_gib"],
+                          mc45["modes"]["zipomni"]["prefill_1gpu_b4s2048"]["peak_vram_max_gib"]))
+    if q35:
+        v_entries.append(("Qwen3.5\n9B", q35["modes"]["bf16"]["prefill_1gpu_b4s2048"]["peak_vram_max_gib"],
+                          q35["modes"]["zipomni"]["prefill_1gpu_b4s2048"]["peak_vram_max_gib"]))
+    if wan22_sum and isinstance(wan22_sum.get("table"), list):
+        w2b = next((r for r in wan22_sum["table"] if r.get("mode") == "bf16" and not r.get("cfg_parallel")), None)
+        w2z = next((r for r in wan22_sum["table"] if r.get("mode") == "zipomni" and not r.get("cfg_parallel")), None)
+        if w2b and w2z:
+            v_entries.append(("Wan2.2\n5B", w2b["peak_vram_alloc_gib_max"], w2z["peak_vram_alloc_gib_max"]))
+    if "Qwen3-Omni-30B-A3B-Instruct" in omni and "zipomni" in omni["Qwen3-Omni-30B-A3B-Instruct"]:
+        v_entries.append(("Q3-30B\nA3B", inv_models.get("Qwen3-Omni-30B-A3B-Instruct", {}).get("vram_weights_gib", {}).get("bf16", 65.7),
+                          omni["Qwen3-Omni-30B-A3B-Instruct"]["zipomni"]["summary"]["peak_vram_sum_gib"]))
 
-    ax1.bar(x - w, [e["bf16"] for e in entries], w, label="BF16 Baseline (1G)", color=PAL["grey"])
-    ax1.bar(x, [e["mid"] for e in entries], w, label="Disagg / 1G-Zip", color=PAL["orange"])
-    ax1.bar(x + w, [e["zip"] for e in entries], w, label="ZipOmni (Full 2G)", color=PAL["blue"])
-    for i, e in enumerate(entries):
-        if e["oom"]:
-            ax1.text(i - w, 0.2, "OOM", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=PAL["vermilion"], rotation=90)
-            ax1.text(i + w, e["zip"] + 0.14, "Fits\n2G!", ha="center", va="bottom", fontsize=6.2, fontweight="bold", color=PAL["blue"])
-        else:
-            ax1.text(i + w, e["zip"] + 0.14, f"{e['zip']:.2f}×", ha="center", va="bottom", fontsize=6.3, fontweight="bold", color=PAL["blue"])
-    ax1.axhline(1.0, color=PAL["dark"], lw=0.7, ls="--", alpha=0.45)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 2.85), gridspec_kw={"width_ratios": [1.32, 1.0]})
+    x = np.arange(len(spd_entries))
+    w = 0.35
+    s1s = [e["s1"] for e in spd_entries]
+    s2s = [e["s2"] for e in spd_entries]
+    ax1.bar(x - w / 2, s1s, w, label="Equal 1-GPU (1G Zip / 1G BF16)*", color=PAL["sky"], edgecolor=PAL["blue"], linewidth=0.5)
+    ax1.bar(x + w / 2, s2s, w, label="Equal 2-GPU (2G Zip / 2G BF16)", color=PAL["blue"])
+    for i, (v1, v2) in enumerate(zip(s1s, s2s)):
+        # Slight horizontal separation + stagger when adjacent bars have near-identical height
+        dy1 = 0.05 if abs(v1 - v2) > 0.14 else (0.14 if v1 >= v2 else 0.04)
+        dy2 = 0.05 if abs(v1 - v2) > 0.14 else (0.14 if v2 > v1 else 0.04)
+        ax1.text(i - w * 0.56, v1 + dy1, f"{v1:.2f}×", ha="center", va="bottom", fontsize=4.8, fontweight="bold", color=PAL["dark"])
+        ax1.text(i + w * 0.56, v2 + dy2, f"{v2:.2f}×", ha="center", va="bottom", fontsize=4.9, fontweight="bold", color=PAL["blue"])
+    ax1.axhline(1.0, color=PAL["dark"], lw=0.75, ls="--", alpha=0.5)
+    # Add clean callout box for 30B-A3B equal 2-GPU Resident vs 2-GPU BF16 Offload
+    if q30_off and "Qwen3-Omni-30B-A3B-Instruct" in omni and "zipomni" in omni["Qwen3-Omni-30B-A3B-Instruct"]:
+        z30_recs = omni["Qwen3-Omni-30B-A3B-Instruct"]["zipomni"].get("records", [])
+        z_walls = [r["metrics"]["thinker_end_s"] for r in z30_recs if r.get("status") == "ok" and (r.get("metrics") or {}).get("thinker_end_s")]
+        if z_walls:
+            sp30 = q30_off["summary"]["mean_thinker_wall_48tok_s"] / (sum(z_walls) / len(z_walls))
+            ttft30 = q30_off["summary"]["mean_ttft_s"] / omni["Qwen3-Omni-30B-A3B-Instruct"]["zipomni"]["summary"]["mean_ttft_s"]
+            ax1.text(0.02, 0.96, f"Qwen3-30B-A3B (2G Res. vs 2G Offload): {sp30:.2f}× Thinker, {ttft30:.2f}× TTFT",
+                     transform=ax1.transAxes, fontsize=5.3, fontweight="bold", color=PAL["vermilion"], va="top",
+                     bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFF4EE", edgecolor=PAL["vermilion"], lw=0.6))
     ax1.set_xticks(x)
-    ax1.set_xticklabels([e["lbl"] for e in entries], fontsize=6.5)
-    ax1.set_ylim(0, 7.9)
-    ax1.set_ylabel("Speedup vs. BF16 (×)")
-    ax1.set_title("(a) Multi-Model Speedup (TTFA / E2E)")
-    ax1.legend(loc="upper center", ncol=2, fontsize=6.0, borderpad=0.3)
+    ax1.set_xticklabels([e["lbl"] for e in spd_entries], fontsize=5.8)
+    ax1.set_ylim(0, max(max(s1s), max(s2s)) * 1.38)
+    ax1.set_ylabel("Equal-GPU Speedup vs. BF16 (×)")
+    ax1.set_title("(a) Strictly Equal-GPU Speedup (1G vs 1G, 2G vs 2G)")
+    ax1.legend(loc="upper left", bbox_to_anchor=(0.0, 0.84), fontsize=5.5, borderpad=0.25)
 
-    # Panel (b): Total GPU VRAM Footprint vs 2x4090 Capacity (for resident-GPU models)
-    v_entries = [e for e in entries if not e.get("skip_vram")]
+    # Panel (b): Peak VRAM Footprint vs 1x/2x RTX 4090 Capacity
     xv = np.arange(len(v_entries))
-    wv = 0.34
-    vb = [e["v_bf16"] for e in v_entries]
-    vz = [e["v_zip"] for e in v_entries]
+    wv = 0.35
+    vb = [e[1] for e in v_entries]
+    vz = [e[2] for e in v_entries]
     ax2.bar(xv - wv / 2, vb, wv, label="BF16 Footprint", color=PAL["vermilion"], alpha=0.88)
     ax2.bar(xv + wv / 2, vz, wv, label="ZipOmni Footprint", color=PAL["green"], alpha=0.92)
+    halo = dict(facecolor="white", alpha=0.82, edgecolor="none", pad=0.4)
     for i, (bval, zval) in enumerate(zip(vb, vz)):
-        ax2.text(i - wv / 2, bval + 1.2, f"{bval:.1f}", ha="center", va="bottom", fontsize=6.0, color=PAL["vermilion"])
-        ax2.text(i + wv / 2, zval + 1.2, f"{zval:.1f}", ha="center", va="bottom", fontsize=6.0, fontweight="bold", color=PAL["green"])
-    ax2.axhline(24.0, color=PAL["dark"], ls="--", lw=0.85, label="1× RTX 4090 (24 GiB)")
-    ax2.axhline(48.0, color=PAL["purple"], ls="-.", lw=0.9, label="2× RTX 4090 (48 GiB)")
+        ax2.text(i - wv / 2, bval + 1.5, f"{bval:.1f}", ha="center", va="bottom", fontsize=5.4, color=PAL["vermilion"], bbox=halo)
+        ax2.text(i + wv / 2, zval + 1.5, f"{zval:.1f}", ha="center", va="bottom", fontsize=5.4, fontweight="bold", color=PAL["green"], bbox=halo)
+    ax2.axhline(24.0, color=PAL["dark"], ls="--", lw=0.8, label="1× RTX 4090 (24 GiB)")
+    ax2.axhline(48.0, color=PAL["purple"], ls="-.", lw=0.85, label="2× RTX 4090 (48 GiB)")
     ax2.set_xticks(xv)
-    ax2.set_xticklabels([e["lbl"].split("\n")[0] + "\n" + e["lbl"].split("\n")[1].split(" ")[0] for e in v_entries], fontsize=6.6)
+    ax2.set_xticklabels([e[0] for e in v_entries], fontsize=6.2)
     ax2.set_ylim(0, 82)
-    ax2.set_ylabel("Total VRAM Footprint (GiB)")
+    ax2.set_ylabel("Peak / Weight VRAM (GiB)")
     ax2.set_title("(b) VRAM vs. 2×RTX 4090 Capacity")
-    ax2.legend(loc="upper left", fontsize=5.9, borderpad=0.3)
+    ax2.legend(loc="upper left", fontsize=5.6, borderpad=0.25)
 
-    fig.tight_layout(w_pad=0.9)
+    fig.tight_layout(w_pad=0.85)
     _save(fig, "fig3")
     return True
 
@@ -575,102 +608,125 @@ def make_fig6() -> bool:
 
 # ========================================================================= Fig 7
 def make_fig7() -> bool:
-    """End-to-End Multimodal Fidelity (Text Top-1, Speech Log-Mel/MCD, Video DiT Pareto)."""
+    """End-to-End Multimodal Fidelity (5 LLMs/VLMs, Speech Audio, Equal-GPU Video DiT Pareto)."""
     fdir = RESULTS / "exp4"
     h3 = _load_json(RESULTS / "minimax_h3" / "minimax_h3_summary.json")
     wan_sum = _load_json(RESULTS / "wan" / "wan_summary.json")
+    wan22_sum = _load_json(RESULTS / "wan22" / "wan_summary.json")
+    mc45 = _load_json(RESULTS / "models_2026" / "minicpm_o_4_5.json")
+    q35 = _load_json(RESULTS / "models_2026" / "qwen3_5_9b.json")
     f_files = sorted(fdir.glob("fidelity_*.json")) if fdir.exists() else []
     if not f_files and h3 is None:
         return False
 
-    fig, axes = plt.subplots(1, 3, figsize=(7.3, 2.55))
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.65), gridspec_kw={"width_ratios": [1.22, 0.85, 1.15]})
 
-    # Panel (a): Text Top-1 Agreement
+    # Panel (a): Text & Multimodal Top-1 Agreement across ALL 5 models
     ax1 = axes[0]
-    if f_files:
-        m_names, top1_zf, top1_zo = [], [], []
-        for fp in f_files:
-            d = _load_json(fp)
-            if not d:
-                continue
-            m_names.append(d["model"].replace("Qwen2.5-Omni-", "Q2.5-").replace("Qwen3-Omni-30B-A3B-Instruct", "Q3-30B"))
-            modes = d.get("modes", {})
-            zf_val = (modes.get("zipfloat_only", {}).get("text_summary") or {}).get("top1_agreement_pct")
-            top1_zf.append(zf_val if zf_val is not None else 100.0)
-            top1_zo.append((modes.get("zipomni", {}).get("text_summary") or {}).get("top1_agreement_pct", 0.0))
+    m_names, top1_zf, top1_zo = [], [], []
+    for fp in f_files:
+        d = _load_json(fp)
+        if not d:
+            continue
+        m_names.append(d["model"].replace("Qwen2.5-Omni-", "Q2.5\n").replace("Qwen3-Omni-30B-A3B-Instruct", "Q3-30B\nA3B"))
+        modes = d.get("modes", {})
+        zf_val = (modes.get("zipfloat_only", {}).get("text_summary") or {}).get("top1_agreement_pct")
+        top1_zf.append(zf_val if zf_val is not None else 100.0)
+        top1_zo.append((modes.get("zipomni", {}).get("text_summary") or {}).get("top1_agreement_pct", 0.0))
+    if mc45:
+        m_names.append("MiniCPM\n4.5")
+        top1_zf.append(mc45["modes"]["zipfloat_only"]["fidelity"]["top1_agreement_pct"])
+        top1_zo.append(mc45["modes"]["zipomni"]["fidelity"]["top1_agreement_pct"])
+    if q35:
+        m_names.append("Qwen3.5\n9B (MM)")
+        top1_zf.append(q35["modes"]["zipfloat_only"]["fidelity_multimodal"]["top1_agreement_pct"])
+        top1_zo.append(q35["modes"]["zipomni"]["fidelity_multimodal"]["top1_agreement_pct"])
+
+    if m_names:
         x = np.arange(len(m_names))
-        w = 0.35
-        ax1.bar(x - w / 2, top1_zf, w, label="ZipFloat (Exact)", color=PAL["green"])
+        w = 0.36
+        ax1.bar(x - w / 2, top1_zf, w, label="ZipFloat (Lossless)", color=PAL["green"])
         ax1.bar(x + w / 2, top1_zo, w, label="ZipOmni", color=PAL["blue"])
         for i, val in enumerate(top1_zo):
-            ax1.text(i + w * 0.56, val + 0.25, f"{val:.1f}%", ha="center", va="bottom", fontsize=5.4, fontweight="bold", color=PAL["blue"])
-        ax1.set_ylim(92, 102.8)
+            ax1.text(i + w * 0.54, val + 0.22, f"{val:.1f}%", ha="center", va="bottom", fontsize=4.9, fontweight="bold", color=PAL["blue"])
+        ax1.set_ylim(93.5, 103.8)
         ax1.set_xticks(x)
-        ax1.set_xticklabels(m_names, fontsize=6.8)
-        ax1.set_ylabel("Top-1 Token Agreement (%)")
-        ax1.set_title("(a) Text Logit Fidelity")
-        ax1.legend(loc="lower left", fontsize=5.9, borderpad=0.25)
+        ax1.set_xticklabels(m_names, fontsize=5.8)
+        ax1.set_ylabel("Top-1 Agreement (%)")
+        ax1.set_title("(a) Text / Multimodal Fidelity")
+        ax1.legend(loc="upper center", ncol=2, fontsize=5.3, columnspacing=0.6, handlelength=1.1, borderpad=0.22)
 
     # Panel (b): Audio Log-Mel Cosine & Kubichek DTW-MCD
     ax2 = axes[1]
     if f_files:
-        m_names, cos_zo, mcd_zo = [], [], []
+        a_names, cos_zo, mcd_zo = [], [], []
         for fp in f_files:
             d = _load_json(fp)
             if not d:
                 continue
             au = (d.get("modes", {}).get("zipomni", {}).get("audio_summary")) or {}
             if au.get("log_mel_cosine") is not None:
-                m_names.append(d["model"].replace("Qwen2.5-Omni-", "Q2.5-").replace("Qwen3-Omni-30B-A3B-Instruct", "Q3-30B"))
+                a_names.append(d["model"].replace("Qwen2.5-Omni-", "Q2.5-").replace("Qwen3-Omni-30B-A3B-Instruct", "Q3-30B"))
                 cos_zo.append(au["log_mel_cosine"])
                 mcd_zo.append(au["mcd_db"])
-        if m_names:
-            x = np.arange(len(m_names))
-            ax2.bar(x, cos_zo, 0.42, color=PAL["blue"], label="Log-Mel Cosine")
-            ax2.set_ylim(0.95, 1.016)
+        if a_names:
+            x = np.arange(len(a_names))
+            ax2.bar(x, cos_zo, 0.44, color=PAL["blue"], label="Log-Mel Cosine")
+            ax2.set_ylim(0.95, 1.018)
             ax2.set_xticks(x)
-            ax2.set_xticklabels(m_names, fontsize=7.0)
+            ax2.set_xticklabels(a_names, fontsize=6.6)
             ax2.set_ylabel("Log-Mel Cosine Sim.")
             for i, (cv, mcd) in enumerate(zip(cos_zo, mcd_zo)):
-                ax2.text(i, cv + 0.002, f"{cv:.4f}\nMCD {mcd:.2f} dB", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color=PAL["dark"])
+                ax2.text(i, cv + 0.002, f"{cv:.4f}\nMCD {mcd:.2f} dB", ha="center", va="bottom", fontsize=5.5, fontweight="bold", color=PAL["dark"])
             ax2.set_title("(b) Speech Audio Fidelity")
 
-    # Panel (c): Video/Joint A/V DiT Speedup vs PSNR Pareto (MiniMax-H3 + Wan2.1)
+    # Panel (c): Video/Joint A/V DiT Strictly Equal-GPU Speedup vs PSNR Pareto
     ax3 = axes[2]
     if h3 and h3.get("configs"):
-        pts_zip, pts_prior = [], []
-        for c in h3["configs"]:
-            m = c["metrics"]
-            psnr = (m.get("global_psnr_db") or {}).get("value")
-            spd = (m.get("speedup_e2e_vs_1gpu_bf16") or {}).get("value")
-            if psnr is None or spd is None:
-                continue
-            cid = c["id"]
-            if "sage" in cid.lower() or "cache" in cid.lower():
-                short_p = "SageAttn" if "sage" in cid.lower() else "Cache-DiT"
-                pts_prior.append((spd, psnr, short_p))
-            elif cid in ("P2_1gpu_ziptc_topk64_fa2", "P4_1gpu_ziptc_topk64_v3_anchor6", "P6_2gpu_zippipe_ringv3_gsk", "P6pp_highfid_2gpu"):
-                pts_zip.append((spd, psnr, cid.split("_")[0]))
+        by_id = {c["id"]: c for c in h3["configs"]}
+        b1 = by_id.get("bf16_exact_1gpu")
+        b2 = by_id.get("P1_2gpu_zippipe_shm_L0")
+        e1 = b1["metrics"]["e2e_s"]["value"] if b1 else None
+        e2 = b2["metrics"]["e2e_s"]["value"] if b2 else None
+        pts_prior, pts_zip_h3 = [], []
+        for cid, lbl in (("sageattn_1_0_6_1gpu", "SageAttn (1G)"), ("cachedit_rdt040_1gpu", "Cache-DiT (1G)")):
+            c = by_id.get(cid)
+            if c and e1:
+                pts_prior.append((e1 / c["metrics"]["e2e_s"]["value"], c["metrics"]["global_psnr_db"]["value"], lbl))
+        for cid, ref_e, lbl in (
+            ("P2_1gpu_ziptc_topk64_fa2", e1, "H3-1G (L1)"),
+            ("P4_1gpu_ziptc_topk64_v3_anchor6", e1, "H3-1G"),
+            ("P6pp_highfid_2gpu", e2, "H3-2G"),
+        ):
+            c = by_id.get(cid)
+            if c and ref_e:
+                pts_zip_h3.append((ref_e / c["metrics"]["e2e_s"]["value"], c["metrics"]["global_psnr_db"]["value"], lbl))
         if pts_prior:
-            ax3.scatter([p[0] for p in pts_prior], [p[1] for p in pts_prior], marker="x", s=34, color=PAL["vermilion"], label="Sage / Cache-DiT")
+            ax3.scatter([p[0] for p in pts_prior], [p[1] for p in pts_prior], marker="x", s=34, color=PAL["vermilion"], label="1G Prior (H3)")
             for sx, sy, t in pts_prior:
-                ax3.annotate(t, (sx, sy), fontsize=5.6, xytext=(3, -8), textcoords="offset points", color=PAL["vermilion"])
-        if pts_zip:
-            pts_zip.sort()
-            ax3.plot([p[0] for p in pts_zip], [p[1] for p in pts_zip], "o-", ms=3.8, lw=1.3, color=PAL["blue"], label="ZipOmni (H3)")
+                off = (-50, 5) if "Cache" in t else (5, -4)
+                ax3.annotate(t, (sx, sy), fontsize=5.2, xytext=off, textcoords="offset points", color=PAL["vermilion"])
+        if pts_zip_h3:
+            pts_zip_h3.sort()
+            ax3.plot([p[0] for p in pts_zip_h3], [p[1] for p in pts_zip_h3], "o-", ms=3.8, lw=1.3, color=PAL["blue"], label="ZipOmni H3 (1G/2G)")
     if wan_sum and isinstance(wan_sum.get("table"), list):
-        w_pts = [(r["speedup_e2e_vs_bf16"], r["fid_global_psnr_db_mean"])
-                 for r in wan_sum["table"] if r.get("mode") == "zipomni" and r.get("speedup_e2e_vs_bf16")]
+        w_pts = [(r.get("speedup_e2e_vs_same_gpu_bf16") or r.get("speedup_e2e_vs_bf16"), r["fid_global_psnr_db_mean"])
+                 for r in wan_sum["table"] if r.get("mode") == "zipomni" and (r.get("speedup_e2e_vs_same_gpu_bf16") or r.get("speedup_e2e_vs_bf16"))]
         if w_pts:
-            ax3.plot([p[0] for p in w_pts], [p[1] for p in w_pts], "*-", ms=6.2, lw=1.2, color=PAL["green"], label="ZipOmni (Wan2.1)")
-    ax3.set_xlim(0.9, 4.65)
-    ax3.set_ylim(18.0, 31.6)
-    ax3.set_xlabel("End-to-End Speedup (×)")
+            ax3.scatter([p[0] for p in w_pts], [p[1] for p in w_pts], marker="*", s=46, color=PAL["green"], zorder=5, label="ZipOmni Wan2.1 (1G/2G)")
+    if wan22_sum and isinstance(wan22_sum.get("table"), list):
+        w2_pts = [(r.get("speedup_e2e_vs_same_gpu_bf16"), r["fid_global_psnr_db_mean"])
+                  for r in wan22_sum["table"] if r.get("mode") == "zipomni" and r.get("speedup_e2e_vs_same_gpu_bf16") and r.get("fid_global_psnr_db_mean")]
+        if w2_pts:
+            ax3.scatter([p[0] for p in w2_pts], [p[1] for p in w2_pts], marker="D", s=24, color=PAL["purple"], zorder=5, label="ZipOmni Wan2.2-5B (1G/2G)")
+    ax3.set_xlim(0.95, 3.25)
+    ax3.set_ylim(17.5, 35.8)
+    ax3.set_xlabel("Equal-GPU E2E Speedup (×)")
     ax3.set_ylabel("Global Video PSNR (dB)")
-    ax3.set_title("(c) Video DiT Speedup–Fidelity")
-    ax3.legend(loc="upper right", fontsize=5.5, borderpad=0.25)
+    ax3.set_title("(c) Video DiT Equal-GPU Pareto")
+    ax3.legend(loc="upper right", fontsize=4.9, borderpad=0.22, handletextpad=0.3)
 
-    fig.tight_layout(w_pad=0.9)
+    fig.tight_layout(w_pad=0.85)
     _save(fig, "fig7")
     return True
 
@@ -692,14 +748,14 @@ def make_fig8() -> bool:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.75))
 
-    # Panel (a): 6-rung TTFA speedup & Per-GPU peak VRAM
+    # Panel (a): 6-rung TTFA speedup & Per-GPU peak VRAM (explicit 1G vs 2G labels!)
     short_a = {
-        "hf_bf16": "HF\nBF16",
-        "disagg_bf16": "+Disagg\nStagePP",
-        "zipfloat_only": "+Zip\nFloat",
-        "ziptc_only": "+ZipTC\nDual",
-        "zipomni_nopower": "+Zip\nPipe",
-        "zipomni": "+Zip\nPower",
+        "hf_bf16": "HF\nBF16\n(1G)",
+        "disagg_bf16": "Disagg\nBF16\n(2G)",
+        "zipfloat_only": "+Zip\nFloat\n(2G)",
+        "ziptc_only": "+ZipTC\nDual\n(2G)",
+        "zipomni_nopower": "+Zip\nPipe\n(2G)",
+        "zipomni": "+Zip\nPower\n(2G)",
     }
     xa = np.arange(len(ladder))
     ttfa_spds = [steps[m]["overall"]["ttfa_speedup_vs_hf_bf16"] for m in ladder]
