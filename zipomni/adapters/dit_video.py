@@ -38,7 +38,7 @@ from typing import Any, Callable
 import numpy as np
 import torch
 
-DEFAULT_MODEL = os.environ.get("ZIPOMNI_WAN_PATH", "/data2/koi/omni_models/Wan2.1-T2V-1.3B-Diffusers")
+DEFAULT_MODEL = os.environ.get("ZIPOMNI_WAN_PATH", "Wan-AI/Wan2.1-T2V-1.3B-Diffusers")
 STAGES = ("TEXT_ENCODER", "DIT_GEN", "VAE_DECODE")
 MODES = ("bf16", "zipomni")
 

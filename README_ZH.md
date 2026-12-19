@@ -60,9 +60,18 @@
 | | 4 步 `v1.3` · 2G | 2G BF16 4步 `v1.3` `49.41 s` | **`ZipMP v4` Balanced（`TE-INT8` + 融合 LoRA + `Raw-C16F`）** | **`22.99 s`** | **`2.15×`**（`16.1×` vs 1G 20步） | `23.9 / 23.9` | **`19.84 dB / 0.703 / MAD 0.0107`**（0-Skip） |
 | | 4 步 `Turbo-SLA` · 1G/2G | 2G BF16+SLA85% `33.30 s`（1G BF16 `131 s`） | **`1G Full`** / **`2G Full TE-INT8`** / **`2G TE-INT4`** | `30.44 s` / **`18.80 s`** / **`18.05 s`** | **`1.77–1.84×`** vs 2G SLA（**`19.7–20.5×`** vs 1G 20步） | `23.7 / 23.7` | `TE-INT8`: **`20.52 dB / 0.682 / MAD 0.0405`**（已通过人工五帧及 4× 残差热图核验） |
 
-### 3. 统一全模态理解 → 视频生成流水线（`UnifiedVMMPool` 实测）
+### 3. 统一 Omni→DiT 流水线与多租户 Mixed-SLA 混部（`results/unified/mixed_sla_serving.json`）
 
-基于 CUDA 驱动级 2 MiB `StageVMMManager` 动态显存池（`3.0 GiB` 物理块映射 `7.0 GiB` 虚拟地址，`2.33×` 超分，零 VA 指针抖动、零阶段切换 OOM），双卡 `RTX 4090` 端到端串联 **图像输入 → `Qwen2.5-Omni-7B` Thinker（`9.29 s`）→ UMT5 文本编码（`0.50 s`）→ `Wan2.1-T2V-1.3B` 4 步 DiT（`5.94 s`）→ `Halo-4` 并行 VAE（`4.75 s`）**，总耗时 **`30.50 s`**（峰值显存 `16.86 / 12.13 GiB`，总能耗 `8,830 J`）。
+- **统一 Omni→DiT 动态 VMM 流水线**：基于独立 CUDA 驱动级 2 MiB `StageVMMManager`（`3.0 GiB` 物理块映射 `7.0 GiB` 虚拟地址，`2.33×` 超分，零 VA 指针抖动），双卡端到端串联 **图像输入 → `Qwen2.5-Omni-7B` Thinker（`9.29 s`）→ UMT5（`0.50 s`）→ `Wan2.1` 4 步 DiT（`5.94 s`）→ `Halo-4` 并行 VAE（`4.75 s`）**，总耗时 **`30.50 s`**（`16.86 / 12.13 GiB`）。
+- **多租户 Mixed-SLA 混部（前台 9B `MiniCPM-o 4.5` 交互对话 \|\| 后台 `Wan2.1` 4 步视频生成）**：
+  - **双卡解耦（`2G Disaggregated`）**：前台 9B 对话 TPOT 从 `33.31 → 13.32 ms`（**`2.50×`**，`75.1 tok/s`），最大 P99 尾延迟从 `244.7 → 19.8 ms`（**降低 `12.4×`**），排队等待从 `1,044 → 0.08 ms`，后台 480p 81 帧视频从 `24.66 → 14.66 s`（**`1.68×`**），总能耗下降 **`29.9%`**（`7,543 J`）。
+  - **单卡同驻（`1G Co-Located + 2 MiB VMM`，原生 BF16 32.1 GiB 直接 OOM）**：在**单张 24 GiB RTX 4090** 上同时常驻 9B 对话（`ZipDecodeGraph`）+ `Wan2.1` 4 步 DiT + FP32 VAE（`14.61 GiB` PyTorch + `2.0 GiB` VMM 共享池，6 次实时 2 MiB 重映射，零 OOM），DiT 步间抢占保障前台对话稳定 **`13.07 ms`（`76.5 tok/s`，P99 `13.12 ms`，`100%` SLA 达标）**，同时 **`20.84 s`** 完成 81 帧视频。
+
+### 4. 独立打包、生产服务接口与 ComfyUI 生态集成
+
+- **100% 独立自包含安装（`pyproject.toml`）**：内置 SM89 CUDA 源码（`csrc/sm89/`）与纯 `libcuda` 驱动 VMM（`zipomni/runtime/vmm_pool.py`），零外部 `ZipInfer` 或本机硬编码路径依赖，直接 `pip install -e ".[all]"` 即可运行。
+- **生产级 OpenAI / WebSocket 服务（`zipomni-serve`）**：开箱支持 `/v1/models`、`/v1/chat/completions`（同步/SSE 流式/图文音输入）、`/v1/audio/speech`、`/v1/videos/generations`、`WS /v1/realtime`（支持 `response.cancel` 实时打断）及 `/health` `/metrics` 40 Hz NVML 遥测。
+- **ComfyUI 原生节点包（`integrations/comfyui_zipomni/`）**：提供 `ZipOmniModelPatcher`、`ZipOmniWanVideoGenerate`、`ZipOmniMultimodalChat` 三个即插即用节点，零离线校准直接加速。
 
 ---
 

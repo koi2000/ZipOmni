@@ -22,8 +22,14 @@ import torch
 import torch.nn as nn
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
-_JIT_ROOT = Path(os.environ.get("ZIPMP_V3_JIT_DIR", "/data2/koi/zipmp_v3_jit"))
-_ZIPSCALE_SRC = "/data2/koi/infer/ZipInfer/python/freetoken/kernel/csrc/zipmp/zipscale_sm89.cu"
+_ZIPOMNI_ROOT = Path(__file__).resolve().parents[4]
+_JIT_ROOT = Path(
+    os.environ.get(
+        "ZIPMP_V3_JIT_DIR",
+        str(Path(os.environ.get("ZIPOMNI_BUILD_DIR", str(_ZIPOMNI_ROOT / "build" / "ext_cache"))) / "zipmp_v3"),
+    )
+)
+_ZIPSCALE_SRC = str(_ZIPOMNI_ROOT / "csrc" / "sm89" / "zipscale_sm89.cu")
 
 _GEMM_MOD = None
 _ATTN_MOD = None

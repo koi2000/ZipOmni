@@ -20,8 +20,9 @@ from typing import Any, Sequence
 import numpy as np
 import torch
 
-# Keep Torch Hub caches off root `/` (which is 98% full)
-os.environ.setdefault("TORCH_HOME", "/data2/koi/omni_models/.torch_cache")
+# Optional override to redirect Torch Hub caches (e.g., LPIPS AlexNet weights) off small root disks
+if os.environ.get("ZIPOMNI_TORCH_HOME"):
+    os.environ.setdefault("TORCH_HOME", os.environ["ZIPOMNI_TORCH_HOME"])
 
 # Hardware reference ceilings for NVIDIA GeForce RTX 4090 (SM89, Ada Lovelace)
 RTX4090_SPECS: dict[str, float] = {

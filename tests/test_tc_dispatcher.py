@@ -25,8 +25,9 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-os.environ.setdefault("ZIPH3_BUILD_DIR", "/data2/koi/worktrees/zipomni/build/ext_cache")
-os.environ.setdefault("TORCH_EXTENSIONS_DIR", "/data2/koi/worktrees/zipomni/build/ext_cache")
+_DEFAULT_CACHE = str(Path(__file__).resolve().parents[1] / "build" / "ext_cache")
+os.environ.setdefault("ZIPH3_BUILD_DIR", _DEFAULT_CACHE)
+os.environ.setdefault("TORCH_EXTENSIONS_DIR", _DEFAULT_CACHE)
 
 from zipomni.config import ZipOmniConfig
 from zipomni.kernels.tc_dispatcher import (

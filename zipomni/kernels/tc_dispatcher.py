@@ -1,7 +1,7 @@
 """Unified Multi-Precision Tensor Core Dispatcher for ZipOmni.
 
-Unifies ALL local SM89 Tensor Core and Zip engines behind one clean ``nn.Module`` & attention
-dispatch interface without duplicating CUDA sources from ``/data2/koi/infer/ZipInfer/``:
+Unifies ALL SM89 Tensor Core and Zip engines behind one clean, 100% self-contained
+``nn.Module`` & attention dispatch interface (zero external repository dependencies):
 
   * **Linear / GEMM Engines**:
       - ``zipfloat``       : 0-bit lossless OS-ZipFloat (11.47 b/w, fused decode GEMV)
@@ -17,8 +17,8 @@ dispatch interface without duplicating CUDA sources from ``/data2/koi/infer/ZipI
       - ``v5_h_int4``      : V5-H Hybrid INT4 QK + INT8 PV Attention (~455 TF)
       - ``v5_full_int4``   : V5-Full U4xS4 INT4 Attention (~571 TF, Smooth-K + Smooth-V)
 
-All JIT builds are strictly redirected to ``/data2/koi/worktrees/zipomni/build/ext_cache`` so the
-near-full root filesystem ``/`` is never touched.
+All JIT builds are placed under ``$ZIPOMNI_BUILD_DIR`` (defaulting to ``<repo>/build/ext_cache``
+or ``~/.cache/zipomni/ext_cache``).
 """
 from __future__ import annotations
 
@@ -32,6 +32,7 @@ import torch
 import torch.nn as nn
 
 from zipomni.config import PrecisionPolicy, ZipOmniConfig
+from zipomni.kernels import sm89_mp_gemm
 from zipomni.kernels.zip_attn import ZipAttention, zip_attention_bshd
 from zipomni.kernels.zip_linear import ZipLinear, resolve_policy
 from zipomni.kernels.zipscale_fp8 import (
@@ -41,13 +42,14 @@ from zipomni.kernels.zipscale_fp8 import (
     zipscale_fp8_linear,
 )
 
-# Strictly keep all JIT builds off root `/`
-_EXT_BUILD_DIR = "/data2/koi/worktrees/zipomni/build/ext_cache"
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_EXT_BUILD_DIR = str(sm89_mp_gemm.default_build_root())
 os.environ.setdefault("ZIPH3_BUILD_DIR", _EXT_BUILD_DIR)
 os.environ.setdefault("TORCH_EXTENSIONS_DIR", _EXT_BUILD_DIR)
 
-_ZIPH3_DIR = "/data2/koi/infer/ZipInfer/python/freetoken/diffusion/minimax_h3"
-_ZIPINFER_CSRC = "/data2/koi/infer/ZipInfer/python/freetoken/kernel/csrc"
+_SM89_CSRC = _REPO_ROOT / "csrc" / "sm89"
+_H3_PLUGIN_DIR = str(_REPO_ROOT / "zipomni" / "backends" / "minimax_h3" / "plugin")
+_H3_CSRC = _REPO_ROOT / "zipomni" / "backends" / "minimax_h3" / "csrc"
 _MG_MODS: dict[str, Any] = {}
 
 
@@ -72,19 +74,18 @@ def _patch_multigpu_smem_attr(src: str) -> str:
     return src
 
 
-def _ensure_ziph3_on_path() -> None:
-    if _ZIPH3_DIR not in sys.path:
-        sys.path.insert(0, _ZIPH3_DIR)
+def _ensure_h3_plugin_on_path() -> None:
+    if _H3_PLUGIN_DIR not in sys.path:
+        sys.path.insert(0, _H3_PLUGIN_DIR)
     os.makedirs(_EXT_BUILD_DIR, exist_ok=True)
 
 
 def _get_mp_gemm():
-    _ensure_ziph3_on_path()
-    import ziph3_mp_gemm  # type: ignore
+    os.makedirs(_EXT_BUILD_DIR, exist_ok=True)
 
     # Inject multi-GPU-safe compiled zipscale_sm89 module once so cuda:0 + cuda:1 work in one process
     if "zipscale_mg" not in _MG_MODS:
-        ziph3_mp_gemm._ensure_cuda_home()
+        sm89_mp_gemm._ensure_cuda_home()
         from torch.utils.cpp_extension import load
 
         maj, minr = torch.cuda.get_device_capability() if torch.cuda.is_available() else (8, 9)
@@ -92,7 +93,7 @@ def _get_mp_gemm():
         bdir = Path(_EXT_BUILD_DIR) / f"zipomni_zipscale_mg_{sm_tag}"
         bdir.mkdir(parents=True, exist_ok=True)
         patched_cu = bdir / "zipscale_sm89_mg.cu"
-        raw_cu = Path(_ZIPINFER_CSRC) / "zipmp" / "zipscale_sm89.cu"
+        raw_cu = _SM89_CSRC / "zipscale_sm89.cu"
         patched_src = _patch_multigpu_smem_attr(raw_cu.read_text())
         if (not patched_cu.is_file()) or patched_cu.read_text() != patched_src:
             patched_cu.write_text(patched_src)
@@ -104,12 +105,12 @@ def _get_mp_gemm():
             verbose=False,
         )
         _MG_MODS["zipscale_mg"] = mod
-    ziph3_mp_gemm._ZIPSCALE_MOD = _MG_MODS["zipscale_mg"]
-    return ziph3_mp_gemm
+    sm89_mp_gemm._ZIPSCALE_MOD = _MG_MODS["zipscale_mg"]
+    return sm89_mp_gemm
 
 
 def _get_int4_mod():
-    _ensure_ziph3_on_path()
+    _ensure_h3_plugin_on_path()
     import ziph3_int4  # type: ignore
 
     if "int4_mg" not in _MG_MODS:
@@ -127,7 +128,7 @@ void ziptc_s4_quant_x_2sfwht_perrow_into(torch::Tensor x, c10::optional<torch::T
 void ziptc_s4_quant_w_2sfwht_perrow_into(torch::Tensor w, torch::Tensor qw, torch::Tensor sw, double sigma_mult);
 void ziptc_s4_gemm_perrow_into(torch::Tensor qx, torch::Tensor sx, torch::Tensor qw, torch::Tensor sw, torch::Tensor out);
 """
-        raw_src = (Path(_ZIPINFER_CSRC) / "ziph3" / "ziptc_gemm_int4.cu").read_text()
+        raw_src = (_H3_CSRC / "ziptc_gemm_int4.cu").read_text()
         mod = load_inline(
             name=f"zipomni_int4_mg_sm{sm}",
             cpp_sources=decls,
@@ -148,7 +149,7 @@ void ziptc_s4_gemm_perrow_into(torch::Tensor qx, torch::Tensor sx, torch::Tensor
 
 
 def _get_v5_attn():
-    _ensure_ziph3_on_path()
+    _ensure_h3_plugin_on_path()
     import ziph3_ring_attn_v5  # type: ignore
 
     if "v5_mg" not in _MG_MODS:
@@ -169,7 +170,7 @@ void ziptc_v5_quant_kv_s4_nhd(torch::Tensor k, torch::Tensor v, int64_t n_used, 
 void ziptc_v5_ring_attn_fwd_into(torch::Tensor q4, torch::Tensor qm, torch::Tensor k4, torch::Tensor km, torch::Tensor vt, torch::Tensor sv, torch::Tensor O, c10::optional<torch::Tensor> LSE, c10::optional<torch::Tensor> O_prev, c10::optional<torch::Tensor> LSE_prev, int64_t Nkv, int64_t merge_mode, bool has_zp);
 void ziptc_v5_quant_q_s4_nhd(torch::Tensor q, torch::Tensor q4, torch::Tensor qm);
 """
-        raw_src = (Path(_ZIPINFER_CSRC) / "ziph3" / "ziptc_attn_v5_int4_ring.cu").read_text()
+        raw_src = (_H3_CSRC / "ziptc_attn_v5_int4_ring.cu").read_text()
         mod = load_inline(
             name=f"zipomni_v5_mg_sm{sm}",
             cpp_sources=decls,
@@ -193,7 +194,7 @@ void ziptc_v5_quant_q_s4_nhd(torch::Tensor q, torch::Tensor q4, torch::Tensor qm
 
 
 def _get_dit_fused():
-    _ensure_ziph3_on_path()
+    _ensure_h3_plugin_on_path()
     import ziph3_dit_fused  # type: ignore
 
     return ziph3_dit_fused

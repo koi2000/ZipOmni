@@ -4,15 +4,45 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zipomni"
-version = "0.1.0"
-description = "ZipOmni: unified Zip execution (ZipTC / ZipFloat / ZipAct) and power-aware pipelining for omni-modal serving"
+version = "0.2.0"
+description = "ZipOmni: Unified Multi-Precision Tensor Core & Zip-Native Serving for Omni-Modal and Video/A-V Diffusion Models"
+readme = "README.md"
+license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
-dependencies = ["torch>=2.4", "triton", "numpy"]
+dependencies = [
+    "torch>=2.4",
+    "triton",
+    "numpy",
+]
 
 [project.optional-dependencies]
 power = ["pynvml"]
-models = ["transformers>=4.50", "diffusers", "soundfile"]
-test = ["pytest"]
+models = ["transformers>=4.50", "diffusers>=0.32", "accelerate", "safetensors", "soundfile", "scipy", "einops"]
+serve = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "pydantic>=2.0", "websockets>=12.0"]
+eval = ["scikit-image", "lpips", "torchaudio"]
+test = ["pytest>=8.0", "httpx"]
+all = [
+    "pynvml",
+    "transformers>=4.50",
+    "diffusers>=0.32",
+    "accelerate",
+    "safetensors",
+    "soundfile",
+    "scipy",
+    "einops",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.0",
+    "websockets>=12.0",
+    "scikit-image",
+    "lpips",
+    "torchaudio",
+    "pytest>=8.0",
+    "httpx",
+]
+
+[project.scripts]
+zipomni-serve = "zipomni.runtime.server:main"
 
 [tool.setuptools.packages.find]
 include = ["zipomni*"]

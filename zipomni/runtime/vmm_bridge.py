@@ -1,72 +1,26 @@
-"""Thin bridge importing ZipInfer's CUDA Driver UnifiedVMMPool (2 MiB slabs) into ZipOmni.
+"""Self-contained StageVMMManager over ZipOmni's CUDA Driver UnifiedVMMPool (2 MiB slabs).
 
 Eliminates static VRAM partitioning across heterogeneous Omni + Generative stages
 (``THINKER``, ``TALKER``, ``TEXT_ENCODER``, ``DIT_GEN``, ``VAE_DECODE``, ``VOCODER``):
-  - Directly reuses ``/data2/koi/infer/ZipInfer/python/freetoken/engine/unified_vmm_pool.py``
-    and ``weight_holder.py`` without duplicating CUDA VMM ctypes bindings or requiring ``flashlib``.
+  - Directly backed by :mod:`zipomni.runtime.vmm_pool` (pure ``ctypes`` CUDA Driver VMM,
+    zero external package dependencies).
   - Exposes :class:`StageVMMManager` for dynamic cross-stage slab sharing over fixed VA ranges
     (zero pointer churn, zero CUDA Graph recapture, zero stage-switch OOM!).
 """
 from __future__ import annotations
 
-import importlib.util
-import logging
-import os
-import sys
 import time
-import types
 from contextlib import contextmanager
 from typing import Any
 
 import torch
 
-_ZIPINFER_PY = "/data2/koi/infer/ZipInfer/python"
-_VMM_MOD = None
+from zipomni.runtime import vmm_pool as _vmm_mod
 
 
 def load_zipinfer_vmm():
-    """Load ``freetoken.engine.unified_vmm_pool`` cleanly without importing ``freetoken.engine.__init__``."""
-    global _VMM_MOD
-    if _VMM_MOD is not None:
-        return _VMM_MOD
-
-    # Provide minimal namespace stubs so unified_vmm_pool & weight_holder import without flashlib
-    if "freetoken" not in sys.modules:
-        pkg = types.ModuleType("freetoken")
-        pkg.__path__ = [os.path.join(_ZIPINFER_PY, "freetoken")]
-        sys.modules["freetoken"] = pkg
-    def _make_logger(name: str):
-        lg = logging.getLogger(name)
-        if not hasattr(lg, "info_rank0"):
-            lg.info_rank0 = lg.info  # type: ignore[attr-defined]
-            lg.warning_rank0 = lg.warning  # type: ignore[attr-defined]
-            lg.debug_rank0 = lg.debug  # type: ignore[attr-defined]
-        return lg
-
-    if "freetoken.utils" not in sys.modules:
-        u_mod = types.ModuleType("freetoken.utils")
-        u_mod.__path__ = []
-        u_mod.init_logger = _make_logger
-        sys.modules["freetoken.utils"] = u_mod
-    if "freetoken.utils.logger" not in sys.modules:
-        l_mod = types.ModuleType("freetoken.utils.logger")
-        l_mod.init_logger = _make_logger
-        sys.modules["freetoken.utils.logger"] = l_mod
-
-    if "freetoken.weight_holder" not in sys.modules:
-        wh_path = os.path.join(_ZIPINFER_PY, "freetoken", "weight_holder.py")
-        spec_wh = importlib.util.spec_from_file_location("freetoken.weight_holder", wh_path)
-        wh = importlib.util.module_from_spec(spec_wh)
-        sys.modules["freetoken.weight_holder"] = wh
-        spec_wh.loader.exec_module(wh)
-
-    vmm_path = os.path.join(_ZIPINFER_PY, "freetoken", "engine", "unified_vmm_pool.py")
-    spec_vmm = importlib.util.spec_from_file_location("zipomni_vmm_pool", vmm_path)
-    mod = importlib.util.module_from_spec(spec_vmm)
-    sys.modules["zipomni_vmm_pool"] = mod
-    spec_vmm.loader.exec_module(mod)
-    _VMM_MOD = mod
-    return mod
+    """Return ZipOmni's self-contained VMM pool module (kept for backward API compatibility)."""
+    return _vmm_mod
 
 
 class StageVMMManager:

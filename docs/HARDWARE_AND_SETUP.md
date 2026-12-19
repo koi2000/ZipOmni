@@ -54,20 +54,24 @@ Every metric reported in [`README.md`](../README.md), [`docs/BENCHMARKS.md`](BEN
 ## 3. Environment Setup
 
 ```bash
-# 1. Clone ZipOmni
+# 1. Clone & install ZipOmni (100% standalone, zero external repo dependencies)
 git clone https://github.com/koi2000/ZipOmni.git
 cd ZipOmni
+pip install -e ".[models,serve,power,eval,test]"
 
-# 2. Install Python dependencies (CUDA 12.4+ / 13.0+ PyTorch environment)
-pip install torch torchaudio transformers diffusers accelerate triton \
-            scipy scikit-image lpips pynvml safetensors einops
+# 2. Launch the OpenAI / Multimodal / WebSocket production server
+zipomni-serve --model /path/to/Qwen2.5-Omni-7B --profile ultrafid --port 8080
 
-# 3. Redirect JIT build & torch caches to a large data disk (recommended)
+# 3. Optional: install ComfyUI custom nodes
+ln -s "$PWD/integrations/comfyui_zipomni" /path/to/ComfyUI/custom_nodes/comfyui_zipomni
+
+# 4. Redirect JIT build & torch caches to a large data disk (recommended)
+export ZIPOMNI_BUILD_DIR="$PWD/build/ext_cache"
 export TORCH_EXTENSIONS_DIR="$PWD/build/ext_cache"
 export ZIPH3_BUILD_DIR="$PWD/build/ext_cache"
 export TORCH_HOME="/path/to/large_disk/.torch_cache"
 
-# 4. On P2P=False dual-GPU PCIe systems, avoid NCCL P2P hangs
+# 5. On P2P=False dual-GPU PCIe systems, avoid NCCL P2P hangs
 export NCCL_P2P_DISABLE=1
 ```
 

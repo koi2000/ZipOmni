@@ -36,6 +36,7 @@ class DiTConfig:
     model_path: str
     profile: str = "balanced"            # "bf16" | "lossless" | "ultrafid" | "balanced" | "turbo"
     num_gpus: int = 1                    # 1 or 2
+    primary_device: str = "cuda:0"       # target primary GPU when num_gpus == 1 (e.g. "cuda:1" for disagg serving)
     lora_path: str | None = None         # non-None activates Track B (step-distilled, hard 0-skip!)
     lora_strength: float = 1.0
     flow_shift: float | None = None
@@ -54,6 +55,7 @@ class DiTConfig:
     vae_halo_lat: int = 4                # 2-GPU Halo-4 FP32 VAE overlap
     vae_keep_resident: bool = False      # keep VAE on GPU when VRAM allows (e.g. Wan2.1)
     vae_disable_tiling_1g: bool = False  # allow non-tiled 1G FP32 VAE if VRAM permits
+    vae_force_tiling: bool = False       # force tiled 1G VAE (ideal for co-located multi-model 24 GiB)
 
 
 class WanDiTEngine:
@@ -62,7 +64,7 @@ class WanDiTEngine:
     def __init__(self, cfg: DiTConfig):
         self.cfg = cfg
         self.is_distilled = cfg.lora_path is not None
-        self.device0 = torch.device("cuda:0")
+        self.device0 = torch.device(cfg.primary_device)
         self.device1 = torch.device("cuda:1") if (cfg.num_gpus >= 2 and torch.cuda.device_count() >= 2) else None
         self.pipe = None
         self.transformer0 = None
@@ -187,6 +189,7 @@ class WanDiTEngine:
         guidance_scale: float,
         seed: int,
         step_times: list[float] | None = None,
+        step_callback: Any = None,
     ) -> tuple[torch.Tensor, dict[str, Any]]:
         pipe = self.pipe
         tr0 = self.transformer0
@@ -255,6 +258,8 @@ class WanDiTEngine:
             if step_times is not None:
                 torch.cuda.synchronize(self.device0)
                 step_times.append(time.perf_counter() - ts)
+            if step_callback is not None:
+                step_callback()
 
         cache_stats = wrap0.stats()
         if wrap1 is not None:
@@ -271,16 +276,21 @@ class WanDiTEngine:
             return self.halo_vae.decode_uint8(latents, vae_scale_spatial=sf, vae_scale_temporal=tf)
 
         vae = self.pipe.vae
-        need_tile = (not self.cfg.vae_disable_tiling_1g) and (latents.shape[-2] * sf * latents.shape[-1] * sf > 480 * 832)
+        moved = False
+        if not self.cfg.vae_keep_resident:
+            torch.cuda.empty_cache()
+            vae.to(self.device0)
+            moved = True
+        free_b, _ = torch.cuda.mem_get_info(self.device0)
+        low_headroom = (free_b / (1 << 30)) < 7.0
+        need_tile = self.cfg.vae_force_tiling or (
+            (not self.cfg.vae_disable_tiling_1g)
+            and ((latents.shape[-2] * sf * latents.shape[-1] * sf > 480 * 832) or low_headroom)
+        )
         if need_tile and hasattr(vae, "enable_tiling"):
             vae.enable_tiling()
         elif hasattr(vae, "disable_tiling"):
             vae.disable_tiling()
-
-        moved = False
-        if not self.cfg.vae_keep_resident:
-            vae.to(self.device0)
-            moved = True
         try:
             z = latents.to(device=self.device0, dtype=vae.dtype)
             mean = torch.tensor(vae.config.latents_mean, device=z.device, dtype=z.dtype).view(
@@ -297,6 +307,50 @@ class WanDiTEngine:
             if moved:
                 vae.to("cpu")
                 torch.cuda.empty_cache()
+
+    @torch.no_grad()
+    def generate(
+        self,
+        prompt: str,
+        *,
+        negative_prompt: str = "",
+        height: int = 480,
+        width: int = 832,
+        num_frames: int = 81,
+        nfe: int | None = None,
+        guidance_scale: float | None = None,
+        seed: int = 42,
+        step_callback: Any = None,
+    ) -> tuple[np.ndarray, dict[str, Any]]:
+        """High-level end-to-end TextEnc -> Denoise -> VAE helper returning ``(frames_u8, meta)``."""
+        steps = int(nfe if nfe is not None else (4 if self.is_distilled else 20))
+        cfg_scale = float(guidance_scale if guidance_scale is not None else (1.0 if self.is_distilled else 5.0))
+        step_times: list[float] = []
+        with torch.cuda.device(self.device0):
+            t0 = time.perf_counter()
+            pe, npe = self.encode_text(prompt, negative_prompt, guidance_scale=cfg_scale)
+            torch.cuda.synchronize(self.device0)
+            te_s = time.perf_counter() - t0
+
+            t1 = time.perf_counter()
+            latents, dmeta = self.denoise(
+                pe, npe, height=height, width=width, num_frames=num_frames,
+                nfe=steps, guidance_scale=cfg_scale, seed=seed,
+                step_times=step_times, step_callback=step_callback,
+            )
+            torch.cuda.synchronize(self.device0)
+            dit_s = time.perf_counter() - t1
+
+            t2 = time.perf_counter()
+            frames = self.decode(latents)
+            torch.cuda.synchronize(self.device0)
+            vae_s = time.perf_counter() - t2
+        return frames, {
+            "stage_s": {"TEXT_ENCODER": round(te_s, 3), "DIT_GEN": round(dit_s, 3), "VAE_DECODE": round(vae_s, 3)},
+            "total_s": round(te_s + dit_s + vae_s, 3),
+            "step_ms_median": round(statistics.median(step_times) * 1000.0, 2) if step_times else 0.0,
+            **dmeta,
+        }
 
     def unload(self) -> None:
         self.pipe = None

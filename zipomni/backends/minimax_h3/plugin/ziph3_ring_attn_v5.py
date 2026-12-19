@@ -59,9 +59,9 @@ void ziptc_v5_quant_q_s4_nhd(torch::Tensor q, torch::Tensor q4, torch::Tensor qm
     return _V5_MOD
 
 
-def _get_v5_scratch(device: torch.device, H: int, T_chunk: int, full_u4: bool) -> dict:
+def _get_v5_scratch(device: torch.device, H: int, T_chunk: int, full_u4: bool, *, single_gpu: bool = False) -> dict:
     Np = ((T_chunk + 127) // 128) * 128
-    key = (device.index if device.index is not None else 0, H, T_chunk, Np, full_u4)
+    key = (device.index if device.index is not None else 0, H, T_chunk, Np, full_u4, single_gpu)
     sc = _V5_SCRATCH.get(key)
     if sc is not None:
         return sc
@@ -69,8 +69,8 @@ def _get_v5_scratch(device: torch.device, H: int, T_chunk: int, full_u4: bool) -
     q4 = torch.empty((1, H, T_chunk, 64), dtype=torch.uint8, device=device)
     qm = torch.empty((1, H, T_chunk, 4), dtype=torch.float32, device=device)
     kv_sum = torch.empty((2 if full_u4 else 1, H, 128), dtype=torch.float32, device=device)
-    o0 = torch.empty((1, H, T_chunk, 128), dtype=torch.bfloat16, device=device)
-    lse0 = torch.empty((1, H, T_chunk), dtype=torch.float32, device=device)
+    o0 = None if single_gpu else torch.empty((1, H, T_chunk, 128), dtype=torch.bfloat16, device=device)
+    lse0 = None if single_gpu else torch.empty((1, H, T_chunk), dtype=torch.float32, device=device)
 
     k4_b = H * Np * 64
     vt_b = H * (Np // 128) * 128 * (64 if full_u4 else 128)
@@ -80,10 +80,8 @@ def _get_v5_scratch(device: torch.device, H: int, T_chunk: int, full_u4: bool) -
     f_off = k4_b + vt_b + pad_b
     total_b = f_off + km_b + sv_b
 
-    bufs = [
-        torch.empty((total_b,), dtype=torch.uint8, device=device),
-        torch.empty((total_b,), dtype=torch.uint8, device=device),
-    ]
+    num_bufs = 1 if single_gpu else 2
+    bufs = [torch.empty((total_b,), dtype=torch.uint8, device=device) for _ in range(num_bufs)]
 
     def make_views(buf: torch.Tensor):
         v_k4 = buf[:k4_b].view(torch.uint8).view(1, H, Np, 64)
@@ -95,7 +93,7 @@ def _get_v5_scratch(device: torch.device, H: int, T_chunk: int, full_u4: bool) -
         v_sv = buf[f_off + km_b : f_off + km_b + sv_b].view(torch.float32).view(1, H, Np // 128, 128)
         return v_k4, v_km, v_vt, v_sv
 
-    views = [make_views(bufs[0]), make_views(bufs[1])]
+    views = [make_views(b) for b in bufs]
     sc = {
         "Np": Np, "q4": q4, "qm": qm, "kv_sum": kv_sum,
         "o0": o0, "lse0": lse0, "bufs": bufs, "views": views,
@@ -104,6 +102,55 @@ def _get_v5_scratch(device: torch.device, H: int, T_chunk: int, full_u4: bool) -
         _V5_SCRATCH.clear()
     _V5_SCRATCH[key] = sc
     return sc
+
+
+def single_gpu_attn_v5_nhd(
+    q: torch.Tensor,
+    k: torch.Tensor,
+    v: torch.Tensor,
+    *,
+    full_u4: bool = True,
+    smooth_k: bool = True,
+    smooth_v: bool = True,
+) -> torch.Tensor:
+    """Zero-copy single-GPU Direct-NHD INT4 Attention (V5-Full @ 566 TFLOPS / V5-H @ 427 TFLOPS).
+
+    Uses merge_mode=2 with a single KV buffer and zero torch.distributed overhead.
+    """
+    import ziph3_ring_attn as zra
+
+    T, H, D = int(q.shape[0]), int(q.shape[1]), int(q.shape[2])
+    if T == 0:
+        return torch.empty_like(q)
+    v5_mod = get_ring_v5_mod()
+    v3_mod = zra.get_ring_v3_mod()
+    sm_scale = 1.0 / math.sqrt(float(D))
+
+    sc = _get_v5_scratch(q.device, H, T, full_u4, single_gpu=True)
+    q4, qm, kv_sum = sc["q4"], sc["qm"], sc["kv_sum"]
+    k4_0, km_0, vt_0, sv_0 = sc["views"][0]
+
+    km_global = None
+    vm_global = None
+    if smooth_k:
+        v3_mod.ziptc_ring_k_sum_nhd(k, T, kv_sum[0])
+        if full_u4 and smooth_v:
+            v3_mod.ziptc_ring_k_sum_nhd(v, T, kv_sum[1])
+        kv_sum.mul_(1.0 / float(T))
+        km_global = kv_sum[0]
+        if full_u4 and smooth_v:
+            vm_global = kv_sum[1]
+
+    out_nhd = torch.empty((T, H, D), dtype=torch.bfloat16, device=q.device)
+    if full_u4:
+        v5_mod.ziptc_v5_quant_q_sym_s4_nhd(q, q4, qm)
+        v5_mod.ziptc_v5_quant_kv_full_s4_nhd(k, v, T, km_global, vm_global, sm_scale, k4_0, km_0, vt_0, sv_0)
+        v5_mod.ziptc_v5_full_ring_attn_fwd_into(q4, qm, k4_0, km_0, vt_0, sv_0, vm_global, out_nhd, None, None, None, T, 2)
+    else:
+        v5_mod.ziptc_v5_quant_q_s4_nhd(q, q4, qm)
+        v5_mod.ziptc_v5_quant_kv_s4_nhd(k, v, T, km_global, sm_scale, k4_0, km_0, vt_0, sv_0)
+        v5_mod.ziptc_v5_ring_attn_fwd_into(q4, qm, k4_0, km_0, vt_0, sv_0, out_nhd, None, None, None, T, 2, True)
+    return out_nhd
 
 
 def ring_attn_v5_varlen(

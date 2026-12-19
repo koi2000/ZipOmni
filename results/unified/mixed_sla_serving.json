@@ -1,0 +1,314 @@
+{
+  "timestamp": "2026-12-19T17:07:52+0800",
+  "runs": [
+    {
+      "label": "2G_bf16_naive",
+      "num_gpus": 2,
+      "peak_vram_gib": [
+        16.927,
+        13.273
+      ],
+      "total_wall_s": 24.6595,
+      "telemetry": {
+        "total_energy_j": 10752.47,
+        "mean_power_w": 437.2,
+        "peak_power_w": 667.4,
+        "mean_sm_clock_mhz": 2631.7,
+        "busy_mean_sm_clock_mhz": 2735.1,
+        "sw_power_cap_pct": 5.04
+      },
+      "sla_summary": {
+        "mode": "disaggregated",
+        "fg_device": "cuda:0",
+        "bg_device": "cuda:1",
+        "sla_target": {
+          "max_ttft_ms": 150.0,
+          "max_tpot_ms": 20.0,
+          "max_p99_itl_ms": 25.0
+        },
+        "fg_requests": 5,
+        "fg_sla_pass_rate_pct": 0.0,
+        "fg_mean_queue_wait_ms": 1043.69,
+        "fg_mean_tpot_ms": 33.31,
+        "fg_max_p99_itl_ms": 244.69,
+        "fg_mean_tok_per_s": 30.7,
+        "bg_jobs": [
+          {
+            "job_id": "wan21-4step",
+            "wall_s": 24.657,
+            "steps": 4,
+            "preemptions": 0,
+            "stage_s": {
+              "TEXT_ENCODER": 6.943,
+              "DIT_GEN": 8.901,
+              "VAE_DECODE": 8.808
+            }
+          }
+        ],
+        "fg_details": [
+          {
+            "request_id": "chat-0",
+            "submitted_at_s": 0.062,
+            "queue_wait_ms": 0.2,
+            "prefill_ms": 83.13,
+            "tpot_ms_mean": 44.58,
+            "itl_p99_ms": 244.69,
+            "tok_per_s": 22.4,
+            "gen_tokens": 64,
+            "sla_met": false
+          },
+          {
+            "request_id": "chat-1",
+            "submitted_at_s": 1.862,
+            "queue_wait_ms": 1092.24,
+            "prefill_ms": 32.3,
+            "tpot_ms_mean": 30.1,
+            "itl_p99_ms": 30.58,
+            "tok_per_s": 33.2,
+            "gen_tokens": 64,
+            "sla_met": false
+          },
+          {
+            "request_id": "chat-2",
+            "submitted_at_s": 3.662,
+            "queue_wait_ms": 1220.9,
+            "prefill_ms": 32.46,
+            "tpot_ms_mean": 30.18,
+            "itl_p99_ms": 30.74,
+            "tok_per_s": 33.1,
+            "gen_tokens": 64,
+            "sla_met": false
+          },
+          {
+            "request_id": "chat-3",
+            "submitted_at_s": 5.462,
+            "queue_wait_ms": 1354.71,
+            "prefill_ms": 43.55,
+            "tpot_ms_mean": 30.99,
+            "itl_p99_ms": 42.2,
+            "tok_per_s": 32.3,
+            "gen_tokens": 64,
+            "sla_met": false
+          },
+          {
+            "request_id": "chat-4",
+            "submitted_at_s": 7.263,
+            "queue_wait_ms": 1550.41,
+            "prefill_ms": 34.11,
+            "tpot_ms_mean": 30.71,
+            "itl_p99_ms": 36.95,
+            "tok_per_s": 32.6,
+            "gen_tokens": 64,
+            "sla_met": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "2G_zipomni_mixed_sla",
+      "num_gpus": 2,
+      "peak_vram_gib": [
+        10.632,
+        17.625
+      ],
+      "total_wall_s": 14.6634,
+      "telemetry": {
+        "total_energy_j": 7542.53,
+        "mean_power_w": 514.5,
+        "peak_power_w": 697.0,
+        "mean_sm_clock_mhz": 2679.9,
+        "busy_mean_sm_clock_mhz": 2723.7,
+        "sw_power_cap_pct": 15.27
+      },
+      "sla_summary": {
+        "mode": "disaggregated",
+        "fg_device": "cuda:0",
+        "bg_device": "cuda:1",
+        "sla_target": {
+          "max_ttft_ms": 150.0,
+          "max_tpot_ms": 20.0,
+          "max_p99_itl_ms": 25.0
+        },
+        "fg_requests": 5,
+        "fg_sla_pass_rate_pct": 60.0,
+        "fg_mean_queue_wait_ms": 0.08,
+        "fg_mean_tpot_ms": 13.32,
+        "fg_max_p99_itl_ms": 19.81,
+        "fg_mean_tok_per_s": 75.1,
+        "bg_jobs": [
+          {
+            "job_id": "wan21-4step",
+            "wall_s": 14.662,
+            "steps": 4,
+            "preemptions": 0,
+            "stage_s": {
+              "TEXT_ENCODER": 0.095,
+              "DIT_GEN": 5.785,
+              "VAE_DECODE": 8.781
+            }
+          }
+        ],
+        "fg_details": [
+          {
+            "request_id": "chat-0",
+            "submitted_at_s": 0.011,
+            "queue_wait_ms": 0.17,
+            "prefill_ms": 205.1,
+            "tpot_ms_mean": 13.63,
+            "itl_p99_ms": 17.15,
+            "tok_per_s": 73.4,
+            "gen_tokens": 64,
+            "sla_met": false
+          },
+          {
+            "request_id": "chat-1",
+            "submitted_at_s": 1.811,
+            "queue_wait_ms": 0.03,
+            "prefill_ms": 88.88,
+            "tpot_ms_mean": 13.44,
+            "itl_p99_ms": 16.86,
+            "tok_per_s": 74.4,
+            "gen_tokens": 64,
+            "sla_met": true
+          },
+          {
+            "request_id": "chat-2",
+            "submitted_at_s": 3.611,
+            "queue_wait_ms": 0.09,
+            "prefill_ms": 162.49,
+            "tpot_ms_mean": 13.42,
+            "itl_p99_ms": 19.81,
+            "tok_per_s": 74.5,
+            "gen_tokens": 64,
+            "sla_met": false
+          },
+          {
+            "request_id": "chat-3",
+            "submitted_at_s": 5.411,
+            "queue_wait_ms": 0.03,
+            "prefill_ms": 122.79,
+            "tpot_ms_mean": 13.06,
+            "itl_p99_ms": 13.14,
+            "tok_per_s": 76.5,
+            "gen_tokens": 64,
+            "sla_met": true
+          },
+          {
+            "request_id": "chat-4",
+            "submitted_at_s": 7.211,
+            "queue_wait_ms": 0.07,
+            "prefill_ms": 90.53,
+            "tpot_ms_mean": 13.06,
+            "itl_p99_ms": 13.11,
+            "tok_per_s": 76.5,
+            "gen_tokens": 64,
+            "sla_met": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "1G_zipomni_colocated_vmm",
+      "num_gpus": 1,
+      "bf16_colocated_note": "Naive 1G BF16 co-location OOMs (18.34 + 13.76 = 32.10 GiB > 24.0 GiB RTX 4090)",
+      "peak_vram_gib": [
+        14.611
+      ],
+      "total_wall_s": 22.7109,
+      "telemetry": {
+        "total_energy_j": 8073.65,
+        "mean_power_w": 355.5,
+        "peak_power_w": 425.2,
+        "mean_sm_clock_mhz": 2719.6,
+        "busy_mean_sm_clock_mhz": 2718.7,
+        "sw_power_cap_pct": 13.2
+      },
+      "vmm_summary": {
+        "device": "cuda:0",
+        "slab_mib": 2,
+        "physical_pool_gib": 2.0,
+        "total_virtual_reserved_gib": 4.0,
+        "oversubscription_ratio": 2.0,
+        "peak_physical_used_gib": 2.0,
+        "num_remap_events": 6,
+        "total_remap_ms": 138.045,
+        "regions": {
+          "CHAT_KV": {
+            "va_base_hex": "0x402000000",
+            "max_mib": 2048,
+            "mapped_mib": 1536
+          },
+          "DIT_WORK": {
+            "va_base_hex": "0x482000000",
+            "max_mib": 2048,
+            "mapped_mib": 0
+          }
+        }
+      },
+      "sla_summary": {
+        "mode": "colocated",
+        "fg_device": "cuda:0",
+        "bg_device": "cuda:0",
+        "sla_target": {
+          "max_ttft_ms": 1500.0,
+          "max_tpot_ms": 20.0,
+          "max_p99_itl_ms": 25.0
+        },
+        "fg_requests": 3,
+        "fg_sla_pass_rate_pct": 100.0,
+        "fg_mean_queue_wait_ms": 0.01,
+        "fg_mean_tpot_ms": 13.07,
+        "fg_max_p99_itl_ms": 13.12,
+        "fg_mean_tok_per_s": 76.5,
+        "bg_jobs": [
+          {
+            "job_id": "wan21-4step-1g",
+            "wall_s": 20.842,
+            "steps": 4,
+            "preemptions": 1,
+            "stage_s": {
+              "TEXT_ENCODER": 0.579,
+              "DIT_GEN": 6.598,
+              "VAE_DECODE": 13.664
+            }
+          }
+        ],
+        "fg_details": [
+          {
+            "request_id": "chat-pre",
+            "submitted_at_s": 0.009,
+            "queue_wait_ms": 0.01,
+            "prefill_ms": 54.01,
+            "tpot_ms_mean": 13.06,
+            "itl_p99_ms": 13.08,
+            "tok_per_s": 76.6,
+            "gen_tokens": 64,
+            "sla_met": true
+          },
+          {
+            "request_id": "chat-mid-dit",
+            "submitted_at_s": 4.392,
+            "queue_wait_ms": 0.02,
+            "prefill_ms": 51.51,
+            "tpot_ms_mean": 13.08,
+            "itl_p99_ms": 13.12,
+            "tok_per_s": 76.4,
+            "gen_tokens": 64,
+            "sla_met": true
+          },
+          {
+            "request_id": "chat-post",
+            "submitted_at_s": 21.817,
+            "queue_wait_ms": 0.01,
+            "prefill_ms": 50.56,
+            "tpot_ms_mean": 13.08,
+            "itl_p99_ms": 13.1,
+            "tok_per_s": 76.5,
+            "gen_tokens": 64,
+            "sla_met": true
+          }
+        ]
+      }
+    }
+  ]
+}

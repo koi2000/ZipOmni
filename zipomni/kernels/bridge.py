@@ -246,12 +246,12 @@ def shm_ring():
 
 
 def zipfloat_reference():
-    """Optional: import freetoken's reference numpy ZipFloat codec (read-only) for cross-checks."""
+    """Optional: import an external reference ZipFloat codec if ``ZIPOMNI_REF_ZF_CODEC`` is set."""
     import importlib.util
     import sys
 
-    path = "/data2/koi/worktrees/freetoken-q38-longctx/python/freetoken/moe/zipfloat/zf_codec.py"
-    if not os.path.isfile(path):
+    path = os.environ.get("ZIPOMNI_REF_ZF_CODEC", "")
+    if not path or not os.path.isfile(path):
         return None
     if "zipomni_ref_zf_codec" in sys.modules:
         return sys.modules["zipomni_ref_zf_codec"]

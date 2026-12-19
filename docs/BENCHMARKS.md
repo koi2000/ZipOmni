@@ -136,9 +136,24 @@ Full Stage-3 Go/No-Go audit, per-layer CUDA Event breakdown, and manual 5-frame 
 
 ---
 
-## 4. Runtime, `ZipConnector` & `ZipPower` Verification
+## 4. Runtime, Multi-Tenant Mixed-SLA Serving, `ZipConnector` & `ZipPower` Verification
 
-- **`StageVMMManager` (`UnifiedVMMPool`)**: `4.0 GiB` physical 2 MiB slabs backing `12.0 GiB` VA (`3.0×` oversubscription) across 4 omni stages with `zero_va_pointer_churn = True`.
+### 4.1 Live Multi-Tenant Mixed-SLA Co-Serving (`results/unified/mixed_sla_serving.json`)
+
+Concurrent **Foreground Interactive Agent Chat** (`MiniCPM-o 4.5`, 9B Qwen3-8B Omni, 64-tok turns, SLA: `TPOT <= 20 ms`, `P99 ITL <= 25 ms`, `TTFT <= 150 ms` on 2G) alongside **Background 4-Step Video Generation** (`Wan2.1-T2V-1.3B` CausVid LoRA, `480×832`, 81 frames):
+
+| Configuration | GPUs | FG Chat TPOT (`tok/s`) | FG Max P99 ITL | FG Queue Wait | BG Video Wall (TE / DiT / VAE) | Peak VRAM (GiB) | Energy / Power |
+|---|---:|---:|---:|---:|---|---:|---|
+| `2G BF16 Naive` (Eager Chat \|\| BF16 DiT) | 2 | `33.31 ms` (`30.7 tok/s`) | `244.69 ms` (`0%` SLA) | `1,043.7 ms` | `24.66 s` (`6.94 / 8.90 / 8.81`) | `16.93 / 13.27` | `10,752 J` (`437 W`) |
+| **`2G ZipOmni Mixed-SLA`** (`ZipDecodeGraph` \|\| `balanced` DiT) | 2 | **`13.32 ms` (`75.1 tok/s`, `2.50×`)** | **`19.81 ms` (`12.4×` lower)** | **`0.08 ms`** | **`14.66 s` (`1.68×`)** (`0.10 / 5.79 / 8.78`) | **`10.63`** / `17.63` | **`7,543 J` (`-29.9%`)** |
+| `1G BF16 Naive` (9B Chat + Wan2.1 DiT) | 1 | **OOM** (`32.10 GiB > 24 GiB`) | — | — | **OOM** | `> 24.0` | — |
+| **`1G ZipOmni Co-Located + 2 MiB VMM`** (Step-Boundary Preempt) | 1 | **`13.07 ms` (`76.5 tok/s`, `100%` SLA)** | **`13.12 ms`** | **`0.01 ms`** | **`20.84 s`** (`1` mid-DiT preemption; `6` VMM remaps) | **`14.61`** (+`2.0` VMM) | **`8,074 J` (`356 W`)** |
+
+> *Honest systems note*: In `2G ZipOmni Mixed-SLA`, **5/5** chat turns pass `TPOT <= 20 ms` (`13.06–13.63 ms`) and `P99 ITL <= 25 ms` (`13.11–19.81 ms`), while 2/5 turns see `162–205 ms` prefill from single-process Python GIL sharing with GPU 1's DiT thread (total strict SLA `60%`, vs `0%` BF16). In `1G ZipOmni Co-Located + VMM`, both 9B Chat and Wan2.1 4-step DiT + tiled FP32 VAE co-exist on **one single 24 GiB RTX 4090** with `2.0×` VA oversubscription (`6` live 2 MiB remaps, `0` OOM, `100%` SLA pass).
+
+### 4.2 Core Runtime Primitives
+
+- **`StageVMMManager` (`UnifiedVMMPool`, self-contained CUDA Driver VMM)**: `4.0 GiB` physical 2 MiB slabs backing `12.0 GiB` VA (`3.0×` oversubscription) across 4 omni stages with `zero_va_pointer_churn = True`.
 - **`ElasticGreenContext` (CUDA 13.2)**: `96:32` SM partition created in `3.47 ms`, handoff `3.33 / 4.64 µs`, `1.186×` concurrent heavy-GEMM || light-GEMV co-execution speedup, GreenScale admission law verified across `r=0.15 (reject)`, `r=0.80 B=1 (admit)`, and `r=0.80 B=4 (reject)`.
 - **`ZipConnector` (`P2P=False` PCIe Gen4, 64 MiB)**: Naive CPU bounce `1.6 GB/s` → PyTorch `.to()` `22.0 GB/s` → **`ZipConnector + ZipAct` `35.3 GB/s` (`1.60×`)**.
 - **`ZipPower` Mixed-Modality Serving (`Exp 3`, Qwen2.5-Omni-7B)**: `SW_Power_Cap: 64.3% → 0.0%`, `+121.1 MHz` sustained boost (`2730 MHz`), `13.2×` lower P99 decode ITL (`408.1 → 30.9 ms`), `-35.8%` energy/req.
