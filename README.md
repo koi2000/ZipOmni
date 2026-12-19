@@ -60,14 +60,29 @@ Every speedup compares **ZipOmni against equal-GPU BF16 (`1G vs 1G` and `2G vs 2
 | | 4-Step `v1.3` · 2G | 2G BF16 4-step `v1.3` `49.41 s` | **`ZipMP v4` Balanced (`TE-INT8`, Fused LoRA, `Raw-C16F`)** | **`22.99 s`** | **`2.15×`** (`16.1×` vs 1G 20-NFE) | `23.9 / 23.9` | **`19.84 dB / 0.703 / MAD 0.0107`** (0-Skip) |
 | | 4-Step `Turbo-SLA` · 1G / 2G | 2G BF16+SLA85% `33.30 s` (1G BF16 `131 s`) | **`1G Full`** / **`2G Full TE-INT8`** / **`2G TE-INT4`** | `30.44 s` / **`18.80 s`** / **`18.05 s`** | **`1.77–1.84×`** vs 2G SLA (**`19.7–20.5×`** vs 1G 20-NFE) | `23.7 / 23.7` | `TE-INT8`: **`20.52 dB / 0.682 / MAD 0.0405`** (visual + 4× heatmap audited) |
 
-### 3. Unified Omni→DiT & Multi-Tenant Mixed-SLA Serving (`results/unified/mixed_sla_serving.json`)
+### 3. Real-Time Full-Duplex Omni (`< 400 ms` TTFA) & Streaming Interactive World Model (`26.1 FPS`)
+
+- **Real-Time Full-Duplex Voice/Video (`zipomni/runtime/full_duplex.py`, `results/unified/full_duplex_results.json`)**:
+  Combines Static-KV CUDA Graphs across **all three stages** — `ThinkerGraphStreamer` (`ZipLinear` + `SDPA`), `TalkerDecodeGraph` (`17.91 → 5.22 ms/step` exact BF16), and hoisted sync-free bucketed `Token2WavGraph` (`L=12` **`695.3 → 58.2 ms` (`12.0×`)** at **`MCD 0.27 dB / MelCos 0.99985`**) — with shared-event barge-in over `WS /v1/realtime`:
+  - **`Qwen2.5-Omni-7B` (`2G ultrafid`)**: **`TTFA = 275.4 ms`** text (`7.19×` vs 2G BF16 `1,981 ms`), **`350.9 ms`** audio (`4.26×`), **`414.0 ms`** image (`3.95×`); **`E2E = 2.83–2.95 s` (`RTF 0.47–0.49`, `3.4×` faster)**; live **Barge-In stop `9.6 ms`**; **`-61.4%` energy** (`2,576 J`, `0% Cap`); **100% identical text** & **`MCD 2.64–4.46 dB` (`MelCos 0.987`)**.
+  - **`Qwen2.5-Omni-3B` (`2G ultrafid`)**: **`TTFA = 227.5 ms`** text (`9.35×`), **`288.0 ms`** audio (`6.16×`), **`374.9 ms`** image (`6.25×` — all 3 modalities `< 400 ms`!); **`RTF 0.34–0.37` (`4.7×`)**; live **Barge-In `6.95 ms`**; **`-73.0%` energy**.
+- **Real-Time Streaming Interactive Video / World Model (`zipomni/generation/streaming_world.py`, `results/unified/streaming_world_results.json`)**:
+  Disaggregated 2-GPU pipeline over 4-step `Wan2.1-T2V-1.3B` (CausVid LoRA): **GPU 0** denoises rolling 21-frame chunks with Flow-Matching latent-anchor continuation while **GPU 1** runs an async resident **BF16 VAE** (verified `1.98×` vs FP32 VAE at **`52.94 dB` PSNR / `0.9975` SSIM / `0.00022` LPIPS**) + resident **`ZipScale-FP8` UMT5** (`40–70 ms` live prompt switching across 5 chunks / 101 frames):
+  - **`480p` (`832×480`)**: **`15.07 FPS`** sustained (`fp16+V3 + BF16 VAE`, **`TTFF 2.53 s`**, **`PSNR 23.38 dB / SSIM 0.895 / LPIPS 0.062`**, **`-33.5%` energy**) up to **`16.58 FPS`** (`balanced`, **`TTFF 2.31 s`**, **`1.90×` vs 2G BF16 `8.73 FPS`**).
+  - **`384p` (`672×384`)**: **`25.49 FPS`** sustained (`fp16+V3 + BF16 VAE`, **`TTFF 1.53 s`**, **`PSNR 22.67 dB / SSIM 0.892`**, `0% Cap`) up to **`26.11 FPS`** (`balanced`, **`TTFF 1.41 s`**, **`-42.8%` energy**).
+
+<p align="center">
+  <img src="figures/streaming_world/world_stream_480p_strip.png" width="96%" alt="ZipOmni 480p Streaming Interactive World Model (Noon -> Sunset -> Twilight)"/>
+</p>
+
+### 4. Unified Omni→DiT & Multi-Tenant Mixed-SLA Serving (`results/unified/mixed_sla_serving.json`)
 
 - **Unified Omni→DiT Pipeline (`results/unified/phase4/phase4_unified_omni_to_dit_demo.json`)**: End-to-end **Image → `Qwen2.5-Omni-7B` Thinker (`9.29 s`) → UMT5 Text Encoder (`0.50 s`) → `Wan2.1-T2V-1.3B` 4-step DiT (`5.94 s`) → `Halo-4` Parallel VAE (`4.75 s`)** sharing physical VRAM via self-contained CUDA Driver `StageVMMManager` (`3.0 GiB` physical slabs backing `7.0 GiB` VA = `2.33×` oversubscription, **0 OOM, 0 VA pointer churn**) in **`30.50 s`** (`16.86 / 12.13 GiB`, `8,830 J`).
 - **Multi-Tenant Mixed-SLA Co-Serving (`MiniCPM-o 4.5` 9B Interactive Chat \|\| `Wan2.1-1.3B` 4-step Video DiT)**:
   - **`2G Disaggregated`**: Cuts foreground 9B Chat `TPOT` from `33.31 → 13.32 ms` (**`2.50×`**, `75.1 tok/s`), `max P99 ITL` from `244.7 → 19.8 ms` (**`12.4×` lower**), queue wait from `1,044 → 0.08 ms`, and background 4-step 480p video from `24.66 → 14.66 s` (**`1.68×`**) at **`-29.9%` energy** (`7,543 J`).
   - **`1G Co-Located + 2 MiB VMM` (Naive 1G BF16 OOMs at `32.1 GiB`)**: Fits BOTH 9B Chat (`ZipDecodeGraph`) and 4-step Wan2.1 DiT + FP32 VAE on **one single 24 GiB RTX 4090** (`14.61 GiB` PyTorch + `2.0 GiB` VMM pool, `6` live 2 MiB remaps, **0 OOM**) with step-boundary preemption keeping Chat at **`13.07 ms` (`76.5 tok/s`, P99 `13.12 ms`, `100%` SLA)** while finishing the 81-frame video in **`20.84 s`**.
 
-### 4. Standalone Packaging, OpenAI/WS Server & ComfyUI Integration
+### 5. Standalone Packaging, OpenAI/WS Server & ComfyUI Integration
 
 - **100% Standalone Repository (`pyproject.toml`)**: Self-contained SM89 CUDA sources (`csrc/sm89/`), pure-`libcuda` Driver VMM (`zipomni/runtime/vmm_pool.py`), zero external `ZipInfer` or hardcoded path dependencies (`pip install -e ".[all]"`).
 - **Production Serving (`zipomni-serve` / `zipomni/runtime/server.py`)**: Exposes `GET /v1/models`, `POST /v1/chat/completions` (sync + SSE streaming + multimodal image/audio), `POST /v1/audio/speech`, `POST /v1/videos/generations`, `WS /v1/realtime` (with barge-in `response.cancel`), and `/health` + `/metrics` (40 Hz NVML telemetry).

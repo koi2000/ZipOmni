@@ -1,0 +1,799 @@
+{
+  "timestamp": "2026-12-19T17:33:11+0800",
+  "vae_precision_gate": {
+    "480p": {
+      "fp32_vae_s": 2.239,
+      "bf16_vae_s": 1.132,
+      "vae_speedup": 1.98,
+      "psnr_db": 52.94,
+      "ssim": 0.9975,
+      "lpips": 0.00022,
+      "go": true
+    },
+    "384p": {
+      "fp32_vae_s": 1.417,
+      "bf16_vae_s": 0.715,
+      "vae_speedup": 1.98,
+      "psnr_db": 50.89,
+      "ssim": 0.99749,
+      "lpips": 0.00024,
+      "go": true
+    }
+  },
+  "resolutions": {
+    "480p": [
+      {
+        "label": "1G_bf16_serial",
+        "num_gpus": 1,
+        "profile": "bf16",
+        "vae_dtype": "fp32",
+        "peak_vram_gib": [
+          13.771
+        ],
+        "telemetry": {
+          "total_energy_j": 8830.05,
+          "mean_power_w": 232.4,
+          "peak_power_w": 444.5,
+          "mean_sm_clock_mhz": 2649.6,
+          "busy_mean_sm_clock_mhz": 2719.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "stream": {
+          "total_frames": 101,
+          "num_chunks": 5,
+          "height": 480,
+          "width": 832,
+          "ttff_s": 10.164,
+          "total_wall_s": 37.841,
+          "overall_fps": 2.67,
+          "sustained_fps": 2.89,
+          "mean_dit_chunk_s": 1.51,
+          "mean_vae_chunk_s": 2.243,
+          "mean_te_switch_s": 6.314,
+          "chunks": [
+            {
+              "chunk": 0,
+              "frames": 21,
+              "ready_wall_s": 10.1643,
+              "dit_s": 1.5162,
+              "vae_s": 2.2425,
+              "te_s": 6.4037
+            },
+            {
+              "chunk": 1,
+              "frames": 20,
+              "ready_wall_s": 13.9446,
+              "dit_s": 1.5038,
+              "vae_s": 2.2434,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 2,
+              "frames": 20,
+              "ready_wall_s": 23.9674,
+              "dit_s": 1.5109,
+              "vae_s": 2.2405,
+              "te_s": 6.2382
+            },
+            {
+              "chunk": 3,
+              "frames": 20,
+              "ready_wall_s": 27.7475,
+              "dit_s": 1.5037,
+              "vae_s": 2.2432,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 4,
+              "frames": 20,
+              "ready_wall_s": 37.8408,
+              "dit_s": 1.5159,
+              "vae_s": 2.2432,
+              "te_s": 6.3011
+            }
+          ]
+        },
+        "quality_vs_bf16": null
+      },
+      {
+        "label": "2G_bf16_pipelined",
+        "num_gpus": 2,
+        "profile": "bf16",
+        "vae_dtype": "fp32",
+        "peak_vram_gib": [
+          3.123,
+          19.002
+        ],
+        "telemetry": {
+          "total_energy_j": 8067.27,
+          "mean_power_w": 619.6,
+          "peak_power_w": 826.2,
+          "mean_sm_clock_mhz": 2723.3,
+          "busy_mean_sm_clock_mhz": 2731.7,
+          "sw_power_cap_pct": 0.0
+        },
+        "stream": {
+          "total_frames": 101,
+          "num_chunks": 5,
+          "height": 480,
+          "width": 832,
+          "ttff_s": 3.816,
+          "total_wall_s": 12.981,
+          "overall_fps": 7.78,
+          "sustained_fps": 8.73,
+          "mean_dit_chunk_s": 1.511,
+          "mean_vae_chunk_s": 2.241,
+          "mean_te_switch_s": 0.051,
+          "chunks": [
+            {
+              "chunk": 0,
+              "frames": 21,
+              "ready_wall_s": 3.8161,
+              "dit_s": 1.5129,
+              "vae_s": 2.2418,
+              "te_s": 0.0582
+            },
+            {
+              "chunk": 1,
+              "frames": 20,
+              "ready_wall_s": 6.1431,
+              "dit_s": 1.515,
+              "vae_s": 2.2437,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 2,
+              "frames": 20,
+              "ready_wall_s": 8.4237,
+              "dit_s": 1.5089,
+              "vae_s": 2.2388,
+              "te_s": 0.0449
+            },
+            {
+              "chunk": 3,
+              "frames": 20,
+              "ready_wall_s": 10.7076,
+              "dit_s": 1.5099,
+              "vae_s": 2.2425,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 4,
+              "frames": 20,
+              "ready_wall_s": 12.9808,
+              "dit_s": 1.5105,
+              "vae_s": 2.2397,
+              "te_s": 0.0488
+            }
+          ]
+        },
+        "quality_vs_bf16": {
+          "psnr_db": 99.99,
+          "ssim": 1.0,
+          "lpips": 0.0
+        }
+      },
+      {
+        "label": "2G_zipomni_fp16v3_fp32vae",
+        "num_gpus": 2,
+        "profile": "fp16+v3",
+        "vae_dtype": "fp32",
+        "peak_vram_gib": [
+          3.193,
+          15.626
+        ],
+        "telemetry": {
+          "total_energy_j": 7630.12,
+          "mean_power_w": 594.8,
+          "peak_power_w": 818.1,
+          "mean_sm_clock_mhz": 2727.2,
+          "busy_mean_sm_clock_mhz": 2736.7,
+          "sw_power_cap_pct": 0.0
+        },
+        "stream": {
+          "total_frames": 101,
+          "num_chunks": 5,
+          "height": 480,
+          "width": 832,
+          "ttff_s": 3.637,
+          "total_wall_s": 12.792,
+          "overall_fps": 7.9,
+          "sustained_fps": 8.74,
+          "mean_dit_chunk_s": 1.304,
+          "mean_vae_chunk_s": 2.242,
+          "mean_te_switch_s": 0.056,
+          "chunks": [
+            {
+              "chunk": 0,
+              "frames": 21,
+              "ready_wall_s": 3.6366,
+              "dit_s": 1.3043,
+              "vae_s": 2.2441,
+              "te_s": 0.0849
+            },
+            {
+              "chunk": 1,
+              "frames": 20,
+              "ready_wall_s": 5.9577,
+              "dit_s": 1.3029,
+              "vae_s": 2.2434,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 2,
+              "frames": 20,
+              "ready_wall_s": 8.2393,
+              "dit_s": 1.3021,
+              "vae_s": 2.2391,
+              "te_s": 0.0394
+            },
+            {
+              "chunk": 3,
+              "frames": 20,
+              "ready_wall_s": 10.5168,
+              "dit_s": 1.3022,
+              "vae_s": 2.2427,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 4,
+              "frames": 20,
+              "ready_wall_s": 12.792,
+              "dit_s": 1.3079,
+              "vae_s": 2.2406,
+              "te_s": 0.0431
+            }
+          ]
+        },
+        "quality_vs_bf16": {
+          "psnr_db": 23.38,
+          "ssim": 0.8957,
+          "lpips": 0.0615
+        }
+      },
+      {
+        "label": "2G_zipomni_fp16v3_bf16vae",
+        "num_gpus": 2,
+        "profile": "fp16+v3",
+        "vae_dtype": "bf16",
+        "peak_vram_gib": [
+          3.192,
+          11.7
+        ],
+        "telemetry": {
+          "total_energy_j": 5367.56,
+          "mean_power_w": 681.8,
+          "peak_power_w": 820.6,
+          "mean_sm_clock_mhz": 2738.0,
+          "busy_mean_sm_clock_mhz": 2736.6,
+          "sw_power_cap_pct": 0.0
+        },
+        "stream": {
+          "total_frames": 101,
+          "num_chunks": 5,
+          "height": 480,
+          "width": 832,
+          "ttff_s": 2.533,
+          "total_wall_s": 7.843,
+          "overall_fps": 12.88,
+          "sustained_fps": 15.07,
+          "mean_dit_chunk_s": 1.3,
+          "mean_vae_chunk_s": 1.143,
+          "mean_te_switch_s": 0.055,
+          "chunks": [
+            {
+              "chunk": 0,
+              "frames": 21,
+              "ready_wall_s": 2.5332,
+              "dit_s": 1.2971,
+              "vae_s": 1.1468,
+              "te_s": 0.0862
+            },
+            {
+              "chunk": 1,
+              "frames": 20,
+              "ready_wall_s": 3.9041,
+              "dit_s": 1.2989,
+              "vae_s": 1.1423,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 2,
+              "frames": 20,
+              "ready_wall_s": 5.2033,
+              "dit_s": 1.2996,
+              "vae_s": 1.1386,
+              "te_s": 0.0389
+            },
+            {
+              "chunk": 3,
+              "frames": 20,
+              "ready_wall_s": 6.5422,
+              "dit_s": 1.3011,
+              "vae_s": 1.145,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 4,
+              "frames": 20,
+              "ready_wall_s": 7.8427,
+              "dit_s": 1.303,
+              "vae_s": 1.1411,
+              "te_s": 0.0402
+            }
+          ]
+        },
+        "quality_vs_bf16": {
+          "psnr_db": 23.38,
+          "ssim": 0.8952,
+          "lpips": 0.0616
+        }
+      },
+      {
+        "label": "2G_zipomni_bal_bf16vae",
+        "num_gpus": 2,
+        "profile": "balanced",
+        "vae_dtype": "bf16",
+        "peak_vram_gib": [
+          2.031,
+          11.7
+        ],
+        "telemetry": {
+          "total_energy_j": 4887.82,
+          "mean_power_w": 682.9,
+          "peak_power_w": 818.2,
+          "mean_sm_clock_mhz": 2738.4,
+          "busy_mean_sm_clock_mhz": 2736.6,
+          "sw_power_cap_pct": 0.0
+        },
+        "stream": {
+          "total_frames": 101,
+          "num_chunks": 5,
+          "height": 480,
+          "width": 832,
+          "ttff_s": 2.312,
+          "total_wall_s": 7.136,
+          "overall_fps": 14.15,
+          "sustained_fps": 16.58,
+          "mean_dit_chunk_s": 1.124,
+          "mean_vae_chunk_s": 1.142,
+          "mean_te_switch_s": 0.065,
+          "chunks": [
+            {
+              "chunk": 0,
+              "frames": 21,
+              "ready_wall_s": 2.3118,
+              "dit_s": 1.12,
+              "vae_s": 1.1484,
+              "te_s": 0.0401
+            },
+            {
+              "chunk": 1,
+              "frames": 20,
+              "ready_wall_s": 3.5318,
+              "dit_s": 1.123,
+              "vae_s": 1.1422,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 2,
+              "frames": 20,
+              "ready_wall_s": 4.712,
+              "dit_s": 1.1238,
+              "vae_s": 1.1375,
+              "te_s": 0.0389
+            },
+            {
+              "chunk": 3,
+              "frames": 20,
+              "ready_wall_s": 5.9618,
+              "dit_s": 1.1249,
+              "vae_s": 1.1432,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 4,
+              "frames": 20,
+              "ready_wall_s": 7.1362,
+              "dit_s": 1.1259,
+              "vae_s": 1.1409,
+              "te_s": 0.1151
+            }
+          ]
+        },
+        "quality_vs_bf16": {
+          "psnr_db": 20.28,
+          "ssim": 0.8266,
+          "lpips": 0.1258
+        }
+      }
+    ],
+    "384p": [
+      {
+        "label": "1G_bf16_serial",
+        "num_gpus": 1,
+        "profile": "bf16",
+        "vae_dtype": "fp32",
+        "peak_vram_gib": [
+          13.891
+        ],
+        "telemetry": {
+          "total_energy_j": 5927.43,
+          "mean_power_w": 197.4,
+          "peak_power_w": 456.9,
+          "mean_sm_clock_mhz": 2633.6,
+          "busy_mean_sm_clock_mhz": 2724.3,
+          "sw_power_cap_pct": 8.46
+        },
+        "stream": {
+          "total_frames": 101,
+          "num_chunks": 5,
+          "height": 384,
+          "width": 672,
+          "ttff_s": 8.441,
+          "total_wall_s": 29.822,
+          "overall_fps": 3.39,
+          "sustained_fps": 3.74,
+          "mean_dit_chunk_s": 0.836,
+          "mean_vae_chunk_s": 1.418,
+          "mean_te_switch_s": 6.154,
+          "chunks": [
+            {
+              "chunk": 0,
+              "frames": 21,
+              "ready_wall_s": 8.441,
+              "dit_s": 0.8406,
+              "vae_s": 1.4168,
+              "te_s": 6.1825
+            },
+            {
+              "chunk": 1,
+              "frames": 20,
+              "ready_wall_s": 10.7122,
+              "dit_s": 0.8309,
+              "vae_s": 1.4182,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 2,
+              "frames": 20,
+              "ready_wall_s": 19.1039,
+              "dit_s": 0.8392,
+              "vae_s": 1.4172,
+              "te_s": 6.113
+            },
+            {
+              "chunk": 3,
+              "frames": 20,
+              "ready_wall_s": 21.3742,
+              "dit_s": 0.8294,
+              "vae_s": 1.4191,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 4,
+              "frames": 20,
+              "ready_wall_s": 29.8215,
+              "dit_s": 0.8423,
+              "vae_s": 1.4172,
+              "te_s": 6.1664
+            }
+          ]
+        },
+        "quality_vs_bf16": null
+      },
+      {
+        "label": "2G_bf16_pipelined",
+        "num_gpus": 2,
+        "profile": "bf16",
+        "vae_dtype": "fp32",
+        "peak_vram_gib": [
+          3.092,
+          16.204
+        ],
+        "telemetry": {
+          "total_energy_j": 4834.61,
+          "mean_power_w": 596.2,
+          "peak_power_w": 825.4,
+          "mean_sm_clock_mhz": 2736.2,
+          "busy_mean_sm_clock_mhz": 2729.8,
+          "sw_power_cap_pct": 21.6
+        },
+        "stream": {
+          "total_frames": 101,
+          "num_chunks": 5,
+          "height": 384,
+          "width": 672,
+          "ttff_s": 2.282,
+          "total_wall_s": 8.094,
+          "overall_fps": 12.48,
+          "sustained_fps": 13.76,
+          "mean_dit_chunk_s": 0.832,
+          "mean_vae_chunk_s": 1.416,
+          "mean_te_switch_s": 0.036,
+          "chunks": [
+            {
+              "chunk": 0,
+              "frames": 21,
+              "ready_wall_s": 2.2816,
+              "dit_s": 0.828,
+              "vae_s": 1.4232,
+              "te_s": 0.0281
+            },
+            {
+              "chunk": 1,
+              "frames": 20,
+              "ready_wall_s": 3.7584,
+              "dit_s": 0.8331,
+              "vae_s": 1.4208,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 2,
+              "frames": 20,
+              "ready_wall_s": 5.1942,
+              "dit_s": 0.8317,
+              "vae_s": 1.4122,
+              "te_s": 0.0273
+            },
+            {
+              "chunk": 3,
+              "frames": 20,
+              "ready_wall_s": 6.6601,
+              "dit_s": 0.8347,
+              "vae_s": 1.4129,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 4,
+              "frames": 20,
+              "ready_wall_s": 8.0942,
+              "dit_s": 0.8336,
+              "vae_s": 1.4118,
+              "te_s": 0.0538
+            }
+          ]
+        },
+        "quality_vs_bf16": {
+          "psnr_db": 99.99,
+          "ssim": 1.0,
+          "lpips": 0.0
+        }
+      },
+      {
+        "label": "2G_zipomni_fp16v3_fp32vae",
+        "num_gpus": 2,
+        "profile": "fp16+v3",
+        "vae_dtype": "fp32",
+        "peak_vram_gib": [
+          3.137,
+          12.83
+        ],
+        "telemetry": {
+          "total_energy_j": 4852.33,
+          "mean_power_w": 595.2,
+          "peak_power_w": 811.7,
+          "mean_sm_clock_mhz": 2741.3,
+          "busy_mean_sm_clock_mhz": 2738.8,
+          "sw_power_cap_pct": 0.0
+        },
+        "stream": {
+          "total_frames": 101,
+          "num_chunks": 5,
+          "height": 384,
+          "width": 672,
+          "ttff_s": 2.263,
+          "total_wall_s": 8.137,
+          "overall_fps": 12.41,
+          "sustained_fps": 13.62,
+          "mean_dit_chunk_s": 0.765,
+          "mean_vae_chunk_s": 1.416,
+          "mean_te_switch_s": 0.072,
+          "chunks": [
+            {
+              "chunk": 0,
+              "frames": 21,
+              "ready_wall_s": 2.2628,
+              "dit_s": 0.7622,
+              "vae_s": 1.424,
+              "te_s": 0.0741
+            },
+            {
+              "chunk": 1,
+              "frames": 20,
+              "ready_wall_s": 3.78,
+              "dit_s": 0.7629,
+              "vae_s": 1.4217,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 2,
+              "frames": 20,
+              "ready_wall_s": 5.2154,
+              "dit_s": 0.7668,
+              "vae_s": 1.4122,
+              "te_s": 0.0671
+            },
+            {
+              "chunk": 3,
+              "frames": 20,
+              "ready_wall_s": 6.7034,
+              "dit_s": 0.7631,
+              "vae_s": 1.4126,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 4,
+              "frames": 20,
+              "ready_wall_s": 8.137,
+              "dit_s": 0.7679,
+              "vae_s": 1.412,
+              "te_s": 0.0762
+            }
+          ]
+        },
+        "quality_vs_bf16": {
+          "psnr_db": 22.67,
+          "ssim": 0.8921,
+          "lpips": 0.0715
+        }
+      },
+      {
+        "label": "2G_zipomni_fp16v3_bf16vae",
+        "num_gpus": 2,
+        "profile": "fp16+v3",
+        "vae_dtype": "bf16",
+        "peak_vram_gib": [
+          3.137,
+          10.199
+        ],
+        "telemetry": {
+          "total_energy_j": 3051.01,
+          "mean_power_w": 651.4,
+          "peak_power_w": 814.7,
+          "mean_sm_clock_mhz": 2739.6,
+          "busy_mean_sm_clock_mhz": 2739.5,
+          "sw_power_cap_pct": 0.0
+        },
+        "stream": {
+          "total_frames": 101,
+          "num_chunks": 5,
+          "height": 384,
+          "width": 672,
+          "ttff_s": 1.534,
+          "total_wall_s": 4.672,
+          "overall_fps": 21.62,
+          "sustained_fps": 25.49,
+          "mean_dit_chunk_s": 0.763,
+          "mean_vae_chunk_s": 0.72,
+          "mean_te_switch_s": 0.041,
+          "chunks": [
+            {
+              "chunk": 0,
+              "frames": 21,
+              "ready_wall_s": 1.5338,
+              "dit_s": 0.7605,
+              "vae_s": 0.7295,
+              "te_s": 0.0414
+            },
+            {
+              "chunk": 1,
+              "frames": 20,
+              "ready_wall_s": 2.3608,
+              "dit_s": 0.7627,
+              "vae_s": 0.7271,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 2,
+              "frames": 20,
+              "ready_wall_s": 3.1057,
+              "dit_s": 0.763,
+              "vae_s": 0.7152,
+              "te_s": 0.0391
+            },
+            {
+              "chunk": 3,
+              "frames": 20,
+              "ready_wall_s": 3.9099,
+              "dit_s": 0.7633,
+              "vae_s": 0.7154,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 4,
+              "frames": 20,
+              "ready_wall_s": 4.6724,
+              "dit_s": 0.765,
+              "vae_s": 0.713,
+              "te_s": 0.0416
+            }
+          ]
+        },
+        "quality_vs_bf16": {
+          "psnr_db": 22.67,
+          "ssim": 0.8916,
+          "lpips": 0.0715
+        }
+      },
+      {
+        "label": "2G_zipomni_bal_bf16vae",
+        "num_gpus": 2,
+        "profile": "balanced",
+        "vae_dtype": "bf16",
+        "peak_vram_gib": [
+          1.896,
+          10.199
+        ],
+        "telemetry": {
+          "total_energy_j": 2766.54,
+          "mean_power_w": 612.4,
+          "peak_power_w": 808.2,
+          "mean_sm_clock_mhz": 2739.2,
+          "busy_mean_sm_clock_mhz": 2737.6,
+          "sw_power_cap_pct": 0.0
+        },
+        "stream": {
+          "total_frames": 101,
+          "num_chunks": 5,
+          "height": 384,
+          "width": 672,
+          "ttff_s": 1.407,
+          "total_wall_s": 4.471,
+          "overall_fps": 22.59,
+          "sustained_fps": 26.11,
+          "mean_dit_chunk_s": 0.643,
+          "mean_vae_chunk_s": 0.72,
+          "mean_te_switch_s": 0.055,
+          "chunks": [
+            {
+              "chunk": 0,
+              "frames": 21,
+              "ready_wall_s": 1.4071,
+              "dit_s": 0.6323,
+              "vae_s": 0.731,
+              "te_s": 0.0414
+            },
+            {
+              "chunk": 1,
+              "frames": 20,
+              "ready_wall_s": 2.2355,
+              "dit_s": 0.634,
+              "vae_s": 0.727,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 2,
+              "frames": 20,
+              "ready_wall_s": 2.9721,
+              "dit_s": 0.6598,
+              "vae_s": 0.7136,
+              "te_s": 0.0731
+            },
+            {
+              "chunk": 3,
+              "frames": 20,
+              "ready_wall_s": 3.7361,
+              "dit_s": 0.6329,
+              "vae_s": 0.7154,
+              "te_s": 0.0
+            },
+            {
+              "chunk": 4,
+              "frames": 20,
+              "ready_wall_s": 4.4713,
+              "dit_s": 0.6562,
+              "vae_s": 0.7129,
+              "te_s": 0.0493
+            }
+          ]
+        },
+        "quality_vs_bf16": {
+          "psnr_db": 19.46,
+          "ssim": 0.8195,
+          "lpips": 0.1269
+        }
+      }
+    ]
+  }
+}

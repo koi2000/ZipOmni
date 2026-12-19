@@ -103,6 +103,15 @@ flock /tmp/zipomni_gpu.lock python benchmarks/bench_dit_full.py
 # 4. Unified Omni -> DiT multi-stage pipeline with live UnifiedVMMPool (2 MiB slab remap)
 flock /tmp/zipomni_gpu.lock python benchmarks/bench_unified_omni_to_dit.py
 
-# 5. MiniMax-H3 FL2VA (768p / 107f / 4.46s stereo A/V DiT)
+# 5. Multi-Tenant Mixed-SLA Serving (2G Disaggregated & 1G Co-Located 9B Chat + Wan2.1 DiT via VMM)
+flock /tmp/zipomni_gpu.lock python benchmarks/bench_mixed_sla_serving.py
+
+# 6. Real-Time Full-Duplex Omni (<400 ms TTFA, <10 ms Barge-In, Qwen2.5-Omni-7B & 3B)
+flock /tmp/zipomni_gpu.lock python benchmarks/bench_full_duplex.py
+
+# 7. Real-Time Streaming Interactive Video / World Model (Wan2.1 4-step 480p & 384p, 2G pipelined)
+flock /tmp/zipomni_gpu.lock python benchmarks/bench_streaming_world.py
+
+# 8. MiniMax-H3 FL2VA (768p / 107f / 4.46s stereo A/V DiT)
 #    See zipomni/backends/minimax_h3/REPORT_MINIMAX_H3.md for full Route A & Route B CLI flags
 ```

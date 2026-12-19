@@ -151,7 +151,36 @@ Concurrent **Foreground Interactive Agent Chat** (`MiniCPM-o 4.5`, 9B Qwen3-8B O
 
 > *Honest systems note*: In `2G ZipOmni Mixed-SLA`, **5/5** chat turns pass `TPOT <= 20 ms` (`13.06–13.63 ms`) and `P99 ITL <= 25 ms` (`13.11–19.81 ms`), while 2/5 turns see `162–205 ms` prefill from single-process Python GIL sharing with GPU 1's DiT thread (total strict SLA `60%`, vs `0%` BF16). In `1G ZipOmni Co-Located + VMM`, both 9B Chat and Wan2.1 4-step DiT + tiled FP32 VAE co-exist on **one single 24 GiB RTX 4090** with `2.0×` VA oversubscription (`6` live 2 MiB remaps, `0` OOM, `100%` SLA pass).
 
-### 4.2 Core Runtime Primitives
+### 4.2 Real-Time Full-Duplex Omni Voice/Video (`< 400 ms` TTFA, `< 10 ms` Barge-In — `results/unified/full_duplex_results.json`)
+
+2-process GIL-free `FullDuplexOmniEngine` (`zipomni/runtime/full_duplex.py`) combining **`ThinkerGraphStreamer`** (Static-KV CUDA Graph + in-graph `hidden + emb` capture over `ZipLinear` + `SDPA`), **`TalkerDecodeGraph`** (Static-KV CUDA Graph, `17.91 → 5.22 ms/step` BF16 bit-exact or `3.72 ms/step` `ZipLinear`), and bucketed **`Token2WavGraph`** (hoisted `ECAPA` + sync-free BF16 RK4 DiT ODE + FP32 BigVGAN: `L=12` **`695.3 → 58.2 ms` (`12.0×`)** at `MCD = 0.27 dB`, `MelCos = 0.99985`):
+
+| Model | Configuration (`2× RTX 4090`) | Text TTFA | Image TTFA | Audio TTFA | E2E (6s speech) / RTF | Barge-In Stop | Peak VRAM (GiB) | Energy / Cap | Audio Fidelity vs. BF16 Ref (`MCD / MelCos`) |
+|---|---|---:|---:|---:|---|---:|---:|---|---|
+| **Qwen2.5-Omni-7B** | `2G BF16 Disagg` (Eager) | `1,981.1 ms` | `1,636.3 ms` | `1,494.6 ms` | `9.41–10.13 s` (`RTF 1.57–1.69`) | — | `16.81 / 4.34` | `6,670 J` / `0%` | `Ref` |
+| | **`2G ZipOmni Full-Duplex` (`ultrafid`, Rec.)** | **`275.4 ms` (`7.19×`)** | **`414.0 ms` (`3.95×`)** | **`350.9 ms` (`4.26×`)** | **`2.83–2.95 s` (`RTF 0.47–0.49`, `3.4×`)** | **`9.6 ms`** | **`10.94 / 3.76`** | **`2,576 J` (`-61.4%`)** / `0%` | **Text: `2.64 dB / 0.9976`** · Img `4.46` · Aud `4.14` (**100% identical text**) |
+| | `2G ZipOmni Full-Duplex` (`balanced` Talker) | `272.6 ms` | `413.3 ms` | `341.9 ms` | **`2.43–2.57 s` (`RTF 0.40–0.43`, `3.9×`)** | — | `10.94 / 2.59` | **`2,196 J` (`-67.1%`)** / `0%` | `4.94–10.54 dB / 0.982` *(disclosed Talker W8A16 drift)* |
+| **Qwen2.5-Omni-3B** | `2G BF16 Disagg` (Eager) | `2,127.5 ms` | `2,341.8 ms` | `1,774.5 ms` | `9.60–10.46 s` (`RTF 1.60–1.74`) | — | `8.99 / 2.51` | `6,214 J` / `0%` | `Ref` |
+| | **`2G ZipOmni Full-Duplex` (`ultrafid`)** | **`227.5 ms` (`9.35×`)** | **`374.9 ms` (`6.25×`)** | **`288.0 ms` (`6.16×`)** | **`2.05–2.22 s` (`RTF 0.34–0.37`, `4.7×`)** | **`6.95 ms`** | **`6.50 / 1.86`** | **`1,676 J` (`-73.0%`)** / `0%` | `4.52–10.82 dB / 0.961` (`TPOT 10.1 ms`) |
+
+### 4.3 Real-Time Streaming Interactive Video / World Model (`Wan2.1-1.3B` 4-Step CausVid — `results/unified/streaming_world_results.json`)
+
+Disaggregated 2-GPU pipeline (`zipomni/generation/streaming_world.py`): **GPU 0** denoises rolling 21-frame chunks (`T_lat=6`, 1-latent Flow-Matching anchor continuation = 20 net new frames/chunk) concurrently while **GPU 1** runs an async resident **`AutoencoderKLWan` BF16 VAE** (Go/No-Go gate verified vs FP32 VAE: **`1.98×` faster**, **`52.94 dB` PSNR**, **`0.9975` SSIM**, **`0.00022` LPIPS**) + resident **`ZipScale-FP8` UMT5** (`40–70 ms` live prompt switching). Measured across **5 consecutive chunks (101 frames) with 2 live interactive prompt switches** (Noon → Sunset → Starry Twilight):
+
+![Streaming World 480p 6-Frame Visual Comparison](../figures/streaming_world/world_stream_480p_strip.png)
+
+| Resolution | Configuration | GPUs | TTFF | Sustained FPS | Overall (101f Wall) | DiT / VAE / Prompt Switch | Peak VRAM (GiB) | Energy / Cap | 101-Frame Quality vs. 1G BF16+FP32 Ref (`PSNR / SSIM / LPIPS`) |
+|---|---|---:|---:|---:|---|---|---:|---|---|
+| **480p** (`832×480`) | `1G BF16 Serial` (`FP32 VAE`) | 1 | `10.16 s` | `2.89 FPS` | `2.67 FPS` (`37.84 s`) | `1.51 / 2.24 / 6.31 s` | `13.77` | `8,830 J` / `0%` | `Ref` |
+| | `2G BF16 Pipelined` (`FP32 VAE`) | 2 | `3.82 s` | `8.73 FPS` | `7.78 FPS` (`12.98 s`) | `1.51 / 2.24 / 0.05 s` | `3.12 / 19.00` | `8,067 J` / `0%` | `99.99 dB / 1.0000 / 0.0000` |
+| | **`2G ZipOmni fp16+V3` + `BF16 VAE` (Rec.)** | 2 | **`2.53 s`** | **`15.07 FPS` (`1.73×` vs 2G)** | **`12.88 FPS` (`7.84 s`)** | `1.30 / 1.14 / 0.06 s` | **`3.19 / 11.70`** | **`5,368 J` (`-33.5%`)** / `0%` | **`23.38 dB / 0.8952 / 0.0616`** (visually audited above) |
+| | **`2G ZipOmni balanced` + `BF16 VAE`** | 2 | **`2.31 s`** | **`16.58 FPS` (>16 FPS RT!)** | **`14.15 FPS` (`7.14 s`)** | `1.12 / 1.14 / 0.07 s` | **`2.03 / 11.70`** | **`4,888 J` (`-39.4%`)** / `0%` | `20.28 dB / 0.8266 / 0.1258` |
+| **384p** (`672×384`) | `1G BF16 Serial` (`FP32 VAE`) | 1 | `8.44 s` | `3.74 FPS` | `3.39 FPS` (`29.82 s`) | `0.84 / 1.42 / 6.15 s` | `13.89` | `5,927 J` / `8.5%` | `Ref` |
+| | `2G BF16 Pipelined` (`FP32 VAE`) | 2 | `2.28 s` | `13.76 FPS` | `12.48 FPS` (`8.09 s`) | `0.83 / 1.42 / 0.04 s` | `3.09 / 16.20` | `4,835 J` / `21.6%` | `99.99 dB / 1.0000 / 0.0000` |
+| | **`2G ZipOmni fp16+V3` + `BF16 VAE` (Rec.)** | 2 | **`1.53 s`** | **`25.49 FPS` (>24 FPS RT!)** | **`21.62 FPS` (`4.67 s`)** | `0.76 / 0.72 / 0.04 s` | **`3.14 / 10.20`** | **`3,051 J` (`-36.9%`)** / **`0%`** | **`22.67 dB / 0.8916 / 0.0715`** |
+| | **`2G ZipOmni balanced` + `BF16 VAE`** | 2 | **`1.41 s`** | **`26.11 FPS` (`1.90×` vs 2G)** | **`22.59 FPS` (`4.47 s`)** | `0.64 / 0.72 / 0.06 s` | **`1.90 / 10.20`** | **`2,767 J` (`-42.8%`)** / **`0%`** | `19.46 dB / 0.8195 / 0.1269` |
+
+### 4.4 Core Runtime Primitives
 
 - **`StageVMMManager` (`UnifiedVMMPool`, self-contained CUDA Driver VMM)**: `4.0 GiB` physical 2 MiB slabs backing `12.0 GiB` VA (`3.0×` oversubscription) across 4 omni stages with `zero_va_pointer_churn = True`.
 - **`ElasticGreenContext` (CUDA 13.2)**: `96:32` SM partition created in `3.47 ms`, handoff `3.33 / 4.64 µs`, `1.186×` concurrent heavy-GEMM || light-GEMV co-execution speedup, GreenScale admission law verified across `r=0.15 (reject)`, `r=0.80 B=1 (admit)`, and `r=0.80 B=4 (reject)`.

@@ -1,0 +1,855 @@
+{
+  "timestamp": "2026-12-19T17:27:41+0800",
+  "models": {
+    "Qwen2.5-Omni-7B": {
+      "2G_bf16_disagg": {
+        "label": "2G_bf16_disagg",
+        "load_info": {
+          "READY1": {
+            "load_s": 3.9486454017460346,
+            "load_vram_gib": 4.198307514190674,
+            "zip_report": {}
+          },
+          "READY0": {
+            "load_s": 5.533913403749466,
+            "load_vram_gib": 16.692607402801514,
+            "zip_report": {}
+          }
+        },
+        "prompts": [
+          {
+            "prompt_id": "text_voice",
+            "category": "text->speech",
+            "ttft_ms": 26.5,
+            "tpot_ms": 34.8,
+            "ttfa_ms": 1981.1,
+            "e2e_s": 9.707,
+            "audio_s": 6.0,
+            "rtf": 1.618,
+            "talker_steps": 300,
+            "vocoder_busy_s": 4.389,
+            "text_preview": "Hey! ZipOmni real - time voice streaming is here to make your communication super smooth. It's like having a super - fas",
+            "peak_vram_gib": [
+              16.728,
+              4.322
+            ]
+          },
+          {
+            "prompt_id": "image_voice",
+            "category": "image+text->speech",
+            "ttft_ms": 260.4,
+            "tpot_ms": 19.91,
+            "ttfa_ms": 1636.3,
+            "e2e_s": 9.408,
+            "audio_s": 6.0,
+            "rtf": 1.568,
+            "talker_steps": 300,
+            "vocoder_busy_s": 4.332,
+            "text_preview": "There's a yellow circle at the top and a green rectangle at the bottom. The background is blue. What do you think about ",
+            "peak_vram_gib": [
+              16.808,
+              4.336
+            ]
+          },
+          {
+            "prompt_id": "audio_voice",
+            "category": "audio+text->speech",
+            "ttft_ms": 112.9,
+            "tpot_ms": 18.82,
+            "ttfa_ms": 1494.6,
+            "e2e_s": 10.132,
+            "audio_s": 6.0,
+            "rtf": 1.689,
+            "talker_steps": 300,
+            "vocoder_busy_s": 4.78,
+            "text_preview": "It's a sine wave. It's a simple, continuous wave. What do you think about it?",
+            "peak_vram_gib": [
+              16.759,
+              4.325
+            ]
+          }
+        ],
+        "telemetry": {
+          "total_energy_j": 6670.32,
+          "mean_power_w": 227.4,
+          "peak_power_w": 507.2,
+          "mean_sm_clock_mhz": 2645.9,
+          "busy_mean_sm_clock_mhz": 2737.5,
+          "sw_power_cap_pct": 0.0
+        }
+      },
+      "2G_zipomni_fd_ultrafid": {
+        "label": "2G_zipomni_fd_ultrafid",
+        "talker_mode": "bf16",
+        "vocoder_steps": 6,
+        "vocoder_first_chunk": 12,
+        "load_info": {
+          "READY0": {
+            "load_s": 6.148,
+            "graph_capture_ms": 403.0,
+            "load_vram_gib": 10.86,
+            "zip_report": {
+              "profile": "balanced",
+              "modality": "thinker",
+              "replaced": 196,
+              "skipped": 0,
+              "raw_bytes": 13050576896,
+              "zip_bytes": 6627246080,
+              "compression_ratio": 1.9692,
+              "engine_counts": {
+                "auto": 196
+              },
+              "skip_reasons": {}
+            }
+          },
+          "READY1": {
+            "load_s": 8.737,
+            "talker_graph_capture_ms": 398.1,
+            "token2wav_graph_capture_ms": {
+              "12": 1323.3,
+              "24": 1050.1,
+              "48": 1073.6,
+              "64": 1042.3
+            },
+            "load_vram_gib": 3.747,
+            "talker_dispatch": {}
+          }
+        },
+        "prompts": [
+          {
+            "prompt_id": "text_voice",
+            "category": "text->speech",
+            "ttft_ms": 36.5,
+            "tpot_ms": 14.07,
+            "ttfa_ms": 275.4,
+            "e2e_s": 2.925,
+            "audio_s": 6.0,
+            "rtf": 0.487,
+            "talker_steps": 300,
+            "talker_ms_per_step": 6.884,
+            "vocoder_busy_s": 0.527,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.2754,
+              0.8703,
+              1.28,
+              1.6895,
+              2.0991,
+              2.5087,
+              2.9181
+            ],
+            "text_preview": "Hey! ZipOmni real - time voice streaming is here to make your communication super smooth. It's like having a super - fas",
+            "peak_vram_gib": [
+              10.873,
+              3.749
+            ]
+          },
+          {
+            "prompt_id": "image_voice",
+            "category": "image+text->speech",
+            "ttft_ms": 170.5,
+            "tpot_ms": 14.23,
+            "ttfa_ms": 414.0,
+            "e2e_s": 2.946,
+            "audio_s": 6.0,
+            "rtf": 0.491,
+            "talker_steps": 300,
+            "talker_ms_per_step": 6.879,
+            "vocoder_busy_s": 0.527,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.414,
+              0.8909,
+              1.3004,
+              1.7102,
+              2.1199,
+              2.5295,
+              2.9391
+            ],
+            "text_preview": "There's a yellow circle at the top and a green rectangle at the bottom. The background is blue. What do you think about ",
+            "peak_vram_gib": [
+              10.944,
+              3.758
+            ]
+          },
+          {
+            "prompt_id": "audio_voice",
+            "category": "audio+text->speech",
+            "ttft_ms": 104.4,
+            "tpot_ms": 14.43,
+            "ttfa_ms": 350.9,
+            "e2e_s": 2.826,
+            "audio_s": 6.0,
+            "rtf": 0.471,
+            "talker_steps": 300,
+            "talker_ms_per_step": 6.883,
+            "vocoder_busy_s": 0.527,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.3509,
+              0.7718,
+              1.1813,
+              1.591,
+              2.0004,
+              2.4097,
+              2.8192
+            ],
+            "text_preview": "It's a sine wave. It's a simple, continuous wave. What do you think about it?",
+            "peak_vram_gib": [
+              10.905,
+              3.75
+            ]
+          }
+        ],
+        "barge_in": {
+          "cancelled": true,
+          "chunks_before_cancel": 1,
+          "gen_tokens_before_cancel": 18,
+          "talker_steps_before_cancel": 12,
+          "barge_in_stop_ms": 9.6,
+          "followup_recovered_ok": true,
+          "followup_ttfa_ms": 273.5
+        },
+        "telemetry": {
+          "total_energy_j": 2575.69,
+          "mean_power_w": 293.3,
+          "peak_power_w": 502.1,
+          "mean_sm_clock_mhz": 2731.4,
+          "busy_mean_sm_clock_mhz": 2752.5,
+          "sw_power_cap_pct": 0.0
+        },
+        "audio_fidelity_vs_bf16": {
+          "text_voice": {
+            "mad": 0.036932,
+            "rmse": 0.07038,
+            "snr_db": -2.14,
+            "mcd_db": 2.6422,
+            "mcd_unaligned_db": 3.0038,
+            "log_mel_cosine": 0.99757,
+            "len_ratio": 1.0
+          },
+          "image_voice": {
+            "mad": 0.100136,
+            "rmse": 0.129533,
+            "snr_db": -2.82,
+            "mcd_db": 4.4631,
+            "mcd_unaligned_db": 4.8173,
+            "log_mel_cosine": 0.99421,
+            "len_ratio": 1.0
+          },
+          "audio_voice": {
+            "mad": 0.049117,
+            "rmse": 0.084491,
+            "snr_db": -2.92,
+            "mcd_db": 4.143,
+            "mcd_unaligned_db": 8.7687,
+            "log_mel_cosine": 0.9685,
+            "len_ratio": 1.0
+          }
+        }
+      },
+      "2G_zipomni_fd_balanced": {
+        "label": "2G_zipomni_fd_balanced",
+        "talker_mode": "balanced",
+        "vocoder_steps": 6,
+        "vocoder_first_chunk": 12,
+        "load_info": {
+          "READY0": {
+            "load_s": 6.224,
+            "graph_capture_ms": 397.3,
+            "load_vram_gib": 10.86,
+            "zip_report": {
+              "profile": "balanced",
+              "modality": "thinker",
+              "replaced": 196,
+              "skipped": 0,
+              "raw_bytes": 13050576896,
+              "zip_bytes": 6627246080,
+              "compression_ratio": 1.9692,
+              "engine_counts": {
+                "auto": 196
+              },
+              "skip_reasons": {}
+            }
+          },
+          "READY1": {
+            "load_s": 8.933,
+            "talker_graph_capture_ms": 397.3,
+            "token2wav_graph_capture_ms": {
+              "12": 1332.2,
+              "24": 1062.6,
+              "48": 1071.3,
+              "64": 1081.9
+            },
+            "load_vram_gib": 2.57,
+            "talker_dispatch": {
+              "profile": "balanced",
+              "modality": "thinker",
+              "replaced": 168,
+              "skipped": 0,
+              "raw_bytes": 2620391424,
+              "zip_bytes": 1331650560,
+              "compression_ratio": 1.9678,
+              "engine_counts": {
+                "auto": 168
+              },
+              "skip_reasons": {}
+            }
+          }
+        },
+        "prompts": [
+          {
+            "prompt_id": "text_voice",
+            "category": "text->speech",
+            "ttft_ms": 35.5,
+            "tpot_ms": 14.06,
+            "ttfa_ms": 272.6,
+            "e2e_s": 2.568,
+            "audio_s": 6.0,
+            "rtf": 0.428,
+            "talker_steps": 300,
+            "talker_ms_per_step": 5.492,
+            "vocoder_busy_s": 0.526,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.2726,
+              0.8496,
+              1.1921,
+              1.5344,
+              1.8769,
+              2.2195,
+              2.5619
+            ],
+            "text_preview": "Hey! ZipOmni real - time voice streaming is here to make your communication super smooth. It's like having a super - fas",
+            "peak_vram_gib": [
+              10.873,
+              2.576
+            ]
+          },
+          {
+            "prompt_id": "image_voice",
+            "category": "image+text->speech",
+            "ttft_ms": 170.3,
+            "tpot_ms": 14.25,
+            "ttfa_ms": 413.3,
+            "e2e_s": 2.567,
+            "audio_s": 6.0,
+            "rtf": 0.428,
+            "talker_steps": 300,
+            "talker_ms_per_step": 5.489,
+            "vocoder_busy_s": 0.526,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.4133,
+              0.8489,
+              1.1912,
+              1.5336,
+              1.876,
+              2.2185,
+              2.561
+            ],
+            "text_preview": "There's a yellow circle at the top and a green rectangle at the bottom. The background is blue. What do you think about ",
+            "peak_vram_gib": [
+              10.944,
+              2.59
+            ]
+          },
+          {
+            "prompt_id": "audio_voice",
+            "category": "audio+text->speech",
+            "ttft_ms": 99.1,
+            "tpot_ms": 14.38,
+            "ttfa_ms": 341.9,
+            "e2e_s": 2.426,
+            "audio_s": 6.0,
+            "rtf": 0.404,
+            "talker_steps": 300,
+            "talker_ms_per_step": 5.486,
+            "vocoder_busy_s": 0.526,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.3419,
+              0.708,
+              1.0504,
+              1.393,
+              1.7354,
+              2.0776,
+              2.4199
+            ],
+            "text_preview": "It's a sine wave. It's a simple, continuous wave. What do you think about it?",
+            "peak_vram_gib": [
+              10.905,
+              2.583
+            ]
+          }
+        ],
+        "barge_in": null,
+        "telemetry": {
+          "total_energy_j": 2196.31,
+          "mean_power_w": 288.0,
+          "peak_power_w": 491.7,
+          "mean_sm_clock_mhz": 2737.8,
+          "busy_mean_sm_clock_mhz": 2729.3,
+          "sw_power_cap_pct": 0.0
+        },
+        "audio_fidelity_vs_bf16": {
+          "text_voice": {
+            "mad": 0.042387,
+            "rmse": 0.075517,
+            "snr_db": -2.75,
+            "mcd_db": 4.9371,
+            "mcd_unaligned_db": 9.0884,
+            "log_mel_cosine": 0.98706,
+            "len_ratio": 1.0
+          },
+          "image_voice": {
+            "mad": 0.077639,
+            "rmse": 0.101641,
+            "snr_db": -0.71,
+            "mcd_db": 10.5372,
+            "mcd_unaligned_db": 11.7627,
+            "log_mel_cosine": 0.97874,
+            "len_ratio": 1.0
+          },
+          "audio_voice": {
+            "mad": 0.064143,
+            "rmse": 0.09128,
+            "snr_db": -3.6,
+            "mcd_db": 6.7483,
+            "mcd_unaligned_db": 10.3117,
+            "log_mel_cosine": 0.98126,
+            "len_ratio": 1.0
+          }
+        }
+      }
+    },
+    "Qwen2.5-Omni-3B": {
+      "2G_bf16_disagg": {
+        "label": "2G_bf16_disagg",
+        "load_info": {
+          "READY1": {
+            "load_s": 3.564188288524747,
+            "load_vram_gib": 2.4002881050109863,
+            "zip_report": {}
+          },
+          "READY0": {
+            "load_s": 4.5142369996756315,
+            "load_vram_gib": 8.879997730255127,
+            "zip_report": {}
+          }
+        },
+        "prompts": [
+          {
+            "prompt_id": "text_voice",
+            "category": "text->speech",
+            "ttft_ms": 33.6,
+            "tpot_ms": 39.5,
+            "ttfa_ms": 2127.5,
+            "e2e_s": 9.84,
+            "audio_s": 6.0,
+            "rtf": 1.64,
+            "talker_steps": 300,
+            "vocoder_busy_s": 4.436,
+            "text_preview": "Hello! ZipOmni is a real - time voice streaming service. It lets you stream your voice to others in real - time, so you ",
+            "peak_vram_gib": [
+              8.912,
+              2.501
+            ]
+          },
+          {
+            "prompt_id": "image_voice",
+            "category": "image+text->speech",
+            "ttft_ms": 237.1,
+            "tpot_ms": 39.52,
+            "ttfa_ms": 2341.8,
+            "e2e_s": 10.465,
+            "audio_s": 6.0,
+            "rtf": 1.744,
+            "talker_steps": 300,
+            "vocoder_busy_s": 4.578,
+            "text_preview": "Well, I see a blue rectangle at the bottom. And then there's a yellow circle at the top. That's about it. What do you th",
+            "peak_vram_gib": [
+              8.985,
+              2.505
+            ]
+          },
+          {
+            "prompt_id": "audio_voice",
+            "category": "audio+text->speech",
+            "ttft_ms": 155.2,
+            "tpot_ms": 24.21,
+            "ttfa_ms": 1774.5,
+            "e2e_s": 9.595,
+            "audio_s": 6.0,
+            "rtf": 1.599,
+            "talker_steps": 300,
+            "vocoder_busy_s": 4.371,
+            "text_preview": "It's a continuous, high - pitched tone. It's a sine wave. What do you think about it?",
+            "peak_vram_gib": [
+              8.938,
+              2.501
+            ]
+          }
+        ],
+        "telemetry": {
+          "total_energy_j": 6214.14,
+          "mean_power_w": 207.1,
+          "peak_power_w": 363.8,
+          "mean_sm_clock_mhz": 2622.3,
+          "busy_mean_sm_clock_mhz": 2760.0,
+          "sw_power_cap_pct": 0.0
+        }
+      },
+      "2G_zipomni_fd_ultrafid": {
+        "label": "2G_zipomni_fd_ultrafid",
+        "talker_mode": "bf16",
+        "vocoder_steps": 6,
+        "vocoder_first_chunk": 12,
+        "load_info": {
+          "READY0": {
+            "load_s": 5.116,
+            "graph_capture_ms": 427.6,
+            "load_vram_gib": 6.414,
+            "zip_report": {
+              "profile": "balanced",
+              "modality": "thinker",
+              "replaced": 180,
+              "skipped": 72,
+              "raw_bytes": 5473566720,
+              "zip_bytes": 2779545600,
+              "compression_ratio": 1.9692,
+              "engine_counts": {
+                "auto": 180
+              },
+              "skip_reasons": {
+                "small_shape": 72
+              }
+            }
+          },
+          "READY1": {
+            "load_s": 8.25,
+            "talker_graph_capture_ms": 418.9,
+            "token2wav_graph_capture_ms": {
+              "12": 1308.7,
+              "24": 1050.4,
+              "48": 1057.7,
+              "64": 1040.7
+            },
+            "load_vram_gib": 1.881,
+            "talker_dispatch": {}
+          }
+        },
+        "prompts": [
+          {
+            "prompt_id": "text_voice",
+            "category": "text->speech",
+            "ttft_ms": 39.1,
+            "tpot_ms": 10.08,
+            "ttfa_ms": 227.5,
+            "e2e_s": 2.052,
+            "audio_s": 6.0,
+            "rtf": 0.342,
+            "talker_steps": 300,
+            "talker_ms_per_step": 4.437,
+            "vocoder_busy_s": 0.527,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.2275,
+              0.5862,
+              0.8785,
+              1.1707,
+              1.4627,
+              1.7548,
+              2.0471
+            ],
+            "text_preview": "Hello! ZipOmni is a real - time voice streaming service. It lets you stream your voice instantly to others. So, are you ",
+            "peak_vram_gib": [
+              6.431,
+              1.859
+            ]
+          },
+          {
+            "prompt_id": "image_voice",
+            "category": "image+text->speech",
+            "ttft_ms": 183.0,
+            "tpot_ms": 10.29,
+            "ttfa_ms": 374.9,
+            "e2e_s": 2.22,
+            "audio_s": 6.0,
+            "rtf": 0.37,
+            "talker_steps": 300,
+            "talker_ms_per_step": 4.45,
+            "vocoder_busy_s": 0.527,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.3749,
+              0.7509,
+              1.0433,
+              1.3356,
+              1.6292,
+              1.9227,
+              2.2158
+            ],
+            "text_preview": "Well, I see a blue rectangle at the bottom. And then there's a yellow circle at the top. That's about it. What do you th",
+            "peak_vram_gib": [
+              6.498,
+              1.861
+            ]
+          },
+          {
+            "prompt_id": "audio_voice",
+            "category": "audio+text->speech",
+            "ttft_ms": 95.4,
+            "tpot_ms": 10.44,
+            "ttfa_ms": 288.0,
+            "e2e_s": 2.077,
+            "audio_s": 6.0,
+            "rtf": 0.346,
+            "talker_steps": 300,
+            "talker_ms_per_step": 4.44,
+            "vocoder_busy_s": 0.527,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.288,
+              0.6115,
+              0.9038,
+              1.196,
+              1.488,
+              1.7802,
+              2.0722
+            ],
+            "text_preview": "It's a continuous, high - pitched tone. It's a sine wave. What do you think it could be used for?",
+            "peak_vram_gib": [
+              6.457,
+              1.86
+            ]
+          }
+        ],
+        "barge_in": {
+          "cancelled": true,
+          "chunks_before_cancel": 1,
+          "gen_tokens_before_cancel": 19,
+          "talker_steps_before_cancel": 12,
+          "barge_in_stop_ms": 6.95,
+          "followup_recovered_ok": true,
+          "followup_ttfa_ms": 228.5
+        },
+        "telemetry": {
+          "total_energy_j": 1676.45,
+          "mean_power_w": 260.8,
+          "peak_power_w": 429.8,
+          "mean_sm_clock_mhz": 2740.3,
+          "busy_mean_sm_clock_mhz": 2729.3,
+          "sw_power_cap_pct": 0.0
+        },
+        "audio_fidelity_vs_bf16": {
+          "text_voice": {
+            "mad": 0.076956,
+            "rmse": 0.119659,
+            "snr_db": -3.08,
+            "mcd_db": 7.2607,
+            "mcd_unaligned_db": 11.3192,
+            "log_mel_cosine": 0.95018,
+            "len_ratio": 1.0
+          },
+          "image_voice": {
+            "mad": 0.125765,
+            "rmse": 0.159122,
+            "snr_db": -5.83,
+            "mcd_db": 10.8181,
+            "mcd_unaligned_db": 12.1265,
+            "log_mel_cosine": 0.96286,
+            "len_ratio": 1.0
+          },
+          "audio_voice": {
+            "mad": 0.039725,
+            "rmse": 0.07725,
+            "snr_db": -3.29,
+            "mcd_db": 4.5195,
+            "mcd_unaligned_db": 7.2181,
+            "log_mel_cosine": 0.97106,
+            "len_ratio": 1.0
+          }
+        }
+      },
+      "2G_zipomni_fd_balanced": {
+        "label": "2G_zipomni_fd_balanced",
+        "talker_mode": "balanced",
+        "vocoder_steps": 6,
+        "vocoder_first_chunk": 12,
+        "load_info": {
+          "READY0": {
+            "load_s": 4.986,
+            "graph_capture_ms": 430.5,
+            "load_vram_gib": 6.414,
+            "zip_report": {
+              "profile": "balanced",
+              "modality": "thinker",
+              "replaced": 180,
+              "skipped": 72,
+              "raw_bytes": 5473566720,
+              "zip_bytes": 2779545600,
+              "compression_ratio": 1.9692,
+              "engine_counts": {
+                "auto": 180
+              },
+              "skip_reasons": {
+                "small_shape": 72
+              }
+            }
+          },
+          "READY1": {
+            "load_s": 8.753,
+            "talker_graph_capture_ms": 389.2,
+            "token2wav_graph_capture_ms": {
+              "12": 1386.0,
+              "24": 1097.1,
+              "48": 1072.1,
+              "64": 1049.7
+            },
+            "load_vram_gib": 1.553,
+            "talker_dispatch": {
+              "profile": "balanced",
+              "modality": "thinker",
+              "replaced": 120,
+              "skipped": 48,
+              "raw_bytes": 704643072,
+              "zip_bytes": 358146048,
+              "compression_ratio": 1.9675,
+              "engine_counts": {
+                "auto": 120
+              },
+              "skip_reasons": {
+                "small_shape": 48
+              }
+            }
+          }
+        },
+        "prompts": [
+          {
+            "prompt_id": "text_voice",
+            "category": "text->speech",
+            "ttft_ms": 38.9,
+            "tpot_ms": 10.1,
+            "ttfa_ms": 227.5,
+            "e2e_s": 1.96,
+            "audio_s": 6.0,
+            "rtf": 0.327,
+            "talker_steps": 300,
+            "talker_ms_per_step": 4.091,
+            "vocoder_busy_s": 0.526,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.2275,
+              0.5789,
+              0.8543,
+              1.1295,
+              1.4048,
+              1.6801,
+              1.9555
+            ],
+            "text_preview": "Hello! ZipOmni is a real - time voice streaming service. It lets you stream your voice instantly to others. So, are you ",
+            "peak_vram_gib": [
+              6.431,
+              1.533
+            ]
+          },
+          {
+            "prompt_id": "image_voice",
+            "category": "image+text->speech",
+            "ttft_ms": 221.4,
+            "tpot_ms": 10.27,
+            "ttfa_ms": 416.1,
+            "e2e_s": 2.16,
+            "audio_s": 6.0,
+            "rtf": 0.36,
+            "talker_steps": 300,
+            "talker_ms_per_step": 4.085,
+            "vocoder_busy_s": 0.526,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.4161,
+              0.7789,
+              1.0544,
+              1.3295,
+              1.6049,
+              1.8805,
+              2.1561
+            ],
+            "text_preview": "Well, I see a blue rectangle at the bottom. And then there's a yellow circle at the top. That's about it. What do you th",
+            "peak_vram_gib": [
+              6.498,
+              1.535
+            ]
+          },
+          {
+            "prompt_id": "audio_voice",
+            "category": "audio+text->speech",
+            "ttft_ms": 118.0,
+            "tpot_ms": 10.39,
+            "ttfa_ms": 312.4,
+            "e2e_s": 1.998,
+            "audio_s": 6.0,
+            "rtf": 0.333,
+            "talker_steps": 300,
+            "talker_ms_per_step": 4.082,
+            "vocoder_busy_s": 0.526,
+            "vocoder_chunks": 7,
+            "chunk_arrival_s": [
+              0.3124,
+              0.6185,
+              0.8935,
+              1.1685,
+              1.4435,
+              1.7184,
+              1.9935
+            ],
+            "text_preview": "It's a continuous, high - pitched tone. It's a sine wave. What do you think it could be used for?",
+            "peak_vram_gib": [
+              6.457,
+              1.536
+            ]
+          }
+        ],
+        "barge_in": null,
+        "telemetry": {
+          "total_energy_j": 1489.46,
+          "mean_power_w": 239.2,
+          "peak_power_w": 418.2,
+          "mean_sm_clock_mhz": 2751.5,
+          "busy_mean_sm_clock_mhz": 2760.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "audio_fidelity_vs_bf16": {
+          "text_voice": {
+            "mad": 0.076228,
+            "rmse": 0.118671,
+            "snr_db": -3.01,
+            "mcd_db": 7.0115,
+            "mcd_unaligned_db": 11.2789,
+            "log_mel_cosine": 0.95382,
+            "len_ratio": 1.0
+          },
+          "image_voice": {
+            "mad": 0.125765,
+            "rmse": 0.159122,
+            "snr_db": -5.83,
+            "mcd_db": 10.8192,
+            "mcd_unaligned_db": 12.1277,
+            "log_mel_cosine": 0.96286,
+            "len_ratio": 1.0
+          },
+          "audio_voice": {
+            "mad": 0.042998,
+            "rmse": 0.085198,
+            "snr_db": -4.14,
+            "mcd_db": 4.2739,
+            "mcd_unaligned_db": 6.1697,
+            "log_mel_cosine": 0.97272,
+            "len_ratio": 1.0
+          }
+        }
+      }
+    }
+  }
+}

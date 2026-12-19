@@ -339,10 +339,19 @@ def create_app(engine: ZipOmniEngine):
                 msg = json.loads(raw)
                 mtype = msg.get("type", "")
                 if mtype == "response.cancel":
+                    t_c0 = time.perf_counter()
+                    if hasattr(engine.adapter, "cancel"):
+                        engine.adapter.cancel()
                     if active_task is not None and not active_task.done():
                         active_task.cancel()
-                    await ws.send_json({"type": "response.cancelled", "ts": time.perf_counter()})
+                    await ws.send_json({
+                        "type": "response.cancelled",
+                        "cancel_dispatch_ms": round((time.perf_counter() - t_c0) * 1000.0, 3),
+                        "ts": time.perf_counter(),
+                    })
                 elif mtype == "input.turn":
+                    if hasattr(engine.adapter, "cancel"):
+                        engine.adapter.cancel()
                     if active_task is not None and not active_task.done():
                         active_task.cancel()
                     req = OmniRequest(
@@ -354,15 +363,48 @@ def create_app(engine: ZipOmniEngine):
 
                     async def _serve_turn(r: OmniRequest):
                         try:
-                            out = await engine.generate(r)
-                            await ws.send_json({
-                                "type": "response.done",
-                                "request_id": r.request_id,
-                                "text": out.text,
-                                "audio_b64": out.audio_b64,
-                                "sample_rate": out.sample_rate,
-                                "metrics": out.metrics,
-                            })
+                            if hasattr(engine.adapter, "run_turn"):
+                                loop = asyncio.get_running_loop()
+
+                                def _on_chunk(cidx: int, wav_np, arr_s: float):
+                                    wav_b64 = engine._encode_wav_b64(torch.from_numpy(wav_np), 24000)
+                                    asyncio.run_coroutine_threadsafe(
+                                        ws.send_json({
+                                            "type": "response.audio.delta",
+                                            "request_id": r.request_id,
+                                            "chunk_index": cidx,
+                                            "arrival_s": arr_s,
+                                            "audio_b64": wav_b64,
+                                            "sample_rate": 24000,
+                                        }),
+                                        loop,
+                                    )
+
+                                prompt_txt = msg.get("text", "")
+                                res = await asyncio.to_thread(
+                                    engine.adapter.run_turn,
+                                    {"id": r.request_id, "user_text": prompt_txt},
+                                    max_new_tokens=r.max_new_tokens,
+                                    want_audio="audio" in r.modalities,
+                                    on_audio_chunk=_on_chunk,
+                                )
+                                await ws.send_json({
+                                    "type": "response.done",
+                                    "request_id": r.request_id,
+                                    "text": res.text,
+                                    "sample_rate": res.sample_rate,
+                                    "metrics": res.metrics,
+                                })
+                            else:
+                                out = await engine.generate(r)
+                                await ws.send_json({
+                                    "type": "response.done",
+                                    "request_id": r.request_id,
+                                    "text": out.text,
+                                    "audio_b64": out.audio_b64,
+                                    "sample_rate": out.sample_rate,
+                                    "metrics": out.metrics,
+                                })
                         except asyncio.CancelledError:
                             pass
 

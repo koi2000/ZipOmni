@@ -60,14 +60,29 @@
 | | 4 步 `v1.3` · 2G | 2G BF16 4步 `v1.3` `49.41 s` | **`ZipMP v4` Balanced（`TE-INT8` + 融合 LoRA + `Raw-C16F`）** | **`22.99 s`** | **`2.15×`**（`16.1×` vs 1G 20步） | `23.9 / 23.9` | **`19.84 dB / 0.703 / MAD 0.0107`**（0-Skip） |
 | | 4 步 `Turbo-SLA` · 1G/2G | 2G BF16+SLA85% `33.30 s`（1G BF16 `131 s`） | **`1G Full`** / **`2G Full TE-INT8`** / **`2G TE-INT4`** | `30.44 s` / **`18.80 s`** / **`18.05 s`** | **`1.77–1.84×`** vs 2G SLA（**`19.7–20.5×`** vs 1G 20步） | `23.7 / 23.7` | `TE-INT8`: **`20.52 dB / 0.682 / MAD 0.0405`**（已通过人工五帧及 4× 残差热图核验） |
 
-### 3. 统一 Omni→DiT 流水线与多租户 Mixed-SLA 混部（`results/unified/mixed_sla_serving.json`）
+### 3. `< 400 ms` 实时全双工语音/视频对话与实时流式交互世界模型
+
+- **`< 400 ms` 实时全双工 Omni（`zipomni/runtime/full_duplex.py`，`results/unified/full_duplex_results.json`）**：
+  首次将静态 KV CUDA Graph 打通至 **Thinker + Talker + Token2Wav 全三段**——`ThinkerGraphStreamer`（`ZipLinear` + `SDPA`）+ `TalkerDecodeGraph`（精确 BF16 `17.91 → 5.22 ms/步`）+ 不变量外提且零同步的桶化 `Token2WavGraph`（`L=12` **`695.3 → 58.2 ms`（`12.0×`）**，`MCD 0.27 dB / MelCos 0.99985`），并接入 `WS /v1/realtime` 实时音频流与共享事件打断：
+  - **`Qwen2.5-Omni-7B`（`2G ultrafid` 推荐）**：文本 **`TTFA = 275.4 ms`（`7.19×`）**、音频 **`350.9 ms`（`4.26×`）**、图像 **`414.0 ms`（`3.95×`）**；6 秒语音总耗时 **`2.83–2.95 s`（`RTF 0.47–0.49`，提速 `3.4×`）**；双卡实测实时打断 **`9.6 ms`**；能耗直降 **`61.4%`**（`2,576 J`，`0%` 降频）；文本与 BF16 **100% 完全一致**，音频 **`MCD = 2.64–4.46 dB`（`MelCos 0.987`）**。
+  - **`Qwen2.5-Omni-3B`（`2G ultrafid`）**：文/音/图三模态 **`TTFA = 227.5 / 288.0 / 374.9 ms`**（全模态压入 `< 400 ms`！较 2G BF16 提速 **`6.16–9.35×`**），**`RTF 0.34–0.37`**，打断 **`6.95 ms`**，能耗下降 **`73.0%`**。
+- **实时流式交互视频 / 世界模型（`zipomni/generation/streaming_world.py`，`results/unified/streaming_world_results.json`）**：
+  基于 4 步 `Wan2.1-T2V-1.3B`（CausVid LoRA）构建双卡异步流水线：**GPU 0** 按 21 帧滚动块生成（Flow-Matching 隐空间锚帧续写），**GPU 1** 并行常驻 **BF16 流式 VAE**（已过 Go/No-Go 精度门控：相对 FP32 VAE 提速 **`1.98×`**、**`PSNR 52.94 dB / SSIM 0.9975 / LPIPS 0.00022`**）+ 常驻 **`ZipScale-FP8` UMT5**（实测中途动态切换提示词仅 **`40–70 ms`**），连续流式生成 5 块 101 帧（正午 → 日落 → 星空夜色两次实时交互切景）：
+  - **`480p`（`832×480`）**：`fp16+V3 + BF16 VAE` 持续 **`15.07 FPS`**（`TTFF 2.53 s`，**`PSNR 23.38 dB / SSIM 0.895 / LPIPS 0.062`**，能耗 **`-33.5%`**）；`balanced + BF16 VAE` 达 **`16.58 FPS`**（**超 16 FPS 原生实时！** `TTFF 2.31 s`，相对 2G BF16 `8.73 FPS` 提速 **`1.90×`**）。
+  - **`384p`（`672×384`）**：`fp16+V3 + BF16 VAE` 达 **`25.49 FPS`**（**超 24 FPS 电影级实时！** `TTFF 1.53 s`，**`PSNR 22.67 dB / SSIM 0.892`**，`0%` 降频）；`balanced` 达 **`26.11 FPS`**（`TTFF 1.41 s`，能耗 **`-42.8%`**）。
+
+<p align="center">
+  <img src="figures/streaming_world/world_stream_480p_strip.png" width="96%" alt="ZipOmni 480p 实时流式交互世界模型效果对比（正午 -> 日落 -> 星空夜色）"/>
+</p>
+
+### 4. 统一 Omni→DiT 流水线与多租户 Mixed-SLA 混部（`results/unified/mixed_sla_serving.json`）
 
 - **统一 Omni→DiT 动态 VMM 流水线**：基于独立 CUDA 驱动级 2 MiB `StageVMMManager`（`3.0 GiB` 物理块映射 `7.0 GiB` 虚拟地址，`2.33×` 超分，零 VA 指针抖动），双卡端到端串联 **图像输入 → `Qwen2.5-Omni-7B` Thinker（`9.29 s`）→ UMT5（`0.50 s`）→ `Wan2.1` 4 步 DiT（`5.94 s`）→ `Halo-4` 并行 VAE（`4.75 s`）**，总耗时 **`30.50 s`**（`16.86 / 12.13 GiB`）。
 - **多租户 Mixed-SLA 混部（前台 9B `MiniCPM-o 4.5` 交互对话 \|\| 后台 `Wan2.1` 4 步视频生成）**：
   - **双卡解耦（`2G Disaggregated`）**：前台 9B 对话 TPOT 从 `33.31 → 13.32 ms`（**`2.50×`**，`75.1 tok/s`），最大 P99 尾延迟从 `244.7 → 19.8 ms`（**降低 `12.4×`**），排队等待从 `1,044 → 0.08 ms`，后台 480p 81 帧视频从 `24.66 → 14.66 s`（**`1.68×`**），总能耗下降 **`29.9%`**（`7,543 J`）。
   - **单卡同驻（`1G Co-Located + 2 MiB VMM`，原生 BF16 32.1 GiB 直接 OOM）**：在**单张 24 GiB RTX 4090** 上同时常驻 9B 对话（`ZipDecodeGraph`）+ `Wan2.1` 4 步 DiT + FP32 VAE（`14.61 GiB` PyTorch + `2.0 GiB` VMM 共享池，6 次实时 2 MiB 重映射，零 OOM），DiT 步间抢占保障前台对话稳定 **`13.07 ms`（`76.5 tok/s`，P99 `13.12 ms`，`100%` SLA 达标）**，同时 **`20.84 s`** 完成 81 帧视频。
 
-### 4. 独立打包、生产服务接口与 ComfyUI 生态集成
+### 5. 独立打包、生产服务接口与 ComfyUI 生态集成
 
 - **100% 独立自包含安装（`pyproject.toml`）**：内置 SM89 CUDA 源码（`csrc/sm89/`）与纯 `libcuda` 驱动 VMM（`zipomni/runtime/vmm_pool.py`），零外部 `ZipInfer` 或本机硬编码路径依赖，直接 `pip install -e ".[all]"` 即可运行。
 - **生产级 OpenAI / WebSocket 服务（`zipomni-serve`）**：开箱支持 `/v1/models`、`/v1/chat/completions`（同步/SSE 流式/图文音输入）、`/v1/audio/speech`、`/v1/videos/generations`、`WS /v1/realtime`（支持 `response.cancel` 实时打断）及 `/health` `/metrics` 40 Hz NVML 遥测。
