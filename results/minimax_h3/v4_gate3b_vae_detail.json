@@ -1,0 +1,18 @@
+{
+  "exact_s": 11.184,
+  "fastpath_s": 10.532,
+  "fastpath_linears_s": 7.652,
+  "fastpath_attn_blocks_s": 3.24,
+  "fastpath_all144_raw_c16f": {
+    "time_s": 9.124,
+    "speedup": 1.226,
+    "psnr_db": 72.11,
+    "max_diff": 0.13252
+  },
+  "exact_all144_raw_c16f": {
+    "time_s": 9.055,
+    "speedup": 1.235,
+    "psnr_db": 72.49,
+    "max_diff": 0.13916
+  }
+}

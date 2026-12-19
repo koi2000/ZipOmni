@@ -1,94 +1,128 @@
-# ZipOmni: Unified Zip-Native, Power-Aware, Pipeline-Parallel Omni-Modal Serving
+# ZipOmni
 
-**ZipOmni** is a model-agnostic, zero-calibration serving framework for modern omni-modal and multimodal foundation models (dense Thinker--Talker--DiT, 128-expert MoE omni, full-duplex omni, hybrid Gated-DeltaNet linear-/full-attention VLMs, and 480p--768p Video/Audio--Video Diffusion Transformers). It breaks the simultaneous **memory-bandwidth**, **compute**, **`P2P=False` inter-GPU communication**, and **power-cap downclocking** walls of commodity multi-GPU serving via three general pillars:
+**Unified Multi-Precision Tensor Core & Zip-Native Serving Framework for Omni-Modal & Video/A-V Diffusion Models**
 
-1. **Unified Single-Copy Dual-Regime Zip Execution (`zipomni/kernels/`)**: Stores each weight matrix once in `1.016 B/elem` (`1.97×` smaller than BF16) and dispatches dynamically on token count `M` — fused W8A16 decode GEMV (or lossless `ZipFloat`) when bandwidth-bound (`M <= M*`), and zero-spill SM89 INT8 Tensor-Core GEMM with a zero-duplicate Compact Top-K BF16 outlier epilogue when compute-bound (`M > M*`). Extends seamlessly to MoE experts (`ZipMoE`), direct-NHD Continuous-FP32 INT8 attention (`ZipAttention V3+++`), and PCIe layer offloading (`ZipLayerOffloader`).
-2. **`StageDAG` Pipelining & `ZipConnector` (`zipomni/runtime/`)**: Decomposes any omni model into typed stages (`ENCODER`, `THINKER_PREFILL`, `THINKER_DECODE`, `TALKER`, `DIT_GEN`, `VOCODER`) with GIL-free multi-process Stage-PP (`mp_stage_pp.py`), online-reconfigurable asymmetric Layer-PP (`ZipPPEngine`), and pipelined pinned-host DMA / `ZipPipe-SHM` + `ZipAct` (`1.97×`) / bit-exact `ZipFloat` wire compression over `P2P=False` PCIe links.
-3. **`ZipPower` Unprivileged Anti-Throttling (`zipomni/power/`)**: Uses only unprivileged 10–20 Hz `pynvml` telemetry (zero root privileges or clock locks) to combine a power-aware unified roofline model (`tau_PMU = 69 ms`, `R^2 = 0.953`, held-out `MAPE = 0.69%`), sub-PMU-window (`4–8 ms`) `HIGH_PWR <-> LOW_PWR` interleaving, and frequency-balanced asymmetric Layer-PP.
+[English](README.md) | [中文文档](README_ZH.md) | [Full Benchmarks & Fidelity](docs/BENCHMARKS.md) | [Architecture Guide](docs/ARCHITECTURE.md) | [Hardware & Setup](docs/HARDWARE_AND_SETUP.md) | [MiniMax-H3 Report](zipomni/backends/minimax_h3/REPORT_MINIMAX_H3.md)
 
-- **arXiv Preprint PDF**: [`paper/main.pdf`](paper/main.pdf) (12 pages, 354 auto-generated macros from `results/*.json`, 0 `??` placeholders)
-- **arXiv Upload Tarball**: [`paper/zipomni_arxiv.tar.gz`](paper/zipomni_arxiv.tar.gz) (self-contained `.tex` + `.bbl` + `.bib` + vector PDF figures, compile-verified)
-- **Architecture guide**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+**ZipOmni** is a zero-calibration, model-agnostic inference and serving framework spanning **9 modern omni-modal and generative models** — dense Thinker–Talker–Vocoder omni (`Qwen2.5-Omni-3B/7B`), 128-expert MoE omni (`Qwen3-Omni-30B-A3B`), full-duplex omni (`MiniCPM-o 2.6`, `MiniCPM-o 4.5`), hybrid linear/full-attention VLMs (`Qwen3.5-9B`), and 480p–768p Video & Joint Audio–Video Diffusion Transformers (`Wan2.1-T2V-1.3B`, `Wan2.2-TI2V-5B`, `MiniMax-H3 FL2VA`) across both regular 20-NFE and 4–8 step distilled regimes.
+
+It breaks all five bottlenecks of commodity single- and dual-GPU workstations (`P2P=False` PCIe Gen4) simultaneously:
+1. **Unified Multi-Precision SM89 Tensor Core & Zip Engines (`zipomni/kernels/`, `zipomni/backends/minimax_h3/`)**: Online zero-calibration compression from stock BF16 weights unifying lossless `OS-ZipFloat` (11.47 b/elem, `100.0%` Top-1), `ZipScale-FP16` (0-bit mantissa loss, `323.6 TF`), `ZipScale-FP8` (overflow-free 128×128 E4M3 FP16-acc, `391.6 TF`), dual-regime `ZipLinear` (`1.016 B/elem` W8A16 decode GEMV + INT8 TC Compact Top-K prefill), `P6+++ Per-Row INT8` (`480 TOPS`), `ZipMP-4Pipe`, `2S-FWHT INT4` (`800–918 TOPS`), Zero-Sync Batched Active-Expert `ZipMoEExperts`, `V3+++` INT8 / `V5-Full` INT4 / SLA Ring Attention, and `MiniMax-H3` In-Register FP32 Dynamic LoRA + `Raw-C16F` VAE — controlled via one sensitivity-aware knob `--profile {lossless, ultrafid, balanced, turbo}`.
+2. **`ZipDecodeGraph` Static-KV CUDA Graph Decode (`zipomni/runtime/decode_graph.py`)**: Eliminates HuggingFace eager CPython dispatch overhead (`18–30 ms/tok`), turning `ZipLinear`'s `1.94×` cold-L2 HBM bandwidth savings into **1.41–1.60× decode speedups over BF16 CUDA Graphs** and **2.23–2.79× over HF BF16 Eager** across dense, M-RoPE, and hybrid Gated-DeltaNet models.
+3. **Unified Omni Runtime (`zipomni/runtime/`, `zipomni/adapters/`)**: GIL-free 2-process `MultiProcessStagePP` (`TTFA 1.60 s`), per-pass verified `LayerSplit`, CUDA Driver `UnifiedVMMPool` (`StageVMMManager`, 2 MiB slabs, `3.0×` VA oversubscription, zero VA pointer churn), CUDA 13.2 `ElasticGreenContext` (`96:32` SM split, `3.3 µs` handoff, GreenScale admission law), `ZipConnector` (`35.3 GB/s` effective over `P2P=False` PCIe Gen4), `ZipPipe-SHM`, and `Halo-4` parallel VAE.
+4. **Unprivileged `ZipPower` Anti-Throttling & 6-Plane Profiling (`zipomni/power/`, `zipomni/profiling/`)**: Unprivileged 40 Hz `pynvml` telemetry, 6-plane hardware roofline classifier, sub-PMU-window interleaving (`SW_Power_Cap: 64.3% → 0.0%`, `P99 ITL 13.2×` lower), and frequency-balanced asymmetric Layer-PP (`+13.0%` throughput).
 
 ---
 
-## Verified Strictly Equal-GPU Results (`2× NVIDIA RTX 4090`, SM89, 450 W TDP, `P2P=False`)
+## Reference Testbed & Software Configuration
 
-All metrics below are generated directly from verified JSON archives under `results/` (`scripts/generate_paper_numbers.py`). Every primary speedup compares **ZipOmni against BF16 on the exact same number of GPUs (`1G vs 1G` and `2G vs 2G`)**.
+All benchmarks below were measured **serially** (exclusive GPU lock) on an unprivileged stock workstation (no clock locks or TDP edits). See [`docs/HARDWARE_AND_SETUP.md`](docs/HARDWARE_AND_SETUP.md) for per-model minimum hardware & VRAM budgets.
 
-### 1. Strictly Equal-GPU Multi-Model Serving (`results/exp1/`, `results/models_2026/`, `results/wan/`, `results/wan22/`, `results/minimax_h3/`)
+| Subsystem | Specification |
+|---|---|
+| **GPUs** | `2× NVIDIA GeForce RTX 4090` (`SM89` Ada Lovelace, 128 SMs / GPU, `24,564 MiB` GDDR6X @ `1,008 GB/s`, `450 W` stock TDP) |
+| **Interconnect** | PCIe Gen4 x16 per GPU, **`P2P = False`** (`NCCL_P2P_DISABLE=1`) |
+| **CPU & Host RAM** | `AMD Ryzen Threadripper PRO 5995WX` (`64C / 128T`, `256 MiB` L3) · `503 GiB` DDR4 ECC RAM |
+| **Driver / CUDA** | NVIDIA Driver `580.159.04` · CUDA Runtime `13.0` · CUDA Toolkit `13.2` |
+| **Software Stack** | Python `3.12.13` · PyTorch `2.14.1+cu130` · Transformers `5.19.0` · Diffusers `0.37.0` · SGLang `0.5.23` · Triton `3.x` |
+| **Zero-Spill Audit** | Every custom CUDA `.so` passes `cuobjdump -res-usage` **`STACK:0 LOCAL:0`** (`53/53` + `5/5` on MiniMax-H3; `100%` across core ZipOmni kernels) |
 
-| Model (Year) | Workload / Placement | GPUs | Baseline BF16 | ZipOmni | Equal-GPU Spd | VRAM (GiB) | Energy (J) | Fidelity vs. BF16 |
-|---|---|---:|---|---|---:|---:|---:|---|
-| **Qwen2.5-Omni-3B** (2025) | Stage-PP Audio (TTFA) | 2G | TTFA 1.87 s | TTFA 1.91 s | 0.98× | 12.3 → **8.6 (-29.7%)** | 1,753 → **1,662** | Top-1 **97.22%**, KL 0.0027, MCD **4.29 dB** |
-| **Qwen2.5-Omni-7B** (2025) | Stage-PP Audio (TTFA) | 2G | TTFA 1.97 s / TPOT 24.8 ms | **TTFA 1.63 s / TPOT 20.7 ms** | **1.21×** (1.20× TPOT) | 22.0 → **14.1 (-35.9%)** | 2,090 → **1,845 (-11.8%)** | Top-1 **99.31%**, KL 0.0019, MCD **3.73 dB** |
-| | Layer-PP Prefill (`4×4096`) | 2G | 16.0 kTok/s | **22.9 kTok/s** | **1.43×** | 13.5 → **7.9 (-41.7%)** | 707 → **438 (-38.1%)** | — |
-| **Qwen3-Omni-30B-A3B** (2025) | Layer-PP Resident | 2G | OOM (`65.7 GiB > 48`) | **Fits 2G!** | — | >65.7 → **36.6** | — | Top-1 **97.92%**, KL 0.0056 |
-| | Layer-PP vs. 2G Offload (48 tok) | 2G | Thinker 51.62 s / TTFT 1.28 s | **Thinker 6.18 s / TTFT 0.27 s** | **8.36×** (4.82× TTFT) | 40.2 → **36.6** | 8,222 → **2,200 (-73.2%)**† | (0.0% SW Power Cap) |
-| **MiniCPM-o 4.5** (2026) | Batched Prefill (`4×2048`) | 1G | 8.8 kTok/s (100% PwrCap) | **13.6 kTok/s (0% PwrCap)** | **1.55×** | 17.7 → **11.2 (-36.9%)** | 401 → **255 (-36.4%)** | Top-1 **99.31%**, KL 0.0020 |
-| | Layer-PP Prefill (`4×4096`) | 2G | 13.9 kTok/s (56.9% PwrCap) | **16.7 kTok/s (0% PwrCap)** | **1.20×** (1.25× @ 2K) | 18.0 → **11.6 (-35.9%)** | 894 → **530 (-40.7%)** | — |
-| **Qwen3.5-9B** (2026, Hybrid GDN) | Batched Prefill (`4×2048`) | 1G | 6.5 kTok/s (86.8% PwrCap) | **8.9 kTok/s (0% PwrCap)** | **1.37×** | 19.5 → **13.3 (-32.1%)** | 545 → **365 (-33.0%)** | Multimodal Top-1 **97.92%**, KL 0.0024 |
-| | Layer-PP Prefill (`4×4096`) | 2G | 6.3 kTok/s (21.8% PwrCap) | **8.4 kTok/s (0% PwrCap)** | **1.32×** | 19.8 → **13.6 (-31.2%)** | 1,350 → **1,004 (-25.7%)** | — |
-| **Wan2.2-TI2V-5B** (720p/49f) | 20-NFE Video DiT | 1G | 91.0 s (57.5 s DiT) | **75.9 s (42.7 s DiT)** | **1.20×** (1.35× DiT) | 20.4 → **16.2/G** | 38,624 → **30,757 (-20.4%)** | PSNR **24.95 dB**, SSIM **0.8841** |
-| | 20-NFE CFG-PP Video DiT | 2G | 62.1 s (28.8 s DiT) | **54.7 s (21.5 s DiT)** | **1.14×** (1.34× DiT) | 20.4 → **16.2/G** | 38,278 → **30,094 (-21.4%)** | (2G BF16 CFG-PP pixel-identical to 1G) |
-| **Wan2.1-T2V-1.3B** (480p/81f) | 20-NFE Video DiT | 1G | 106.1 s (90.4 s DiT) | **75.2 s (59.5 s DiT)** | **1.41×** (1.52× DiT) | 14.2 → **13.2/G** | 45,321 → **30,193 (-33.4%)** | PSNR **28.12 dB**, SSIM **0.9005** |
-| | 20-NFE CFG-PP Video DiT | 2G | 60.8 s (45.1 s DiT) | **45.9 s (29.8 s DiT)** | **1.32×** (1.51× DiT) | 14.2 → **13.2/G** | 44,230 → **29,838 (-32.5%)** | (2G BF16 CFG-PP pixel-identical to 1G) |
-| **MiniMax-H3** (37.8B, 768p) | 20-NFE Joint A/V DiT | 1G | 370.4 s | **217.2 s** | **1.71×** | 21.7 | — | PSNR **24.20 dB**, SSIM **0.8013** |
-| | 20-NFE Ring-PP A/V DiT | 2G | 198.2 s (BF16 Ring L0) | **87.6 s (P6++)** | **2.26×** | 21.7/G | — | PSNR **25.46 dB**, SSIM **0.8127** |
+---
 
-†2-GPU ZipOmni Resident energy (`2,200 J`) includes full Talker+Code2Wav (`16.09 s` E2E), whereas the 2-GPU BF16 pinned-offload baseline (`8,222 J`, 28/48 layers resident + 20 streamed with zero D2H) runs Thinker only.
+## Verified Performance, Accuracy & Resource Matrix (All 9 Models)
 
-> **Lossless `ZipFloat` Verification**: `ZipFloat` decodes weights bit-identically (`0.000%` weight error), achieving `100.00%` bit-exact prefill logits (`KL = 0.0000`, `torch.equal == True`) on Qwen2.5-Omni-3B/7B, MiniCPM-o 4.5, and Qwen3.5-9B.
+Every speedup compares **ZipOmni against equal-GPU BF16 (`1G vs 1G` and `2G vs 2G`)** under identical prompts, seeds, and real fidelity evaluators (Teacher-Forced Continuation Top-1 & Top-64 KL; Kubichek 1993 DTW-aligned 13-MFCC MCD & Log-Mel Cosine; Video PSNR / SSIM / AlexNet LPIPS). Full tables and raw JSON provenance live in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) and `results/`.
 
-### 2. `ZipConnector`, 2-GPU Layer-PP & `ZipPower` Anti-Throttling (`results/exp2_pp_scaling.json`, `results/exp3_mixed_zippower.json`, `results/power/`)
+### 1. Omni-Modal & Multimodal VLM Serving (6 Models — `results/unified/omni_full/omni_full_results.json`)
 
-- **`ZipConnector` (`P2P=False` PCIe Gen4, 64 MiB)**: Naive CPU bounce `1.6 GB/s` → PyTorch `.to()` `22.0 GB/s` → **`ZipConnector + ZipAct` `35.3 GB/s` effective (`1.60×`, `0.70%` Rel-L2)**.
-- **Concurrent Mixed-Modality Serving (`Exp 3`, Qwen2.5-Omni-7B)**: `ZipOmni + ZipPower` eliminates firmware power-cap throttling (**`SW_Power_Cap: 64.3% -> 0.0%`**), holds full **`2730 MHz` boost (`+121.1 MHz`)**, cuts P99 decode ITL **`13.2×`** (`408.1 -> 30.9 ms`), and reduces energy per request **`35.8%`** (`164.5 -> 105.6 J/req`).
-- **Frequency-Balanced Asymmetric PP (`Exp P3`)**: Automatically adapts to inter-GPU silicon binning skew (`+58.5 MHz`) and fixed stage overhead, cutting pipeline bubbles `22.5% -> 12.0%` and boosting equal 2-GPU throughput **`+13.0%`**.
+| Model | Workload / GPUs | Equal-GPU BF16 Baseline | **ZipOmni (`balanced` / `ultrafid`)** | Speedup | Peak VRAM (GiB) | Power / Cap / Energy | Verified Fidelity vs. BF16 |
+|---|---|---|---|---:|---:|---|---|
+| **Qwen2.5-Omni-3B** | 1G Thinker Decode (`ZipDecodeGraph`) | `24.73 ms` eager / `12.44 ms` Graph (`80.4 tok/s`) | **`10.04 ms` (`99.6 tok/s`, P99 `10.28 ms`)** | **`2.46×`** vs eager (`1.24×` vs Graph) | `12.00 → 9.17` (**`-23.6%`**) | `124 W` / `0%` / `915 J` (`-11.9%`) | Top-1 **`95.83%`** (`97.2%` Exp4), KL **`0.0026`**, MCD **`5.42 dB`** (`MelCos 0.989`) |
+| | 2G GIL-Free `MultiProcessStagePP` | `E2E 7.44 s`, `TTFA 2.07 s`, `TPOT 32.9 ms` | **`E2E 7.17 s`, `TTFA 1.88 s`, `TPOT 23.7 ms`** | **`1.39×` TPOT** (`1.10×` TTFA) | `9.40 → 6.89/G` (**`-26.7%`**) | `205 W` / `1,479 J` (`-5.4%`) | Identical codec stream (`ZipAct` wire) |
+| **Qwen2.5-Omni-7B** | 1G Thinker Decode (`ZipDecodeGraph`) | `19.60 ms` eager / `19.83 ms` Graph (`vLLM BF16: 15.81 ms`) | **`14.05 ms` (`71.2 tok/s`, P99 `14.17 ms`)** | **`1.40×`** vs BF16 (**`1.13×`** vs vLLM) | `21.77 → 14.66` (**`-32.7%`**) | `154 W` / `0%` / `1,155 J` (`-15.6%`) | Top-1 **`97.92%`** (`99.3%` Exp4), KL **`0.0012`**, MCD **`3.06 dB`** (`MelCos 0.992`) |
+| | 2G GIL-Free `MultiProcessStagePP` | `E2E 7.35 s`, `TTFA 2.07 s`, `TPOT 29.2 ms` | **`E2E 6.83 s`, `TTFA 1.60 s`, `TPOT 19.3 ms`** | **`1.52×` TPOT** (**`1.29×` TTFA**) | `17.27 → 11.32/G` (**`-34.5%`**) | `253 W` / `1,732 J` (`-8.1%`) | `ultrafid`: BF16 Talker + `ZipLinear` Thinker (`KL 0.0012`) |
+| **Qwen3-Omni-30B-A3B** (128E MoE) | 2G Layer-Split Resident (48L, Text+Img+Aud→Aud) | **2G BF16 OOM** (`65.7 GiB > 47`) · 2G Offload `TPOT 1,065 ms` | **Fits 2G!** Text/Img **`TPOT 53.7–54.3 ms`** (`18.5 tok/s`, 3-prompt avg `65.0 ms`) | **`16.4–19.7×`** vs 2G Offload (**`1.93–2.3×`** vs loop MoE) | `>65.7 → 18.88/G` (`36.44` sum) | `137 W` / **`0%` Cap** / `1,983 J` | **100% fluent** Text+Img+Aud; Exp4 Top-1 **`97.92%`**, KL **`0.0056`** |
+| **MiniCPM-o 2.6** (Qwen2.5-7B) | 1G Prefill (`4×1024`) + `ZipDecodeGraph` | PF `9,871 tok/s` (`63.2%` Cap) · Dec `17.27 ms` (`17.41 ms` Graph) | **PF `15,572 tok/s`** · **Dec `11.02 ms` (`90.7 tok/s`)** | **`1.58×` PF** · **`1.58×` Dec** | `17.09 → 11.28` (**`-34.0%`**) | `315 W` / **`0%` Cap** / `618 J` (**`-34.9%`**) | `lossless`: **`100.0%` Top-1, KL `0.0000`** (`13.78G`) · `balanced`: Top-1 **`96.53%`**, KL **`0.0035`** |
+| **MiniCPM-o 4.5** (Qwen3-8B) | 1G Prefill (`4×1024`) + `ZipDecodeGraph` | PF `8,488 tok/s` (`45.1%` Cap) · Dec `29.13 ms` (`20.10 ms` Graph) | **PF `13,078 tok/s`** · **Dec `13.07 ms` (`76.5 tok/s`)** | **`1.54×` PF** · **`2.23×` Dec** (`1.54×` vs Graph) | `18.34 → 11.97` (**`-34.7%`**) | `262 W` / **`0%` Cap** / `737 J` (**`-33.4%`**) | `lossless`: **`100.0%` Top-1, KL `0.0000`** (`14.65G`) · `balanced`: Top-1 **`98.61%`**, KL **`0.0055`** |
+| **Qwen3.5-9B** (24L GDN + 8L Attn) | 1G Prefill (`4×1024`) + `ZipDecodeGraph` | PF `6,095 tok/s` (`44.7%` Cap) · Dec `38.26 ms` (`20.77 ms` Graph) | **PF `8,142 tok/s`** · **Dec `13.69 ms` (`73.1 tok/s`)** | **`1.34×` PF** · **`2.79×` Dec** (`1.52×` vs Graph) | `19.75 → 13.42` (**`-32.1%`**) | `255 W` / **`0%` Cap** / `1,017 J` (**`-28.4%`**) | `lossless`: **`100.0%` Top-1, KL `0.0000`** (`16.02G`) · `balanced`: Top-1 **`98.61%`**, KL **`0.0016`** |
+
+### 2. Video & Joint Audio–Video DiT Models (3 Models — Regular 20-NFE & 4/8-Step Distilled)
+
+| Model (Resolution / Frames) | Regime & GPUs | Native BF16 / External Baseline | **ZipOmni Configuration** | Steady E2E | Speedup | Peak VRAM (GiB) | Quality vs. Same-Source BF16 (`PSNR / SSIM / LPIPS or MAD`) |
+|---|---|---|---|---:|---:|---:|---|
+| **Wan2.1-T2V-1.3B** (`480×832`, 81f) | 20-NFE · 1G | BF16 `106.67 s` (`Sage1`: `85.29 s`, `Cache-DiT`: `58.32 s`) | `balanced` (0-Skip) / **`balanced + Goldilocks`** | `66.85 s` / **`37.90 s`** | **`1.60×`** / **`2.81×`** | `18.54` | `21.94 dB / 0.810 / 0.127` · Cache: `21.22 dB / 0.766 / 0.182` (`lossless`: `28.77 dB / 0.920`) |
+| | 20-NFE · 2G | 2G BF16 CFG-PP `57.04 s` | `balanced` (0-Skip) / **`balanced + Goldilocks`** | `33.85 s` / **`19.34 s`** | **`1.69×`** / **`2.95×`** (`5.52×` vs 1G) | `15.0 / 6.6` | `21.94 dB / 0.810 / 0.127` · Cache: `21.22 dB / 0.766` |
+| | 4-Step CausVid · 1G / 2G | 1G BF16 4-step `24.93 s` | **`2G fp16+V3` (High-Fid)** / **`2G balanced`** (0-Skip) | `11.17 s` / **`10.51 s`** | **`2.23×`** / **`2.37×`** (`10.1×` vs 20-NFE) | `7.1 / 13.6` | `fp16+V3`: **`24.49 dB / 0.922 / 0.044`** · `bal`: `19.13 dB / 0.765` |
+| **Wan2.2-TI2V-5B** (`704×1280`, 121f) | 20-NFE · 1G | BF16 `90.60 s` (`Sage1`: `86.27 s`) | `balanced` (0-Skip) / **`balanced + Goldilocks`** | `71.42 s` / **`51.06 s`** | **`1.27×`** / **`1.77×`** | `20.4 → 13.78` (**`-32.6%`**) | `24.23 dB / 0.905 / 0.114` · Cache: `22.55 dB / 0.871` (`lossless`: `27.06 dB / 0.925`) |
+| | 20-NFE · 2G | 2G BF16 CFG-PP `51.55 s` | `balanced` (0-Skip) / **`balanced + Goldilocks`** | `39.85 s` / **`29.55 s`** | **`1.29×`** / **`1.74×`** (`3.07×` vs 1G) | `13.8 / 9.7` | `24.23 dB / 0.905 / 0.114` · Cache: `22.55 dB / 0.871` |
+| | 4-Step Turbo · 1G / 2G | 1G BF16 4-step `38.63 s` | **`2G fp16+V3`** / **`2G bal (non-tiled Halo-4 VAE)`** | `23.95 s` / **`20.69 s`** | **`1.61×`** / **`1.87×`** (`4.38×` vs 20-NFE) | `18.8 / 13.4` | `fp16+V3`: **`34.13 dB / 0.977 / 0.022`** · `bal`: **`27.75 dB / 0.912 / 0.079`** |
+| **MiniMax-H3 FL2VA** (`1344×768`, 107f, 4.46s stereo) | 20-NFE · 2G | 1G BF16 `370.4 s` · 2G BF16 SHM `198.2 s` (`Sage1`: `296 s`) | **Dense Hybrid (0-Skip)** / **Goldilocks SCM-8** | `86.67 s` / **`56.02 s`** | **`2.29×`** / **`3.54×`** vs 2G (`6.61×` vs 1G) | `23.8 / 23.8` | Dense: `22.51 dB / 0.727 / MAD 0.0023` · SCM-8: `22.34 dB / 0.722 / MAD 0.0096` |
+| | 4-Step `v1.3` · 2G | 2G BF16 4-step `v1.3` `49.41 s` | **`ZipMP v4` Balanced (`TE-INT8`, Fused LoRA, `Raw-C16F`)** | **`22.99 s`** | **`2.15×`** (`16.1×` vs 1G 20-NFE) | `23.9 / 23.9` | **`19.84 dB / 0.703 / MAD 0.0107`** (0-Skip) |
+| | 4-Step `Turbo-SLA` · 1G / 2G | 2G BF16+SLA85% `33.30 s` (1G BF16 `131 s`) | **`1G Full`** / **`2G Full TE-INT8`** / **`2G TE-INT4`** | `30.44 s` / **`18.80 s`** / **`18.05 s`** | **`1.77–1.84×`** vs 2G SLA (**`19.7–20.5×`** vs 1G 20-NFE) | `23.7 / 23.7` | `TE-INT8`: **`20.52 dB / 0.682 / MAD 0.0405`** (visual + 4× heatmap audited) |
+
+### 3. Unified Omni→DiT Multi-Stage Demo (`results/unified/phase4/phase4_unified_omni_to_dit_demo.json`)
+
+End-to-end **Image → `Qwen2.5-Omni-7B` Thinker (`9.29 s`) → UMT5 Text Encoder (`0.50 s`) → `Wan2.1-T2V-1.3B` 4-step DiT (`5.94 s`) → `Halo-4` Parallel VAE (`4.75 s`)** sharing physical VRAM via live CUDA Driver `StageVMMManager` (`3.0 GiB` physical slabs backing `7.0 GiB` VA = `2.33×` oversubscription, **0 OOM, 0 VA pointer churn**) completes in **`30.50 s`** total wall-clock (`16.86 / 12.13 GiB` peak VRAM, `8,830 J`) on `2× RTX 4090`.
 
 ---
 
 ## Repository Structure
 
 ```text
-zipomni/
-├── csrc/                 # Self-contained CUDA/PTX/C++ kernels (per-device SM80-SM120 JIT)
+ZipOmni/
+├── csrc/                      # Self-contained SM80-SM120 CUDA/PTX/C++ kernels (per-device JIT)
 ├── zipomni/
-│   ├── config.py         # PrecisionPolicy, PPConfig, PowerConfig, OffloadConfig, ZipOmniConfig
-│   ├── kernels/          # bridge, zip_codec (ZipFloat/ZipAct), zip_linear, zip_moe, zip_attn
-│   ├── runtime/          # connector, stage_graph, pp_engine, offload, server
-│   ├── power/            # telemetry (NVML), roofline, governor (ZipPower), workloads
-│   └── adapters/         # qwen_omni, mp_stage_pp, dit_video (Wan2.1/Wan2.2), minicpm_omni
-├── baselines/            # Stock HF-BF16, Disagg-BF16, and 6-rung ablation mode factory
-├── benchmarks/           # Exp 1-5, bench_new_models_2026.py, Exp P1-P4, Wan2.1/Wan2.2
-├── tests/                # Kernel/runtime parity (8/8), ZipPower (21/21), adapter tests
-├── scripts/              # generate_paper_numbers.py, audit_repo.py, modelscope & inventory
-├── figures/              # TikZ architecture (fig1.pdf) + make_figures.py (fig2..fig8.pdf)
-├── results/              # Verified JSON/CSV provenance archives (zero fabrication)
-├── docs/ARCHITECTURE.md  # Detailed component & systems architecture guide
-├── paper/                # arXiv preprint LaTeX sources, main.pdf, and zipomni_arxiv.tar.gz
-└── Makefile              # Reproducible test, benchmark, figure, paper, and audit targets
+│   ├── config.py              # PrecisionPolicy, ZIPOMNI_PROFILES {lossless,ultrafid,balanced,turbo}
+│   ├── kernels/               # tc_dispatcher, zip_linear, zip_moe, zip_attn, zipscale_fp8, zip_codec
+│   ├── runtime/               # decode_graph (ZipDecodeGraph), vmm_bridge, green_ctx_bridge,
+│   │                          # stage_graph, pp_engine, connector, offload, server
+│   ├── power/                 # 40 Hz NVML telemetry, power-aware roofline, ZipPowerGovernor
+│   ├── adapters/              # qwen_omni (LayerSplit + streaming), mp_stage_pp (GIL-free), dit_video
+│   ├── generation/            # dit_runner (Wan2.1/Wan2.2 unified multi-precision DiT + Halo-4 VAE)
+│   ├── profiling/             # 6-plane resource profiler, PSNR/SSIM/LPIPS, Kubichek DTW-MCD, SASS audit
+│   └── backends/minimax_h3/   # Integrated MiniMax-H3 ZipMP v4 CUDA/C++ kernels, plugin, and report
+├── benchmarks/                # bench_omni_suite.py, bench_dit_full.py, bench_unified_omni_to_dit.py, Exp 1-5
+├── tests/                     # test_tc_dispatcher.py, kernel/runtime parity, ZipPower unit tests
+├── results/                   # Auditable JSON provenance archives across all 9 models
+├── figures/                   # Architecture plots & MiniMax-H3 visual strips + 4x residual heatmaps
+├── docs/                      # ARCHITECTURE.md, BENCHMARKS.md, HARDWARE_AND_SETUP.md
+└── paper/                     # arXiv preprint LaTeX sources and compiled PDF
 ```
 
 ---
 
-## Quickstart & Reproducibility
+## Quickstart
 
 ```bash
-# 1. Verify all CUDA/Triton kernels, runtime PP/Connector/Offloader, and ZipPower tests
+# 1. Verify unified multi-precision TC dispatcher, SASS STACK:0 LOCAL:0 audit, runtime & ZipPower tests
+pytest -v tests/test_tc_dispatcher.py
 make test
 make test-power
 
-# 2. Re-run core equal-GPU experiments (wrapped with flock /tmp/zipomni_gpu.lock)
-flock /tmp/zipomni_gpu.lock /data/koi/h3/venv/bin/python benchmarks/bench_new_models_2026.py --target all
-make bench-power
-make bench-wan
+# 2. Run the full 6-model Omni & Multimodal benchmark suite (serial exclusive GPU lock)
+flock /tmp/zipomni_gpu.lock python benchmarks/bench_omni_suite.py
 
-# 3. Regenerate LaTeX macros, vector figures, arXiv PDF, and run strict repo audit
-make numbers
-make figures
-make paper
-make audit
+# 3. Run the Video DiT benchmark suite (Wan2.1 & Wan2.2, 20-NFE & 4-step, 1G & 2G)
+flock /tmp/zipomni_gpu.lock python benchmarks/bench_dit_full.py
+
+# 4. Run the Unified Omni -> DiT multi-stage demo with live UnifiedVMMPool
+flock /tmp/zipomni_gpu.lock python benchmarks/bench_unified_omni_to_dit.py
+```
+
+### Python API Example (`ZipDecodeGraph` + Sensitivity-Aware Auto-Routing)
+
+```python
+import torch
+from zipomni.kernels.tc_dispatcher import dispatch_module
+from zipomni.runtime.decode_graph import ZipDecodeGraph
+
+# 1. Zero-calibration online compression (e.g., lossless | ultrafid | balanced | turbo)
+report = dispatch_module(model.llm.model, "balanced", modality="thinker", stage_name="THINKER", target_device="cuda:0")
+
+# 2. Static-KV CUDA Graph decode (eliminates eager Python overhead, bit-exact greedy tokens)
+runner = ZipDecodeGraph(model.llm, max_cache_len=2048, device="cuda:0")
+res = runner.generate_greedy({"input_ids": input_ids}, max_new_tokens=64)
+print(f"TPOT: {res.tpot_ms_mean:.2f} ms ({res.decode_tok_per_s:.1f} tok/s)")
 ```
 
 ## License

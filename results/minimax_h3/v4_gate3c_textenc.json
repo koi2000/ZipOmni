@@ -1,0 +1,39 @@
+{
+  "prompt_len": 26,
+  "num_layers": 50,
+  "cases": [
+    {
+      "mode": "bf16",
+      "h2d_gb": 48.76,
+      "wall_s": 2.504,
+      "eff_pcie_gb_s": 19.47,
+      "speedup": 1.0,
+      "cos_sim": 1.0,
+      "rel_l2_pct": 0.0,
+      "max_abs": 0.0,
+      "pass_gate3c": true
+    },
+    {
+      "mode": "int8",
+      "h2d_gb": 24.39,
+      "wall_s": 0.966,
+      "eff_pcie_gb_s": 25.24,
+      "speedup": 2.591,
+      "cos_sim": 1.0000563,
+      "rel_l2_pct": 0.6526,
+      "max_abs": 64.0,
+      "pass_gate3c": true
+    },
+    {
+      "mode": "int4",
+      "h2d_gb": 12.57,
+      "wall_s": 0.505,
+      "eff_pcie_gb_s": 24.89,
+      "speedup": 4.958,
+      "cos_sim": 0.9999065,
+      "rel_l2_pct": 2.4505,
+      "max_abs": 256.0,
+      "pass_gate3c": true
+    }
+  ]
+}

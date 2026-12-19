@@ -6,6 +6,8 @@ build/
 .pytest_cache/
 results/**/frames/*.npz
 results/**/frames/*.mp4
+results/**/refs/*.npz
+*.npz
 results/fidelity_refs/*.pt
 results/**/traces/*.csv
 paper/main.synctex.gz

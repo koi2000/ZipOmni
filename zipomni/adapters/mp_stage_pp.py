@@ -93,7 +93,7 @@ def _thinker_proc(
     if mode not in ("bf16", "hf_bf16", "disagg_bf16"):
         zcfg = ZipOmniConfig.preset(mode)
         with torch.cuda.device(dev):
-            zip_report = ad.apply_precision(zcfg.precision, stages=("thinker", "audio_encoder", "vision_encoder"))
+            zip_report = ad.apply_precision(zcfg, stages=("thinker", "audio_encoder", "vision_encoder"))
     ad.model.thinker.to(dev)
     torch.cuda.empty_cache()
 
@@ -272,11 +272,13 @@ def _talker_proc(
 
     zip_report = {}
     if mode not in ("bf16", "hf_bf16", "disagg_bf16"):
-        from zipomni.kernels import zip_linear
+        from zipomni.kernels.tc_dispatcher import dispatch_module
 
         zcfg = ZipOmniConfig.preset(mode)
-        with torch.cuda.device(dev):
-            zip_report = zip_linear.zipify_module(talker, zcfg.precision, target_device=dev)
+        tk_pol = zcfg.precision_for("TALKER")
+        if tk_pol.linear_mode != "bf16":
+            with torch.cuda.device(dev):
+                zip_report = dispatch_module(talker, tk_pol, modality="talker", target_device=dev)
     talker.to(dev)
     vocoder.to(dev).float()
     torch.cuda.empty_cache()

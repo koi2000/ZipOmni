@@ -283,6 +283,11 @@ class ZipLinear(nn.Module):
         self._cached_real_arena = None
         self._cached_pr_arena = None
 
+    @property
+    def weight(self):
+        # Compatibility shim for HF layers checking `isinstance(linear.weight, torch.Tensor)`
+        return None
+
     def _bind_fast_kernels(self, dev: torch.device) -> None:
         if dev.type != "cuda":
             self._cached_dev_idx = -1

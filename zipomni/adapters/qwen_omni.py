@@ -179,26 +179,41 @@ class LayerSplit:
     def place(self):
         for layer, dev in zip(self.layers, self.layer_device):
             layer.to(dev)
-        self._kw_cache: dict[tuple[int, int, str], torch.Tensor] = {}
+        # Per-forward-pass cache mapping (id(src), version, dev_str) -> (src_ref, dst_tensor).
+        # Cleared at every cross-GPU boundary and after the final layer so Python id() reuse
+        # across autoregressive decode steps can NEVER return stale RoPE/cache_position tensors!
+        self._kw_cache: dict[tuple[int, int, str], tuple[torch.Tensor, torch.Tensor]] = {}
         first_dev = self.devices[0]
-        for layer, dev in zip(self.layers, self.layer_device):
+        for idx, (layer, dev) in enumerate(zip(self.layers, self.layer_device)):
             if dev != first_dev:
-                self.handles.append(layer.register_forward_pre_hook(self._make_hook(dev), with_kwargs=True))
+                is_boundary = (idx > 0 and self.layer_device[idx - 1] != dev)
+                self.handles.append(
+                    layer.register_forward_pre_hook(self._make_hook(dev, clear_cache=is_boundary), with_kwargs=True)
+                )
+        if len(self.layers) > 0:
+            self.handles.append(self.layers[-1].register_forward_hook(self._clear_cache_hook))
         return self
+
+    def _clear_cache_hook(self, mod, inp, out):
+        self._kw_cache.clear()
+        return out
 
     def _move(self, x, dev):
         if torch.is_tensor(x):
             if x.device == dev:
                 return x
-            # Cache non-hidden broadcast tensors (position_embeddings, masks) across layers on the same GPU
+            # Cache non-hidden broadcast tensors (position_embeddings, masks, cache_position)
+            # across layers on the same GPU *within a single forward pass* (verified by live `is x`).
             key = (id(x), x._version, str(dev))
-            cached = self._kw_cache.get(key)
-            if cached is not None and cached.shape == x.shape and cached.dtype == x.dtype:
-                return cached
+            entry = self._kw_cache.get(key)
+            if entry is not None:
+                src_ref, cached = entry
+                if src_ref is x and cached.shape == x.shape and cached.dtype == x.dtype:
+                    return cached
             y = x.to(dev, non_blocking=True)
             if len(self._kw_cache) > 64:
                 self._kw_cache.clear()
-            self._kw_cache[key] = y
+            self._kw_cache[key] = (x, y)
             return y
         if isinstance(x, tuple):
             return tuple(self._move(v, dev) for v in x)
@@ -208,8 +223,10 @@ class LayerSplit:
             return {k: self._move(v, dev) for k, v in x.items()}
         return x
 
-    def _make_hook(self, dev):
+    def _make_hook(self, dev, clear_cache: bool = False):
         def hook(mod, args, kwargs):
+            if clear_cache:
+                self._kw_cache.clear()
             t = time.perf_counter()
             moved_h = False
             if args:
@@ -464,7 +481,33 @@ class QwenOmniAdapter:
         if policy in (None, "bf16"):
             self.precision = "bf16"
             return {"precision": "bf16"}
+        from zipomni.config import ZIPOMNI_PROFILES, ZipOmniConfig
         from zipomni.kernels import zip_linear  # noqa: owned by kernel-arch
+        from zipomni.kernels.tc_dispatcher import dispatch_module
+
+        use_unified = (
+            (isinstance(policy, str) and policy.strip().lower() in ZIPOMNI_PROFILES)
+            or isinstance(policy, ZipOmniConfig)
+            or (hasattr(policy, "linear_mode") and getattr(policy, "linear_mode") in ("zipscale_fp16", "zipscale_fp8", "zipmp_4pipe", "int4_2sfwht"))
+        )
+        unified_cfg = (
+            ZipOmniConfig.from_profile(policy) if (isinstance(policy, str) and policy.strip().lower() in ZIPOMNI_PROFILES)
+            else (policy if isinstance(policy, ZipOmniConfig) else None)
+        )
+        _stage_to_unified = {
+            "thinker": ("THINKER", "thinker"),
+            "talker": ("TALKER", "talker"),
+            "audio_encoder": ("ENCODER", "audio"),
+            "vision_encoder": ("ENCODER", "dit"),
+            "vocoder": ("VOCODER", "vocoder"),
+        }
+
+        def _apply_lin(mod, stage_key: str, dev: torch.device):
+            if use_unified:
+                st_name, modality = _stage_to_unified.get(stage_key, ("THINKER", "thinker"))
+                spol = unified_cfg.precision_for(st_name) if unified_cfg is not None else policy
+                return dispatch_module(mod, spol, modality=modality, target_device=dev)
+            return zip_linear.zipify_module(mod, policy, target_device=dev, **kw)
 
         d0 = torch.device("cuda:0")
         d1 = torch.device("cuda:1") if torch.cuda.device_count() > 1 else d0
@@ -493,13 +536,14 @@ class QwenOmniAdapter:
                 zip_moe_mod = None
                 if self.spec.is_moe:
                     from zipomni.kernels import zip_moe as zip_moe_mod  # noqa
+                moe_pol = unified_cfg.precision_for("THINKER") if unified_cfg is not None else policy
                 for layer, dev in zip(layers, l_devs):
                     with torch.cuda.device(dev):
-                        r = zip_linear.zipify_module(layer, policy, target_device=dev, **kw)
+                        r = _apply_lin(layer, "thinker", dev)
                         if isinstance(r, dict):
                             n_lin += int(r.get("replaced", r.get("num_replaced", 0)))
                         if zip_moe_mod is not None:
-                            rm = zip_moe_mod.zipify_moe(layer, policy, target_device=dev, **kw)
+                            rm = zip_moe_mod.zipify_moe(layer, moe_pol, target_device=dev, **kw)
                             if isinstance(rm, dict):
                                 n_moe += int(rm.get("replaced", rm.get("num_replaced", 0)))
                         layer.to(dev)
@@ -509,20 +553,23 @@ class QwenOmniAdapter:
             else:
                 dev = _stage_dev(s)
                 with torch.cuda.device(dev):
-                    r = zip_linear.zipify_module(mods[s], policy, target_device=dev, **kw)
+                    r = _apply_lin(mods[s], s, dev)
                     report[s] = r if isinstance(r, (dict, list, str, int, float)) else str(r)
                     if self.spec.is_moe and s in ("thinker", "talker"):
                         try:
                             from zipomni.kernels import zip_moe  # noqa
-                            rm = zip_moe.zipify_moe(mods[s], policy, target_device=dev, **kw)
+                            st_name = _stage_to_unified.get(s, ("THINKER", "thinker"))[0]
+                            moe_pol = unified_cfg.precision_for(st_name) if unified_cfg is not None else policy
+                            rm = zip_moe.zipify_moe(mods[s], moe_pol, target_device=dev, **kw)
                             report[f"{s}_moe"] = rm if isinstance(rm, (dict, list, str, int, float)) else str(rm)
                         except Exception as e:
                             report[f"{s}_moe_error"] = repr(e)
                     mods[s].to(dev)
 
         # Optionally enable ZipAttention runtime hook for D=128 prefill when policy requests it
-        attn_mode = getattr(policy, "attn_mode", "auto") if not isinstance(policy, str) else "auto"
-        min_seq = getattr(policy, "attn_min_seq", 256) if not isinstance(policy, str) else 256
+        th_pol = unified_cfg.precision_for("THINKER") if unified_cfg is not None else policy
+        attn_mode = getattr(th_pol, "attn_mode", "auto") if not isinstance(th_pol, str) else "auto"
+        min_seq = getattr(th_pol, "attn_min_seq", 256) if not isinstance(th_pol, str) else 256
         if attn_mode not in ("sdpa", "none"):
             ok_attn = _register_and_enable_zip_attention(self.model, min_seq=min_seq)
             report["zip_attention_enabled"] = ok_attn
@@ -728,8 +775,9 @@ class QwenOmniAdapter:
     def generate_streaming(self, inputs: dict, max_new_tokens: int = 128, talker_max_new_tokens: int = 1024,
                            greedy: bool = True, seed: int = 0, speaker: str | None = None,
                            vocoder_chunk: int | None = 50, vocoder_left_context: int = 25,
-                           vocoder_first_chunk: int | None = None) -> OmniOutput:
-        """Overlapped Thinker(GPU0) || Talker(GPU1) || chunked vocoder streaming (B=1)."""
+                           vocoder_first_chunk: int | None = None, green_ctx: Any = None) -> OmniOutput:
+        """Overlapped Thinker(GPU0) || Talker(GPU1 or GreenCtx stream) || chunked vocoder streaming (B=1)."""
+        from contextlib import nullcontext
         assert self.enable_talker, "streaming requires the talker"
         assert inputs["input_ids"].shape[0] == 1, "streaming path serves one request per pipeline"
         torch.manual_seed(seed)
@@ -746,9 +794,13 @@ class QwenOmniAdapter:
         err: list = []
         pr.reset()
 
+        use_gc = (green_ctx is not None) and (self.placement == "single")
+        thinker_stream_cm = (lambda: torch.cuda.stream(green_ctx.heavy_stream)) if use_gc else nullcontext
+        talker_stream_cm = (lambda: torch.cuda.stream(green_ctx.light_stream)) if use_gc else nullcontext
+
         def thinker_worker():
             try:
-                with torch.cuda.device(self.thinker_device):
+                with torch.cuda.device(self.thinker_device), thinker_stream_cm():
                     res = self.thinker.generate(**thinker_kwargs)
                 st.thinker_result = res
             except Exception as e:  # propagate to main thread
@@ -762,10 +814,11 @@ class QwenOmniAdapter:
         tthread.start()
         vstream = _VocoderStreamer(self, st, pr, vocoder_chunk, vocoder_left_context, vocoder_first_chunk)
         try:
-            if self.spec.name == "qwen2_5_omni":
-                codes = self._stream_talker_q25(inputs, st, speaker, talker_max_new_tokens, greedy, vstream)
-            else:
-                codes = self._stream_talker_q3(inputs, st, speaker, talker_max_new_tokens, greedy, vstream)
+            with talker_stream_cm():
+                if self.spec.name == "qwen2_5_omni":
+                    codes = self._stream_talker_q25(inputs, st, speaker, talker_max_new_tokens, greedy, vstream)
+                else:
+                    codes = self._stream_talker_q3(inputs, st, speaker, talker_max_new_tokens, greedy, vstream)
             tthread.join()
             if err:
                 raise err[0]

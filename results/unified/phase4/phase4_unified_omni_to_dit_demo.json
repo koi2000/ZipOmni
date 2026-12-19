@@ -1,0 +1,165 @@
+{
+  "timestamp": "2026-12-18T09:40:55+0800",
+  "num_gpus": 2,
+  "thinker_generated_prompt": "A gray cat tiptoes stealthily across a wooden floor, its eyes wide with curiosity, as it approaches a sleeping cat under a green blanket. The sleeping cat, unaware of the intruder, rests peacefully with a golden trumpet lying beside",
+  "video_shape": [
+    81,
+    480,
+    832,
+    3
+  ],
+  "video_stats": {
+    "mean_u8": 100.4,
+    "std_u8": 74.9,
+    "min_u8": 0,
+    "max_u8": 255
+  },
+  "vmm_summary": {
+    "device": "cuda:0",
+    "slab_mib": 2,
+    "physical_pool_gib": 3.0,
+    "total_virtual_reserved_gib": 7.0,
+    "oversubscription_ratio": 2.33,
+    "peak_physical_used_gib": 2.5,
+    "num_remap_events": 6,
+    "total_remap_ms": 389.422,
+    "regions": {
+      "THINKER_STAGE": {
+        "va_base_hex": "0x402000000",
+        "max_mib": 2560,
+        "mapped_mib": 0
+      },
+      "DIT_STAGE": {
+        "va_base_hex": "0x4a2000000",
+        "max_mib": 2560,
+        "mapped_mib": 0
+      },
+      "VAE_STAGE": {
+        "va_base_hex": "0x542000000",
+        "max_mib": 2048,
+        "mapped_mib": 0
+      }
+    }
+  },
+  "profile": {
+    "total_wall_s": 30.4968,
+    "peak_vram_gib": [
+      16.859,
+      12.126
+    ],
+    "telemetry": {
+      "total_energy_j": 8830.15,
+      "mean_power_w": 308.0,
+      "peak_power_w": 802.9,
+      "mean_sm_clock_mhz": 2611.9,
+      "busy_mean_sm_clock_mhz": 2715.4,
+      "sw_power_cap_pct": 8.47
+    },
+    "stages": [
+      {
+        "name": "STAGE1_OMNI_THINKER",
+        "wall_s": 9.2858,
+        "peak_vram_gib": [
+          16.859,
+          0.0
+        ],
+        "telemetry": {
+          "energy_j": 1229.04,
+          "mean_power_w": 133.7,
+          "peak_power_w": 265.8,
+          "busy_sm_mhz": 2745.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "bottleneck": {
+          "primary": "mixed_or_memory_latency",
+          "achieved_tflops": 0.0,
+          "tc_util_pct": 0.0,
+          "achieved_hbm_gbs": 0.0,
+          "hbm_util_pct": 0.0,
+          "achieved_pcie_gbs": 0.0,
+          "pcie_util_pct": 0.0,
+          "sw_power_cap_pct": 0.0,
+          "mean_sm_mhz": 2745.0
+        }
+      },
+      {
+        "name": "STAGE2_TEXT_ENCODER",
+        "wall_s": 0.4997,
+        "peak_vram_gib": [
+          16.859,
+          7.721
+        ],
+        "telemetry": {
+          "energy_j": 70.72,
+          "mean_power_w": 148.9,
+          "peak_power_w": 149.5,
+          "busy_sm_mhz": 2767.5,
+          "sw_power_cap_pct": 0.0
+        },
+        "bottleneck": {
+          "primary": "mixed_or_memory_latency",
+          "achieved_tflops": 0.0,
+          "tc_util_pct": 0.0,
+          "achieved_hbm_gbs": 0.0,
+          "hbm_util_pct": 0.0,
+          "achieved_pcie_gbs": 0.0,
+          "pcie_util_pct": 0.0,
+          "sw_power_cap_pct": 0.0,
+          "mean_sm_mhz": 2767.5
+        }
+      },
+      {
+        "name": "STAGE3_DIT_4STEP",
+        "wall_s": 5.9436,
+        "peak_vram_gib": [
+          16.859,
+          7.721
+        ],
+        "telemetry": {
+          "energy_j": 2693.15,
+          "mean_power_w": 453.7,
+          "peak_power_w": 496.5,
+          "busy_sm_mhz": 2636.2,
+          "sw_power_cap_pct": 37.8
+        },
+        "bottleneck": {
+          "primary": "mixed_or_memory_latency",
+          "achieved_tflops": 0.0,
+          "tc_util_pct": 0.0,
+          "achieved_hbm_gbs": 0.0,
+          "hbm_util_pct": 0.0,
+          "achieved_pcie_gbs": 0.0,
+          "pcie_util_pct": 0.0,
+          "sw_power_cap_pct": 37.8,
+          "mean_sm_mhz": 2636.2
+        }
+      },
+      {
+        "name": "STAGE4_HALO4_VAE",
+        "wall_s": 5.1549,
+        "peak_vram_gib": [
+          16.859,
+          12.126
+        ],
+        "telemetry": {
+          "energy_j": 3368.05,
+          "mean_power_w": 657.0,
+          "peak_power_w": 795.1,
+          "busy_sm_mhz": 2732.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "bottleneck": {
+          "primary": "mixed_or_memory_latency",
+          "achieved_tflops": 0.0,
+          "tc_util_pct": 0.0,
+          "achieved_hbm_gbs": 0.0,
+          "hbm_util_pct": 0.0,
+          "achieved_pcie_gbs": 0.0,
+          "pcie_util_pct": 0.0,
+          "sw_power_cap_pct": 0.0,
+          "mean_sm_mhz": 2732.0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "sass_audit": {
+    "so": "/data2/koi/zipmp_v4_jit/attn_v4pp_clean/zipmp_v3_attn.so",
+    "num_kernels": 53,
+    "max_reg": 255,
+    "spill_kernels": [],
+    "pass_zero_spill": true
+  },
+  "mean_full_shm_ms": 36.51,
+  "mean_v4_sparse_shm_ms": 16.619,
+  "mean_saved_ms": 19.891,
+  "mean_byte_reduction_pct": 28.92,
+  "max_rel_l2": 0.000286,
+  "layers": [
+    {
+      "layer": "layer_00.pt",
+      "full_shm_ms": 36.37,
+      "v4_sparse_shm_ms": 17.044,
+      "saved_ms": 19.326,
+      "speedup": 2.134,
+      "send_tiles": 4536,
+      "recv_tiles": 5328,
+      "total_tiles": 7168,
+      "send_mb": 153.28,
+      "full_mb": 242.22,
+      "byte_reduction_pct": 36.72,
+      "rel_l2": 0.0001006,
+      "max_abs": 0.03125
+    },
+    {
+      "layer": "layer_12.pt",
+      "full_shm_ms": 36.789,
+      "v4_sparse_shm_ms": 20.1,
+      "saved_ms": 16.688,
+      "speedup": 1.83,
+      "send_tiles": 5434,
+      "recv_tiles": 5990,
+      "total_tiles": 7168,
+      "send_mb": 183.63,
+      "full_mb": 242.22,
+      "byte_reduction_pct": 24.19,
+      "rel_l2": 8.35e-05,
+      "max_abs": 0.125
+    },
+    {
+      "layer": "layer_25.pt",
+      "full_shm_ms": 36.568,
+      "v4_sparse_shm_ms": 18.224,
+      "saved_ms": 18.344,
+      "speedup": 2.007,
+      "send_tiles": 5161,
+      "recv_tiles": 5322,
+      "total_tiles": 7168,
+      "send_mb": 174.4,
+      "full_mb": 242.22,
+      "byte_reduction_pct": 28.0,
+      "rel_l2": 9.32e-05,
+      "max_abs": 0.25
+    },
+    {
+      "layer": "layer_38.pt",
+      "full_shm_ms": 36.411,
+      "v4_sparse_shm_ms": 13.513,
+      "saved_ms": 22.898,
+      "speedup": 2.695,
+      "send_tiles": 5655,
+      "recv_tiles": 5156,
+      "total_tiles": 7168,
+      "send_mb": 191.09,
+      "full_mb": 242.22,
+      "byte_reduction_pct": 21.11,
+      "rel_l2": 0.000286,
+      "max_abs": 1.625
+    },
+    {
+      "layer": "layer_49.pt",
+      "full_shm_ms": 36.412,
+      "v4_sparse_shm_ms": 14.213,
+      "saved_ms": 22.2,
+      "speedup": 2.562,
+      "send_tiles": 4690,
+      "recv_tiles": 4778,
+      "total_tiles": 7168,
+      "send_mb": 158.48,
+      "full_mb": 242.22,
+      "byte_reduction_pct": 34.57,
+      "rel_l2": 8.85e-05,
+      "max_abs": 1.0
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "audio_vae_s": 0.0379,
+  "video_vae_exact_1g_s": 10.793,
+  "video_vae_candidates": [
+    {
+      "tag": "VaeFastPath_wb1",
+      "time_s": 17.867,
+      "speedup": 0.604,
+      "psnr_db": 87.84,
+      "max_diff": 0.02469,
+      "has_inf": false
+    },
+    {
+      "tag": "VaeFastPath_wb2",
+      "time_s": 9.972,
+      "speedup": 1.082,
+      "psnr_db": 87.86,
+      "max_diff": 0.02051,
+      "has_inf": false
+    },
+    {
+      "tag": "VaeFastPath_wb1_FP16red",
+      "time_s": 10.077,
+      "speedup": 1.071,
+      "psnr_db": 87.84,
+      "max_diff": 0.02469,
+      "has_inf": false
+    },
+    {
+      "tag": "VaeFastPath_wb2_FP16red",
+      "time_s": 10.075,
+      "speedup": 1.071,
+      "psnr_db": 87.86,
+      "max_diff": 0.02051,
+      "has_inf": false
+    },
+    {
+      "tag": "VaeFastPath_wb1_RawC16F",
+      "time_s": 9.509,
+      "speedup": 1.135,
+      "psnr_db": 72.15,
+      "max_diff": 0.10449,
+      "has_inf": false
+    },
+    {
+      "tag": "VaeFastPath_wb2_RawC16F",
+      "time_s": 9.52,
+      "speedup": 1.134,
+      "psnr_db": 72.15,
+      "max_diff": 0.10449,
+      "has_inf": false
+    }
+  ],
+  "op_linear_rows": [
+    {
+      "mult_tiles": 1,
+      "name": "transformer_blocks.0.attn.to_qkv",
+      "M": 1797,
+      "N": 6144,
+      "K": 2048,
+      "fp32acc_ms": 0.3208,
+      "c16f_ms": 0.2062,
+      "speedup": 1.555,
+      "err_c16f_pct": 0.2018
+    },
+    {
+      "mult_tiles": 1,
+      "name": "transformer_blocks.0.attn.to_out",
+      "M": 1797,
+      "N": 2048,
+      "K": 2048,
+      "fp32acc_ms": 0.1115,
+      "c16f_ms": 0.0678,
+      "speedup": 1.644,
+      "err_c16f_pct": 0.2019
+    },
+    {
+      "mult_tiles": 1,
+      "name": "transformer_blocks.0.ff.w1",
+      "M": 1797,
+      "N": 16384,
+      "K": 2048,
+      "fp32acc_ms": 0.8105,
+      "c16f_ms": 0.6299,
+      "speedup": 1.287,
+      "err_c16f_pct": 0.1981
+    },
+    {
+      "mult_tiles": 1,
+      "name": "transformer_blocks.0.ff.w2",
+      "M": 1797,
+      "N": 2048,
+      "K": 8192,
+      "fp32acc_ms": 0.4021,
+      "c16f_ms": 0.2494,
+      "speedup": 1.612,
+      "err_c16f_pct": 0.1788
+    },
+    {
+      "mult_tiles": 4,
+      "name": "transformer_blocks.0.attn.to_qkv",
+      "M": 7188,
+      "N": 6144,
+      "K": 2048,
+      "fp32acc_ms": 1.1619,
+      "c16f_ms": 0.8924,
+      "speedup": 1.302,
+      "err_c16f_pct": 0.2011
+    },
+    {
+      "mult_tiles": 4,
+      "name": "transformer_blocks.0.attn.to_out",
+      "M": 7188,
+      "N": 2048,
+      "K": 2048,
+      "fp32acc_ms": 0.4083,
+      "c16f_ms": 0.2659,
+      "speedup": 1.535,
+      "err_c16f_pct": 0.2026
+    },
+    {
+      "mult_tiles": 4,
+      "name": "transformer_blocks.0.ff.w1",
+      "M": 7188,
+      "N": 16384,
+      "K": 2048,
+      "fp32acc_ms": 2.9293,
+      "c16f_ms": 2.3739,
+      "speedup": 1.234,
+      "err_c16f_pct": 0.1981
+    },
+    {
+      "mult_tiles": 4,
+      "name": "transformer_blocks.0.ff.w2",
+      "M": 7188,
+      "N": 2048,
+      "K": 8192,
+      "fp32acc_ms": 1.5625,
+      "c16f_ms": 1.0008,
+      "speedup": 1.561,
+      "err_c16f_pct": 0.2134
+    },
+    {
+      "mult_tiles": 8,
+      "name": "transformer_blocks.0.attn.to_qkv",
+      "M": 14376,
+      "N": 6144,
+      "K": 2048,
+      "fp32acc_ms": 2.2988,
+      "c16f_ms": 1.7466,
+      "speedup": 1.316,
+      "err_c16f_pct": 0.2011
+    },
+    {
+      "mult_tiles": 8,
+      "name": "transformer_blocks.0.attn.to_out",
+      "M": 14376,
+      "N": 2048,
+      "K": 2048,
+      "fp32acc_ms": 0.8756,
+      "c16f_ms": 0.5977,
+      "speedup": 1.465,
+      "err_c16f_pct": 0.2026
+    },
+    {
+      "mult_tiles": 8,
+      "name": "transformer_blocks.0.ff.w1",
+      "M": 14376,
+      "N": 16384,
+      "K": 2048,
+      "fp32acc_ms": 5.8121,
+      "c16f_ms": 4.7221,
+      "speedup": 1.231,
+      "err_c16f_pct": 0.1981
+    },
+    {
+      "mult_tiles": 8,
+      "name": "transformer_blocks.0.ff.w2",
+      "M": 14376,
+      "N": 2048,
+      "K": 8192,
+      "fp32acc_ms": 3.0659,
+      "c16f_ms": 2.0414,
+      "speedup": 1.502,
+      "err_c16f_pct": 0.1788
+    }
+  ]
+}

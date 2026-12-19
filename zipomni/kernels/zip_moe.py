@@ -183,8 +183,14 @@ class ZipMoEExperts(nn.Module):
     def _forward_decode_ziptc(
         self, hidden_states: torch.Tensor, top_k_index: torch.Tensor, top_k_weights: torch.Tensor
     ) -> torch.Tensor:
-        """Ultra-low-latency active-expert W8A16 GEMV for decode (T <= decode_max_t)."""
+        """Zero-sync batched active-expert W8A16 GEMV for decode (T <= decode_max_t)."""
         self.decode_calls += 1
+        if hidden_states.is_cuda and self.bk in (64, 128) and (self.hidden_dim % self.bk == 0) and (self.intermediate_dim % self.bk == 0):
+            from zipomni.kernels.zip_moe_fast import moe_w8a16_decode_fast
+            return moe_w8a16_decode_fast(
+                hidden_states, top_k_index, top_k_weights,
+                self.gu_qw, self.gu_sw, self.dn_qw, self.dn_sw, bk=self.bk,
+            )
         T, H = hidden_states.shape
         I = self.intermediate_dim
         re = bridge.real_engine()

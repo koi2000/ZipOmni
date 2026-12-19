@@ -124,14 +124,31 @@ class MiniCPMOmniAdapter:
         if policy in (None, "bf16"):
             self.precision = "bf16"
             return {"precision": "bf16"}
+        from zipomni.config import ZIPOMNI_PROFILES, ZipOmniConfig
         from zipomni.kernels import zip_linear  # noqa
+        from zipomni.kernels.tc_dispatcher import dispatch_module
 
+        use_unified = (
+            (isinstance(policy, str) and policy.strip().lower() in ZIPOMNI_PROFILES)
+            or isinstance(policy, ZipOmniConfig)
+            or (hasattr(policy, "linear_mode") and getattr(policy, "linear_mode") in ("zipscale_fp16", "zipscale_fp8", "zipmp_4pipe", "int4_2sfwht"))
+        )
+        unified_cfg = (
+            ZipOmniConfig.from_profile(policy) if (isinstance(policy, str) and policy.strip().lower() in ZIPOMNI_PROFILES)
+            else (policy if isinstance(policy, ZipOmniConfig) else None)
+        )
         stages = stages or ("thinker", "vision_encoder", "audio_encoder")
         mods = self.stage_modules()
         report = {}
         for s in stages:
             if s in mods:
-                r = zip_linear.zipify_module(mods[s], policy, **kw)
+                if use_unified:
+                    st_name = "THINKER" if s == "thinker" else "ENCODER"
+                    mod_tag = "thinker" if s == "thinker" else ("audio" if s == "audio_encoder" else "dit")
+                    spol = unified_cfg.precision_for(st_name) if unified_cfg is not None else policy
+                    r = dispatch_module(mods[s], spol, modality=mod_tag)
+                else:
+                    r = zip_linear.zipify_module(mods[s], policy, **kw)
                 report[s] = r if isinstance(r, (dict, list, str, int, float)) else str(r)
         self.precision = str(policy)
         self.precision_report = report

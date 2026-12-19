@@ -1,0 +1,3722 @@
+{
+  "timestamp": "2026-12-18T07:54:00+0800",
+  "cache_compare": {
+    "winner": "goldilocks",
+    "runs": [
+      {
+        "label": "cache_goldilocks",
+        "model_key": "wan21",
+        "model_name": "Wan2.1-T2V-1.3B",
+        "is_distilled": false,
+        "num_gpus": 1,
+        "profile": "bf16",
+        "step_cache_method": "goldilocks",
+        "step_cache": {
+          "method": "goldilocks",
+          "thresh": 0.14,
+          "adaln_cache": true,
+          "computed_forwards": 20,
+          "skipped_forwards": 20,
+          "skip_ratio": 0.5
+        },
+        "te_mode": "bf16",
+        "cold_load_s": 3.298,
+        "steady_e2e_s": 61.302,
+        "stage_s": {
+          "TEXT_ENCODER": 7.2076,
+          "DIT_GEN": 45.1196,
+          "VAE_DECODE": 8.9717
+        },
+        "step_ms_median": 2242.96,
+        "step_ms_mean": 2255.96,
+        "peak_vram_gib": [
+          13.747
+        ],
+        "telemetry": {
+          "total_energy_j": 24061.63,
+          "mean_power_w": 393.0,
+          "peak_power_w": 456.3,
+          "mean_sm_clock_mhz": 2692.5,
+          "busy_mean_sm_clock_mhz": 2701.1,
+          "sw_power_cap_pct": 51.47
+        },
+        "quality_vs_ref": {
+          "pixel_identical": false,
+          "global_psnr_db": 23.81,
+          "mean_frame_psnr_db": 23.931,
+          "min_frame_psnr_db": 21.99,
+          "mean_ssim": 0.78434,
+          "min_ssim": 0.71719,
+          "lpips_alex": 0.16083,
+          "mae_u8": 9.0304,
+          "max_abs_diff_u8": 236
+        },
+        "dispatch_meta": {
+          "text_encoder": {
+            "mode": "bf16",
+            "resident": "cpu"
+          }
+        }
+      },
+      {
+        "label": "cache_magcache",
+        "model_key": "wan21",
+        "model_name": "Wan2.1-T2V-1.3B",
+        "is_distilled": false,
+        "num_gpus": 1,
+        "profile": "bf16",
+        "step_cache_method": "magcache",
+        "step_cache": {
+          "method": "magcache",
+          "thresh": 0.14,
+          "adaln_cache": true,
+          "computed_forwards": 20,
+          "skipped_forwards": 20,
+          "skip_ratio": 0.5
+        },
+        "te_mode": "bf16",
+        "cold_load_s": 3.03,
+        "steady_e2e_s": 61.3925,
+        "stage_s": {
+          "TEXT_ENCODER": 7.133,
+          "DIT_GEN": 45.2905,
+          "VAE_DECODE": 8.9659
+        },
+        "step_ms_median": 2247.44,
+        "step_ms_mean": 2264.51,
+        "peak_vram_gib": [
+          13.756
+        ],
+        "telemetry": {
+          "total_energy_j": 24378.41,
+          "mean_power_w": 397.3,
+          "peak_power_w": 459.6,
+          "mean_sm_clock_mhz": 2678.8,
+          "busy_mean_sm_clock_mhz": 2686.0,
+          "sw_power_cap_pct": 69.33
+        },
+        "quality_vs_ref": {
+          "pixel_identical": false,
+          "global_psnr_db": 23.757,
+          "mean_frame_psnr_db": 23.88,
+          "min_frame_psnr_db": 21.946,
+          "mean_ssim": 0.77571,
+          "min_ssim": 0.70539,
+          "lpips_alex": 0.1743,
+          "mae_u8": 9.1734,
+          "max_abs_diff_u8": 239
+        },
+        "dispatch_meta": {
+          "text_encoder": {
+            "mode": "bf16",
+            "resident": "cpu"
+          }
+        }
+      },
+      {
+        "label": "cache_taylorseer",
+        "model_key": "wan21",
+        "model_name": "Wan2.1-T2V-1.3B",
+        "is_distilled": false,
+        "num_gpus": 1,
+        "profile": "bf16",
+        "step_cache_method": "taylorseer",
+        "step_cache": {
+          "method": "taylorseer",
+          "thresh": 0.14,
+          "adaln_cache": true,
+          "computed_forwards": 20,
+          "skipped_forwards": 20,
+          "skip_ratio": 0.5
+        },
+        "te_mode": "bf16",
+        "cold_load_s": 2.873,
+        "steady_e2e_s": 61.0606,
+        "stage_s": {
+          "TEXT_ENCODER": 6.7332,
+          "DIT_GEN": 45.3359,
+          "VAE_DECODE": 8.9883
+        },
+        "step_ms_median": 2252.04,
+        "step_ms_mean": 2266.78,
+        "peak_vram_gib": [
+          13.756
+        ],
+        "telemetry": {
+          "total_energy_j": 24441.6,
+          "mean_power_w": 400.9,
+          "peak_power_w": 457.8,
+          "mean_sm_clock_mhz": 2678.0,
+          "busy_mean_sm_clock_mhz": 2685.9,
+          "sw_power_cap_pct": 65.67
+        },
+        "quality_vs_ref": {
+          "pixel_identical": false,
+          "global_psnr_db": 22.206,
+          "mean_frame_psnr_db": 22.287,
+          "min_frame_psnr_db": 21.092,
+          "mean_ssim": 0.76384,
+          "min_ssim": 0.6844,
+          "lpips_alex": 0.16129,
+          "mae_u8": 11.6559,
+          "max_abs_diff_u8": 244
+        },
+        "dispatch_meta": {
+          "text_encoder": {
+            "mode": "bf16",
+            "resident": "cpu"
+          }
+        }
+      },
+      {
+        "label": "cache_dit_dbcache",
+        "model_key": "wan21",
+        "num_gpus": 1,
+        "profile": "bf16_cache_dit_1.5.1",
+        "cold_load_s": 2.832,
+        "steady_e2e_s": 106.0788,
+        "stage_s": {
+          "TEXT_ENCODER": 6.4363,
+          "DIT_GEN": 90.6728,
+          "VAE_DECODE": 8.965
+        },
+        "step_ms_median": 4538.48,
+        "peak_vram_gib": [
+          13.756
+        ],
+        "telemetry": {
+          "total_energy_j": 44675.36,
+          "mean_power_w": 421.3,
+          "peak_power_w": 461.9,
+          "mean_sm_clock_mhz": 2667.5,
+          "busy_mean_sm_clock_mhz": 2670.1,
+          "sw_power_cap_pct": 68.91
+        },
+        "quality_vs_ref": {
+          "pixel_identical": true,
+          "global_psnr_db": 99.99,
+          "mean_frame_psnr_db": 99.99,
+          "min_frame_psnr_db": 99.99,
+          "mean_ssim": 1.0,
+          "min_ssim": 1.0,
+          "lpips_alex": 0.0,
+          "mae_u8": 0.0,
+          "max_abs_diff_u8": 0
+        }
+      },
+      {
+        "label": "cache_dit_ts1",
+        "error": "TaylorSeerCalibratorConfig.__init__() got an unexpected keyword argument 'cal_order'"
+      }
+    ]
+  },
+  "wan21_regular": [
+    {
+      "label": "1G_v2_lossless",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": false,
+      "num_gpus": 1,
+      "profile": "lossless",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 40,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 6.185,
+      "steady_e2e_s": 101.9798,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0432,
+        "DIT_GEN": 93.2421,
+        "VAE_DECODE": 8.6904
+      },
+      "step_ms_median": 4662.85,
+      "step_ms_mean": 4662.09,
+      "peak_vram_gib": [
+        19.494
+      ],
+      "telemetry": {
+        "total_energy_j": 44909.88,
+        "mean_power_w": 440.4,
+        "peak_power_w": 456.3,
+        "mean_sm_clock_mhz": 2694.1,
+        "busy_mean_sm_clock_mhz": 2694.1,
+        "sw_power_cap_pct": 52.49
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 28.769,
+        "mean_frame_psnr_db": 29.358,
+        "min_frame_psnr_db": 24.381,
+        "mean_ssim": 0.91983,
+        "min_ssim": 0.85869,
+        "lpips_alex": 0.04616,
+        "mae_u8": 4.0616,
+        "max_abs_diff_u8": 235
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "lossless",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 2784652800,
+          "compression_ratio": 0.9998,
+          "engine_counts": {
+            "zipscale_fp16": 300
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        }
+      }
+    },
+    {
+      "label": "1G_v2_ultrafid",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": false,
+      "num_gpus": 1,
+      "profile": "ultrafid",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 40,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 5.923,
+      "steady_e2e_s": 67.4777,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0458,
+        "DIT_GEN": 58.7429,
+        "VAE_DECODE": 8.686
+      },
+      "step_ms_median": 2937.02,
+      "step_ms_mean": 2937.13,
+      "peak_vram_gib": [
+        18.395
+      ],
+      "telemetry": {
+        "total_energy_j": 28899.7,
+        "mean_power_w": 428.3,
+        "peak_power_w": 446.8,
+        "mean_sm_clock_mhz": 2587.3,
+        "busy_mean_sm_clock_mhz": 2587.3,
+        "sw_power_cap_pct": 88.22
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 22.668,
+        "mean_frame_psnr_db": 22.724,
+        "min_frame_psnr_db": 21.281,
+        "mean_ssim": 0.82845,
+        "min_ssim": 0.79901,
+        "lpips_alex": 0.11358,
+        "mae_u8": 10.5607,
+        "max_abs_diff_u8": 241
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "ultrafid",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1438735424,
+          "compression_ratio": 1.935,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        }
+      }
+    },
+    {
+      "label": "1G_v2_balanced",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": false,
+      "num_gpus": 1,
+      "profile": "balanced",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 40,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 5.805,
+      "steady_e2e_s": 66.8484,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0452,
+        "DIT_GEN": 58.1576,
+        "VAE_DECODE": 8.6427
+      },
+      "step_ms_median": 2907.92,
+      "step_ms_mean": 2907.86,
+      "peak_vram_gib": [
+        18.535
+      ],
+      "telemetry": {
+        "total_energy_j": 28329.86,
+        "mean_power_w": 423.9,
+        "peak_power_w": 443.5,
+        "mean_sm_clock_mhz": 2592.7,
+        "busy_mean_sm_clock_mhz": 2592.7,
+        "sw_power_cap_pct": 88.33
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 21.938,
+        "mean_frame_psnr_db": 22.014,
+        "min_frame_psnr_db": 19.551,
+        "mean_ssim": 0.80957,
+        "min_ssim": 0.73841,
+        "lpips_alex": 0.1266,
+        "mae_u8": 11.9069,
+        "max_abs_diff_u8": 241
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1439758080,
+          "compression_ratio": 1.9336,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        }
+      }
+    },
+    {
+      "label": "1G_v2_balanced_cache",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": false,
+      "num_gpus": 1,
+      "profile": "balanced",
+      "step_cache_method": "goldilocks",
+      "step_cache": {
+        "method": "goldilocks",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 20,
+        "skipped_forwards": 20,
+        "skip_ratio": 0.5
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 5.737,
+      "steady_e2e_s": 37.9014,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0436,
+        "DIT_GEN": 29.2132,
+        "VAE_DECODE": 8.6426
+      },
+      "step_ms_median": 1459.86,
+      "step_ms_mean": 1460.65,
+      "peak_vram_gib": [
+        18.535
+      ],
+      "telemetry": {
+        "total_energy_j": 15961.29,
+        "mean_power_w": 421.3,
+        "peak_power_w": 436.8,
+        "mean_sm_clock_mhz": 2609.3,
+        "busy_mean_sm_clock_mhz": 2609.3,
+        "sw_power_cap_pct": 77.84
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 21.221,
+        "mean_frame_psnr_db": 21.256,
+        "min_frame_psnr_db": 19.553,
+        "mean_ssim": 0.76556,
+        "min_ssim": 0.70261,
+        "lpips_alex": 0.18224,
+        "mae_u8": 13.4672,
+        "max_abs_diff_u8": 237
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1439758080,
+          "compression_ratio": 1.9336,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        }
+      }
+    },
+    {
+      "label": "1G_v2_turbo",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": false,
+      "num_gpus": 1,
+      "profile": "turbo",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 40,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 5.881,
+      "steady_e2e_s": 56.3955,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0432,
+        "DIT_GEN": 47.6594,
+        "VAE_DECODE": 8.6902
+      },
+      "step_ms_median": 2382.82,
+      "step_ms_mean": 2382.95,
+      "peak_vram_gib": [
+        18.059
+      ],
+      "telemetry": {
+        "total_energy_j": 23964.81,
+        "mean_power_w": 425.0,
+        "peak_power_w": 445.2,
+        "mean_sm_clock_mhz": 2668.2,
+        "busy_mean_sm_clock_mhz": 2668.2,
+        "sw_power_cap_pct": 84.25
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 15.576,
+        "mean_frame_psnr_db": 15.722,
+        "min_frame_psnr_db": 13.688,
+        "mean_ssim": 0.52393,
+        "min_ssim": 0.45974,
+        "lpips_alex": 0.49417,
+        "mae_u8": 30.5202,
+        "max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "turbo",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 721846336,
+          "compression_ratio": 3.8567,
+          "engine_counts": {
+            "zipscale_fp8": 10,
+            "int4_2sfwht": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        }
+      }
+    },
+    {
+      "label": "1G_v2_turbo_cache",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": false,
+      "num_gpus": 1,
+      "profile": "turbo",
+      "step_cache_method": "goldilocks",
+      "step_cache": {
+        "method": "goldilocks",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 20,
+        "skipped_forwards": 20,
+        "skip_ratio": 0.5
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 5.835,
+      "steady_e2e_s": 32.6867,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0439,
+        "DIT_GEN": 23.9518,
+        "VAE_DECODE": 8.6892
+      },
+      "step_ms_median": 1196.62,
+      "step_ms_mean": 1197.57,
+      "peak_vram_gib": [
+        18.059
+      ],
+      "telemetry": {
+        "total_energy_j": 13731.0,
+        "mean_power_w": 420.1,
+        "peak_power_w": 440.3,
+        "mean_sm_clock_mhz": 2678.0,
+        "busy_mean_sm_clock_mhz": 2678.0,
+        "sw_power_cap_pct": 74.98
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 16.004,
+        "mean_frame_psnr_db": 16.149,
+        "min_frame_psnr_db": 14.125,
+        "mean_ssim": 0.51758,
+        "min_ssim": 0.46646,
+        "lpips_alex": 0.50209,
+        "mae_u8": 28.7933,
+        "max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "turbo",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 721846336,
+          "compression_ratio": 3.8567,
+          "engine_counts": {
+            "zipscale_fp8": 10,
+            "int4_2sfwht": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        }
+      }
+    },
+    {
+      "label": "2G_bf16_cfgp_baseline",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": false,
+      "num_gpus": 2,
+      "profile": "bf16",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": false,
+        "computed_forwards": 20,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0,
+        "gpu1_computed": 20,
+        "gpu1_skipped": 0
+      },
+      "te_mode": "bf16",
+      "cold_load_s": 4.1,
+      "steady_e2e_s": 57.0399,
+      "stage_s": {
+        "TEXT_ENCODER": 7.0137,
+        "DIT_GEN": 45.0545,
+        "VAE_DECODE": 4.9671
+      },
+      "step_ms_median": 2256.26,
+      "step_ms_mean": 2252.69,
+      "peak_vram_gib": [
+        13.93,
+        7.546
+      ],
+      "telemetry": {
+        "total_energy_j": 44362.0,
+        "mean_power_w": 779.1,
+        "peak_power_w": 907.3,
+        "mean_sm_clock_mhz": 2693.8,
+        "busy_mean_sm_clock_mhz": 2706.5,
+        "sw_power_cap_pct": 42.2
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 56.721,
+        "mean_frame_psnr_db": 56.977,
+        "min_frame_psnr_db": 53.594,
+        "mean_ssim": 0.99933,
+        "min_ssim": 0.99893,
+        "lpips_alex": 0.00016,
+        "mae_u8": 0.1172,
+        "max_abs_diff_u8": 27,
+        "seam_psnr_db": 52.548,
+        "seam_max_abs_diff_u8": 27
+      },
+      "dispatch_meta": {
+        "text_encoder": {
+          "mode": "bf16",
+          "resident": "cpu"
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        }
+      }
+    },
+    {
+      "label": "2G_v2_ultrafid",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": false,
+      "num_gpus": 2,
+      "profile": "ultrafid",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 20,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0,
+        "gpu1_computed": 20,
+        "gpu1_skipped": 0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 6.853,
+      "steady_e2e_s": 34.1233,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0451,
+        "DIT_GEN": 29.409,
+        "VAE_DECODE": 4.6655
+      },
+      "step_ms_median": 1469.99,
+      "step_ms_mean": 1470.43,
+      "peak_vram_gib": [
+        14.885,
+        6.469
+      ],
+      "telemetry": {
+        "total_energy_j": 28569.75,
+        "mean_power_w": 837.5,
+        "peak_power_w": 883.6,
+        "mean_sm_clock_mhz": 2626.3,
+        "busy_mean_sm_clock_mhz": 2626.3,
+        "sw_power_cap_pct": 83.53
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 22.667,
+        "mean_frame_psnr_db": 22.723,
+        "min_frame_psnr_db": 21.283,
+        "mean_ssim": 0.8284,
+        "min_ssim": 0.79892,
+        "lpips_alex": 0.11359,
+        "mae_u8": 10.5614,
+        "max_abs_diff_u8": 241,
+        "seam_psnr_db": 20.89,
+        "seam_max_abs_diff_u8": 194
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "ultrafid",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1438735424,
+          "compression_ratio": 1.935,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        }
+      }
+    },
+    {
+      "label": "2G_v2_balanced",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": false,
+      "num_gpus": 2,
+      "profile": "balanced",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 20,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0,
+        "gpu1_computed": 20,
+        "gpu1_skipped": 0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 6.832,
+      "steady_e2e_s": 33.8502,
+      "stage_s": {
+        "TEXT_ENCODER": 0.044,
+        "DIT_GEN": 29.136,
+        "VAE_DECODE": 4.6666
+      },
+      "step_ms_median": 1455.91,
+      "step_ms_mean": 1456.78,
+      "peak_vram_gib": [
+        15.015,
+        6.604
+      ],
+      "telemetry": {
+        "total_energy_j": 27990.91,
+        "mean_power_w": 827.3,
+        "peak_power_w": 867.7,
+        "mean_sm_clock_mhz": 2631.5,
+        "busy_mean_sm_clock_mhz": 2629.1,
+        "sw_power_cap_pct": 84.23
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 21.938,
+        "mean_frame_psnr_db": 22.013,
+        "min_frame_psnr_db": 19.549,
+        "mean_ssim": 0.80952,
+        "min_ssim": 0.7381,
+        "lpips_alex": 0.12658,
+        "mae_u8": 11.9081,
+        "max_abs_diff_u8": 241,
+        "seam_psnr_db": 20.181,
+        "seam_max_abs_diff_u8": 193
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1439758080,
+          "compression_ratio": 1.9336,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        }
+      }
+    },
+    {
+      "label": "2G_v2_balanced_cache",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": false,
+      "num_gpus": 2,
+      "profile": "balanced",
+      "step_cache_method": "goldilocks",
+      "step_cache": {
+        "method": "goldilocks",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 10,
+        "skipped_forwards": 10,
+        "skip_ratio": 0.5,
+        "gpu1_computed": 10,
+        "gpu1_skipped": 10
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 6.59,
+      "steady_e2e_s": 19.3363,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0445,
+        "DIT_GEN": 14.6737,
+        "VAE_DECODE": 4.6156
+      },
+      "step_ms_median": 732.1,
+      "step_ms_mean": 733.66,
+      "peak_vram_gib": [
+        15.018,
+        6.591
+      ],
+      "telemetry": {
+        "total_energy_j": 16111.96,
+        "mean_power_w": 833.4,
+        "peak_power_w": 875.0,
+        "mean_sm_clock_mhz": 2634.5,
+        "busy_mean_sm_clock_mhz": 2634.5,
+        "sw_power_cap_pct": 76.26
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 21.22,
+        "mean_frame_psnr_db": 21.255,
+        "min_frame_psnr_db": 19.553,
+        "mean_ssim": 0.76549,
+        "min_ssim": 0.70239,
+        "lpips_alex": 0.18222,
+        "mae_u8": 13.4685,
+        "max_abs_diff_u8": 237,
+        "seam_psnr_db": 19.791,
+        "seam_max_abs_diff_u8": 186
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1439758080,
+          "compression_ratio": 1.9336,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        }
+      }
+    },
+    {
+      "label": "2G_v2_turbo_cache",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": false,
+      "num_gpus": 2,
+      "profile": "turbo",
+      "step_cache_method": "goldilocks",
+      "step_cache": {
+        "method": "goldilocks",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 10,
+        "skipped_forwards": 10,
+        "skip_ratio": 0.5,
+        "gpu1_computed": 10,
+        "gpu1_skipped": 10
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 6.574,
+      "steady_e2e_s": 16.689,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0531,
+        "DIT_GEN": 12.0193,
+        "VAE_DECODE": 4.6138
+      },
+      "step_ms_median": 600.09,
+      "step_ms_mean": 600.94,
+      "peak_vram_gib": [
+        14.583,
+        6.184
+      ],
+      "telemetry": {
+        "total_energy_j": 13913.33,
+        "mean_power_w": 834.0,
+        "peak_power_w": 883.4,
+        "mean_sm_clock_mhz": 2697.5,
+        "busy_mean_sm_clock_mhz": 2697.5,
+        "sw_power_cap_pct": 57.07
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 15.91,
+        "mean_frame_psnr_db": 16.058,
+        "min_frame_psnr_db": 14.019,
+        "mean_ssim": 0.5205,
+        "min_ssim": 0.47305,
+        "lpips_alex": 0.49949,
+        "mae_u8": 28.8451,
+        "max_abs_diff_u8": 251,
+        "seam_psnr_db": 16.143,
+        "seam_max_abs_diff_u8": 229
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "turbo",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 721846336,
+          "compression_ratio": 3.8567,
+          "engine_counts": {
+            "zipscale_fp8": 10,
+            "int4_2sfwht": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        }
+      }
+    }
+  ],
+  "wan21_distill": [
+    {
+      "label": "1G_4step_v2_lossless",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": true,
+      "num_gpus": 1,
+      "profile": "lossless",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 8.024,
+      "steady_e2e_s": 18.0553,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0478,
+        "DIT_GEN": 9.2989,
+        "VAE_DECODE": 8.7072
+      },
+      "step_ms_median": 2325.83,
+      "step_ms_mean": 2324.66,
+      "peak_vram_gib": [
+        20.055
+      ],
+      "telemetry": {
+        "total_energy_j": 7662.14,
+        "mean_power_w": 424.9,
+        "peak_power_w": 453.0,
+        "mean_sm_clock_mhz": 2706.3,
+        "busy_mean_sm_clock_mhz": 2706.3,
+        "sw_power_cap_pct": 22.16
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 27.633,
+        "mean_frame_psnr_db": 27.798,
+        "min_frame_psnr_db": 25.12,
+        "mean_ssim": 0.95221,
+        "min_ssim": 0.92733,
+        "lpips_alex": 0.02246,
+        "mae_u8": 3.3889,
+        "max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "lossless",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 2784652800,
+          "compression_ratio": 0.9998,
+          "engine_counts": {
+            "zipscale_fp16": 300
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0085
+        }
+      }
+    },
+    {
+      "label": "1G_4step_v2_ultrafid",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": true,
+      "num_gpus": 1,
+      "profile": "ultrafid",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 8.002,
+      "steady_e2e_s": 14.6026,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0446,
+        "DIT_GEN": 5.8753,
+        "VAE_DECODE": 8.6815
+      },
+      "step_ms_median": 1468.81,
+      "step_ms_mean": 1468.76,
+      "peak_vram_gib": [
+        18.788
+      ],
+      "telemetry": {
+        "total_energy_j": 5940.2,
+        "mean_power_w": 406.8,
+        "peak_power_w": 440.8,
+        "mean_sm_clock_mhz": 2680.1,
+        "busy_mean_sm_clock_mhz": 2680.1,
+        "sw_power_cap_pct": 37.78
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 19.143,
+        "mean_frame_psnr_db": 19.167,
+        "min_frame_psnr_db": 18.145,
+        "mean_ssim": 0.77253,
+        "min_ssim": 0.73937,
+        "lpips_alex": 0.13696,
+        "mae_u8": 12.9973,
+        "max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "ultrafid",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1438735424,
+          "compression_ratio": 1.935,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0085
+        }
+      }
+    },
+    {
+      "label": "1G_4step_v2_balanced",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": true,
+      "num_gpus": 1,
+      "profile": "balanced",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 8.049,
+      "steady_e2e_s": 14.5456,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0432,
+        "DIT_GEN": 5.8224,
+        "VAE_DECODE": 8.6789
+      },
+      "step_ms_median": 1455.95,
+      "step_ms_mean": 1455.52,
+      "peak_vram_gib": [
+        18.791
+      ],
+      "telemetry": {
+        "total_energy_j": 5910.45,
+        "mean_power_w": 406.8,
+        "peak_power_w": 431.9,
+        "mean_sm_clock_mhz": 2667.1,
+        "busy_mean_sm_clock_mhz": 2666.8,
+        "sw_power_cap_pct": 41.24
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 19.129,
+        "mean_frame_psnr_db": 19.152,
+        "min_frame_psnr_db": 18.293,
+        "mean_ssim": 0.76547,
+        "min_ssim": 0.73882,
+        "lpips_alex": 0.1424,
+        "mae_u8": 13.1942,
+        "max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1439758080,
+          "compression_ratio": 1.9336,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0085
+        }
+      }
+    },
+    {
+      "label": "1G_4step_v2_turbo",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": true,
+      "num_gpus": 1,
+      "profile": "turbo",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 8.054,
+      "steady_e2e_s": 13.4872,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0443,
+        "DIT_GEN": 4.7634,
+        "VAE_DECODE": 8.6785
+      },
+      "step_ms_median": 1191.14,
+      "step_ms_mean": 1190.78,
+      "peak_vram_gib": [
+        18.145
+      ],
+      "telemetry": {
+        "total_energy_j": 5611.79,
+        "mean_power_w": 416.4,
+        "peak_power_w": 447.2,
+        "mean_sm_clock_mhz": 2700.6,
+        "busy_mean_sm_clock_mhz": 2700.6,
+        "sw_power_cap_pct": 37.22
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 12.882,
+        "mean_frame_psnr_db": 12.885,
+        "min_frame_psnr_db": 12.632,
+        "mean_ssim": 0.35904,
+        "min_ssim": 0.3307,
+        "lpips_alex": 0.52495,
+        "mae_u8": 38.8141,
+        "max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "turbo",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 721846336,
+          "compression_ratio": 3.8567,
+          "engine_counts": {
+            "zipscale_fp8": 10,
+            "int4_2sfwht": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0085
+        }
+      }
+    },
+    {
+      "label": "2G_4step_v2_ultrafid",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": true,
+      "num_gpus": 2,
+      "profile": "ultrafid",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 8.168,
+      "steady_e2e_s": 10.5705,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0447,
+        "DIT_GEN": 5.8641,
+        "VAE_DECODE": 4.6601
+      },
+      "step_ms_median": 1466.7,
+      "step_ms_mean": 1465.94,
+      "peak_vram_gib": [
+        7.101,
+        13.563
+      ],
+      "telemetry": {
+        "total_energy_j": 6425.28,
+        "mean_power_w": 609.0,
+        "peak_power_w": 814.7,
+        "mean_sm_clock_mhz": 2658.2,
+        "busy_mean_sm_clock_mhz": 2699.9,
+        "sw_power_cap_pct": 28.44
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 19.143,
+        "mean_frame_psnr_db": 19.167,
+        "min_frame_psnr_db": 18.147,
+        "mean_ssim": 0.7725,
+        "min_ssim": 0.73929,
+        "lpips_alex": 0.13698,
+        "mae_u8": 12.9983,
+        "max_abs_diff_u8": 255,
+        "seam_psnr_db": 18.795,
+        "seam_max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "ultrafid",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1438735424,
+          "compression_ratio": 1.935,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0085
+        }
+      }
+    },
+    {
+      "label": "2G_4step_v2_balanced",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": true,
+      "num_gpus": 2,
+      "profile": "balanced",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 8.129,
+      "steady_e2e_s": 10.5127,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0449,
+        "DIT_GEN": 5.8089,
+        "VAE_DECODE": 4.6573
+      },
+      "step_ms_median": 1452.56,
+      "step_ms_mean": 1452.14,
+      "peak_vram_gib": [
+        7.1,
+        13.572
+      ],
+      "telemetry": {
+        "total_energy_j": 6425.89,
+        "mean_power_w": 612.2,
+        "peak_power_w": 820.2,
+        "mean_sm_clock_mhz": 2657.8,
+        "busy_mean_sm_clock_mhz": 2699.7,
+        "sw_power_cap_pct": 28.57
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 19.129,
+        "mean_frame_psnr_db": 19.152,
+        "min_frame_psnr_db": 18.293,
+        "mean_ssim": 0.76544,
+        "min_ssim": 0.73884,
+        "lpips_alex": 0.14242,
+        "mae_u8": 13.1947,
+        "max_abs_diff_u8": 255,
+        "seam_psnr_db": 18.931,
+        "seam_max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 1439758080,
+          "compression_ratio": 1.9336,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0085
+        }
+      }
+    },
+    {
+      "label": "2G_4step_v2_turbo",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": true,
+      "num_gpus": 2,
+      "profile": "turbo",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 7.983,
+      "steady_e2e_s": 9.4539,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0452,
+        "DIT_GEN": 4.7496,
+        "VAE_DECODE": 4.6574
+      },
+      "step_ms_median": 1187.53,
+      "step_ms_mean": 1187.31,
+      "peak_vram_gib": [
+        6.462,
+        13.572
+      ],
+      "telemetry": {
+        "total_energy_j": 5778.61,
+        "mean_power_w": 611.6,
+        "peak_power_w": 825.7,
+        "mean_sm_clock_mhz": 2691.2,
+        "busy_mean_sm_clock_mhz": 2718.5,
+        "sw_power_cap_pct": 18.52
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 12.925,
+        "mean_frame_psnr_db": 12.928,
+        "min_frame_psnr_db": 12.501,
+        "mean_ssim": 0.36173,
+        "min_ssim": 0.33767,
+        "lpips_alex": 0.52564,
+        "mae_u8": 38.533,
+        "max_abs_diff_u8": 255,
+        "seam_psnr_db": 14.165,
+        "seam_max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "turbo",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 721846336,
+          "compression_ratio": 3.8567,
+          "engine_counts": {
+            "zipscale_fp8": 10,
+            "int4_2sfwht": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0085
+        }
+      }
+    },
+    {
+      "label": "2G_4step_v2_fp16_v3",
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "is_distilled": true,
+      "num_gpus": 2,
+      "profile": "lossless",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 9.06,
+      "steady_e2e_s": 11.1683,
+      "stage_s": {
+        "TEXT_ENCODER": 0.0452,
+        "DIT_GEN": 6.4726,
+        "VAE_DECODE": 4.6489
+      },
+      "step_ms_median": 1616.85,
+      "step_ms_mean": 1618.06,
+      "peak_vram_gib": [
+        7.942,
+        13.107
+      ],
+      "telemetry": {
+        "total_energy_j": 6465.42,
+        "mean_power_w": 579.0,
+        "peak_power_w": 809.8,
+        "mean_sm_clock_mhz": 2670.4,
+        "busy_mean_sm_clock_mhz": 2719.3,
+        "sw_power_cap_pct": 26.73
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 24.485,
+        "mean_frame_psnr_db": 24.52,
+        "min_frame_psnr_db": 23.385,
+        "mean_ssim": 0.92247,
+        "min_ssim": 0.9055,
+        "lpips_alex": 0.04447,
+        "mae_u8": 5.6193,
+        "max_abs_diff_u8": 255,
+        "seam_psnr_db": 23.995,
+        "seam_max_abs_diff_u8": 250
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "lossless",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 2783969280,
+          "zip_bytes": 2784652800,
+          "compression_ratio": 0.9998,
+          "engine_counts": {
+            "zipscale_fp16": 300
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0085
+        }
+      }
+    }
+  ],
+  "wan22_regular": [
+    {
+      "label": "1G_v2_lossless",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": false,
+      "num_gpus": 1,
+      "profile": "lossless",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 40,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 10.149,
+      "steady_e2e_s": 85.1972,
+      "stage_s": {
+        "TEXT_ENCODER": 3.7348,
+        "DIT_GEN": 55.1534,
+        "VAE_DECODE": 26.3052
+      },
+      "step_ms_median": 2759.36,
+      "step_ms_mean": 2757.65,
+      "peak_vram_gib": [
+        18.087
+      ],
+      "telemetry": {
+        "total_energy_j": 35726.12,
+        "mean_power_w": 419.8,
+        "peak_power_w": 456.4,
+        "mean_sm_clock_mhz": 2696.4,
+        "busy_mean_sm_clock_mhz": 2697.1,
+        "sw_power_cap_pct": 75.28
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 27.058,
+        "mean_frame_psnr_db": 27.158,
+        "min_frame_psnr_db": 25.654,
+        "mean_ssim": 0.92496,
+        "min_ssim": 0.90813,
+        "lpips_alex": 0.08997,
+        "mae_u8": 3.7988,
+        "max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "lossless",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 9815930880,
+          "compression_ratio": 0.9999,
+          "engine_counts": {
+            "zipscale_fp16": 300
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        }
+      }
+    },
+    {
+      "label": "1G_v2_ultrafid",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": false,
+      "num_gpus": 1,
+      "profile": "ultrafid",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 40,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 10.213,
+      "steady_e2e_s": 72.786,
+      "stage_s": {
+        "TEXT_ENCODER": 3.6696,
+        "DIT_GEN": 42.8274,
+        "VAE_DECODE": 26.2855
+      },
+      "step_ms_median": 2142.17,
+      "step_ms_mean": 2141.35,
+      "peak_vram_gib": [
+        13.755
+      ],
+      "telemetry": {
+        "total_energy_j": 29853.07,
+        "mean_power_w": 410.6,
+        "peak_power_w": 459.2,
+        "mean_sm_clock_mhz": 2696.0,
+        "busy_mean_sm_clock_mhz": 2698.8,
+        "sw_power_cap_pct": 70.18
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 24.546,
+        "mean_frame_psnr_db": 24.677,
+        "min_frame_psnr_db": 22.955,
+        "mean_ssim": 0.90918,
+        "min_ssim": 0.88959,
+        "lpips_alex": 0.11077,
+        "mae_u8": 4.7285,
+        "max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "ultrafid",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 5072113664,
+          "compression_ratio": 1.935,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        }
+      }
+    },
+    {
+      "label": "1G_v2_balanced",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": false,
+      "num_gpus": 1,
+      "profile": "balanced",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 40,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 10.126,
+      "steady_e2e_s": 71.4189,
+      "stage_s": {
+        "TEXT_ENCODER": 3.4819,
+        "DIT_GEN": 41.6227,
+        "VAE_DECODE": 26.3109
+      },
+      "step_ms_median": 2081.43,
+      "step_ms_mean": 2081.11,
+      "peak_vram_gib": [
+        13.777
+      ],
+      "telemetry": {
+        "total_energy_j": 29067.04,
+        "mean_power_w": 407.5,
+        "peak_power_w": 456.9,
+        "mean_sm_clock_mhz": 2698.8,
+        "busy_mean_sm_clock_mhz": 2699.1,
+        "sw_power_cap_pct": 54.0
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 24.233,
+        "mean_frame_psnr_db": 24.347,
+        "min_frame_psnr_db": 22.666,
+        "mean_ssim": 0.90523,
+        "min_ssim": 0.89119,
+        "lpips_alex": 0.11433,
+        "mae_u8": 4.7084,
+        "max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 5073509376,
+          "compression_ratio": 1.9345,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        }
+      }
+    },
+    {
+      "label": "1G_v2_balanced_cache",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": false,
+      "num_gpus": 1,
+      "profile": "balanced",
+      "step_cache_method": "goldilocks",
+      "step_cache": {
+        "method": "goldilocks",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 20,
+        "skipped_forwards": 20,
+        "skip_ratio": 0.5
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 10.102,
+      "steady_e2e_s": 51.0638,
+      "stage_s": {
+        "TEXT_ENCODER": 3.5455,
+        "DIT_GEN": 21.238,
+        "VAE_DECODE": 26.2774
+      },
+      "step_ms_median": 1053.01,
+      "step_ms_mean": 1061.88,
+      "peak_vram_gib": [
+        13.779
+      ],
+      "telemetry": {
+        "total_energy_j": 20534.2,
+        "mean_power_w": 402.8,
+        "peak_power_w": 459.0,
+        "mean_sm_clock_mhz": 2698.1,
+        "busy_mean_sm_clock_mhz": 2698.8,
+        "sw_power_cap_pct": 60.84
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 22.549,
+        "mean_frame_psnr_db": 22.612,
+        "min_frame_psnr_db": 20.734,
+        "mean_ssim": 0.87146,
+        "min_ssim": 0.84705,
+        "lpips_alex": 0.16316,
+        "mae_u8": 6.8946,
+        "max_abs_diff_u8": 252
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 5073509376,
+          "compression_ratio": 1.9345,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        }
+      }
+    },
+    {
+      "label": "1G_v2_turbo_cache",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": false,
+      "num_gpus": 1,
+      "profile": "turbo",
+      "step_cache_method": "goldilocks",
+      "step_cache": {
+        "method": "goldilocks",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 20,
+        "skipped_forwards": 20,
+        "skip_ratio": 0.5
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 10.106,
+      "steady_e2e_s": 47.9095,
+      "stage_s": {
+        "TEXT_ENCODER": 3.4052,
+        "DIT_GEN": 18.1803,
+        "VAE_DECODE": 26.3213
+      },
+      "step_ms_median": 900.97,
+      "step_ms_mean": 909.0,
+      "peak_vram_gib": [
+        11.466
+      ],
+      "telemetry": {
+        "total_energy_j": 19136.52,
+        "mean_power_w": 400.0,
+        "peak_power_w": 461.9,
+        "mean_sm_clock_mhz": 2700.5,
+        "busy_mean_sm_clock_mhz": 2700.3,
+        "sw_power_cap_pct": 48.09
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 18.447,
+        "mean_frame_psnr_db": 18.459,
+        "min_frame_psnr_db": 17.671,
+        "mean_ssim": 0.82358,
+        "min_ssim": 0.80632,
+        "lpips_alex": 0.34894,
+        "mae_u8": 14.6799,
+        "max_abs_diff_u8": 255
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "turbo",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 2540366848,
+          "compression_ratio": 3.8635,
+          "engine_counts": {
+            "zipscale_fp8": 10,
+            "int4_2sfwht": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        }
+      }
+    },
+    {
+      "label": "2G_bf16_cfgp_baseline",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": false,
+      "num_gpus": 2,
+      "profile": "bf16",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": false,
+        "computed_forwards": 20,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0,
+        "gpu1_computed": 20,
+        "gpu1_skipped": 0
+      },
+      "te_mode": "bf16",
+      "cold_load_s": 8.199,
+      "steady_e2e_s": 51.5548,
+      "stage_s": {
+        "TEXT_ENCODER": 6.0916,
+        "DIT_GEN": 28.8656,
+        "VAE_DECODE": 16.5931
+      },
+      "step_ms_median": 1441.11,
+      "step_ms_mean": 1443.25,
+      "peak_vram_gib": [
+        20.837,
+        13.821
+      ],
+      "telemetry": {
+        "total_energy_j": 38828.75,
+        "mean_power_w": 755.6,
+        "peak_power_w": 908.3,
+        "mean_sm_clock_mhz": 2695.5,
+        "busy_mean_sm_clock_mhz": 2707.8,
+        "sw_power_cap_pct": 56.9
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 72.247,
+        "mean_frame_psnr_db": 72.988,
+        "min_frame_psnr_db": 66.682,
+        "mean_ssim": 0.99999,
+        "min_ssim": 0.99998,
+        "lpips_alex": 0.0,
+        "mae_u8": 0.0024,
+        "max_abs_diff_u8": 24,
+        "seam_psnr_db": 58.638,
+        "seam_max_abs_diff_u8": 24
+      },
+      "dispatch_meta": {
+        "text_encoder": {
+          "mode": "bf16",
+          "resident": "cpu"
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        }
+      }
+    },
+    {
+      "label": "2G_v2_ultrafid",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": false,
+      "num_gpus": 2,
+      "profile": "ultrafid",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 20,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0,
+        "gpu1_computed": 20,
+        "gpu1_skipped": 0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 12.615,
+      "steady_e2e_s": 40.2366,
+      "stage_s": {
+        "TEXT_ENCODER": 2.2746,
+        "DIT_GEN": 21.5494,
+        "VAE_DECODE": 16.4086
+      },
+      "step_ms_median": 1078.7,
+      "step_ms_mean": 1077.44,
+      "peak_vram_gib": [
+        13.653,
+        9.507
+      ],
+      "telemetry": {
+        "total_energy_j": 30935.88,
+        "mean_power_w": 770.8,
+        "peak_power_w": 901.9,
+        "mean_sm_clock_mhz": 2708.9,
+        "busy_mean_sm_clock_mhz": 2718.4,
+        "sw_power_cap_pct": 32.4
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 24.545,
+        "mean_frame_psnr_db": 24.677,
+        "min_frame_psnr_db": 22.955,
+        "mean_ssim": 0.90918,
+        "min_ssim": 0.88959,
+        "lpips_alex": 0.11077,
+        "mae_u8": 4.7286,
+        "max_abs_diff_u8": 255,
+        "seam_psnr_db": 20.185,
+        "seam_max_abs_diff_u8": 249
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "ultrafid",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 5072113664,
+          "compression_ratio": 1.935,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        }
+      }
+    },
+    {
+      "label": "2G_v2_balanced",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": false,
+      "num_gpus": 2,
+      "profile": "balanced",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 20,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0,
+        "gpu1_computed": 20,
+        "gpu1_skipped": 0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 12.465,
+      "steady_e2e_s": 39.8549,
+      "stage_s": {
+        "TEXT_ENCODER": 2.4553,
+        "DIT_GEN": 20.9628,
+        "VAE_DECODE": 16.4327
+      },
+      "step_ms_median": 1048.77,
+      "step_ms_mean": 1048.11,
+      "peak_vram_gib": [
+        13.807,
+        9.663
+      ],
+      "telemetry": {
+        "total_energy_j": 30095.54,
+        "mean_power_w": 757.2,
+        "peak_power_w": 901.0,
+        "mean_sm_clock_mhz": 2710.2,
+        "busy_mean_sm_clock_mhz": 2717.7,
+        "sw_power_cap_pct": 22.64
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 24.233,
+        "mean_frame_psnr_db": 24.347,
+        "min_frame_psnr_db": 22.666,
+        "mean_ssim": 0.90523,
+        "min_ssim": 0.89118,
+        "lpips_alex": 0.11433,
+        "mae_u8": 4.7085,
+        "max_abs_diff_u8": 255,
+        "seam_psnr_db": 19.317,
+        "seam_max_abs_diff_u8": 250
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 5073509376,
+          "compression_ratio": 1.9345,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        }
+      }
+    },
+    {
+      "label": "2G_v2_balanced_cache",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": false,
+      "num_gpus": 2,
+      "profile": "balanced",
+      "step_cache_method": "goldilocks",
+      "step_cache": {
+        "method": "goldilocks",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 10,
+        "skipped_forwards": 10,
+        "skip_ratio": 0.5,
+        "gpu1_computed": 10,
+        "gpu1_skipped": 10
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 12.414,
+      "steady_e2e_s": 29.5496,
+      "stage_s": {
+        "TEXT_ENCODER": 2.5233,
+        "DIT_GEN": 10.7911,
+        "VAE_DECODE": 16.2317
+      },
+      "step_ms_median": 535.53,
+      "step_ms_mean": 539.53,
+      "peak_vram_gib": [
+        13.808,
+        9.666
+      ],
+      "telemetry": {
+        "total_energy_j": 21974.57,
+        "mean_power_w": 745.8,
+        "peak_power_w": 906.3,
+        "mean_sm_clock_mhz": 2706.9,
+        "busy_mean_sm_clock_mhz": 2718.6,
+        "sw_power_cap_pct": 25.53
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 22.549,
+        "mean_frame_psnr_db": 22.612,
+        "min_frame_psnr_db": 20.734,
+        "mean_ssim": 0.87145,
+        "min_ssim": 0.84705,
+        "lpips_alex": 0.16316,
+        "mae_u8": 6.8946,
+        "max_abs_diff_u8": 252,
+        "seam_psnr_db": 18.793,
+        "seam_max_abs_diff_u8": 246
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 5073509376,
+          "compression_ratio": 1.9345,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        }
+      }
+    },
+    {
+      "label": "2G_v2_turbo_cache",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": false,
+      "num_gpus": 2,
+      "profile": "turbo",
+      "step_cache_method": "goldilocks",
+      "step_cache": {
+        "method": "goldilocks",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 10,
+        "skipped_forwards": 10,
+        "skip_ratio": 0.5,
+        "gpu1_computed": 10,
+        "gpu1_skipped": 10
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 12.411,
+      "steady_e2e_s": 27.8989,
+      "stage_s": {
+        "TEXT_ENCODER": 2.5853,
+        "DIT_GEN": 9.2796,
+        "VAE_DECODE": 16.0307
+      },
+      "step_ms_median": 461.44,
+      "step_ms_mean": 463.95,
+      "peak_vram_gib": [
+        11.623,
+        7.469
+      ],
+      "telemetry": {
+        "total_energy_j": 19843.3,
+        "mean_power_w": 714.5,
+        "peak_power_w": 898.7,
+        "mean_sm_clock_mhz": 2710.2,
+        "busy_mean_sm_clock_mhz": 2719.5,
+        "sw_power_cap_pct": 19.86
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 18.313,
+        "mean_frame_psnr_db": 18.327,
+        "min_frame_psnr_db": 17.63,
+        "mean_ssim": 0.82303,
+        "min_ssim": 0.80794,
+        "lpips_alex": 0.35231,
+        "mae_u8": 15.3662,
+        "max_abs_diff_u8": 255,
+        "seam_psnr_db": 17.533,
+        "seam_max_abs_diff_u8": 254
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "turbo",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 2540366848,
+          "compression_ratio": 3.8635,
+          "engine_counts": {
+            "zipscale_fp8": 10,
+            "int4_2sfwht": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        }
+      }
+    }
+  ],
+  "wan22_distill": [
+    {
+      "label": "1G_4step_v2_lossless",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": true,
+      "num_gpus": 1,
+      "profile": "lossless",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 18.689,
+      "steady_e2e_s": 34.4101,
+      "stage_s": {
+        "TEXT_ENCODER": 2.7403,
+        "DIT_GEN": 5.5219,
+        "VAE_DECODE": 26.1459
+      },
+      "step_ms_median": 1382.98,
+      "step_ms_mean": 1380.39,
+      "peak_vram_gib": [
+        18.16
+      ],
+      "telemetry": {
+        "total_energy_j": 13846.86,
+        "mean_power_w": 403.3,
+        "peak_power_w": 455.2,
+        "mean_sm_clock_mhz": 2704.0,
+        "busy_mean_sm_clock_mhz": 2700.5,
+        "sw_power_cap_pct": 61.22
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 38.986,
+        "mean_frame_psnr_db": 39.177,
+        "min_frame_psnr_db": 36.388,
+        "mean_ssim": 0.99132,
+        "min_ssim": 0.98776,
+        "lpips_alex": 0.00833,
+        "mae_u8": 1.3607,
+        "max_abs_diff_u8": 144
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "lossless",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 9815930880,
+          "compression_ratio": 0.9999,
+          "engine_counts": {
+            "zipscale_fp16": 300
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0031
+        }
+      }
+    },
+    {
+      "label": "1G_4step_v2_fp16_v3",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": true,
+      "num_gpus": 1,
+      "profile": "lossless",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 18.835,
+      "steady_e2e_s": 33.9791,
+      "stage_s": {
+        "TEXT_ENCODER": 2.9498,
+        "DIT_GEN": 4.894,
+        "VAE_DECODE": 26.1331
+      },
+      "step_ms_median": 1225.89,
+      "step_ms_mean": 1223.42,
+      "peak_vram_gib": [
+        18.16
+      ],
+      "telemetry": {
+        "total_energy_j": 13547.05,
+        "mean_power_w": 399.8,
+        "peak_power_w": 455.0,
+        "mean_sm_clock_mhz": 2699.6,
+        "busy_mean_sm_clock_mhz": 2697.1,
+        "sw_power_cap_pct": 73.86
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 34.134,
+        "mean_frame_psnr_db": 34.175,
+        "min_frame_psnr_db": 32.847,
+        "mean_ssim": 0.97714,
+        "min_ssim": 0.97232,
+        "lpips_alex": 0.02173,
+        "mae_u8": 2.4961,
+        "max_abs_diff_u8": 196
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "lossless",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 9815930880,
+          "compression_ratio": 0.9999,
+          "engine_counts": {
+            "zipscale_fp16": 300
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0031
+        }
+      }
+    },
+    {
+      "label": "1G_4step_v2_ultrafid",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": true,
+      "num_gpus": 1,
+      "profile": "ultrafid",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 18.94,
+      "steady_e2e_s": 33.1777,
+      "stage_s": {
+        "TEXT_ENCODER": 2.803,
+        "DIT_GEN": 4.2914,
+        "VAE_DECODE": 26.0813
+      },
+      "step_ms_median": 1075.6,
+      "step_ms_mean": 1072.77,
+      "peak_vram_gib": [
+        13.736
+      ],
+      "telemetry": {
+        "total_energy_j": 13519.56,
+        "mean_power_w": 408.7,
+        "peak_power_w": 462.1,
+        "mean_sm_clock_mhz": 2702.5,
+        "busy_mean_sm_clock_mhz": 2700.0,
+        "sw_power_cap_pct": 68.08
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 27.227,
+        "mean_frame_psnr_db": 27.238,
+        "min_frame_psnr_db": 26.577,
+        "mean_ssim": 0.91034,
+        "min_ssim": 0.90101,
+        "lpips_alex": 0.08161,
+        "mae_u8": 5.9035,
+        "max_abs_diff_u8": 209
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "ultrafid",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 5072113664,
+          "compression_ratio": 1.935,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0031
+        }
+      }
+    },
+    {
+      "label": "1G_4step_v2_balanced",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": true,
+      "num_gpus": 1,
+      "profile": "balanced",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 18.937,
+      "steady_e2e_s": 33.0383,
+      "stage_s": {
+        "TEXT_ENCODER": 2.6432,
+        "DIT_GEN": 4.1762,
+        "VAE_DECODE": 26.2168
+      },
+      "step_ms_median": 1046.66,
+      "step_ms_mean": 1043.97,
+      "peak_vram_gib": [
+        13.732
+      ],
+      "telemetry": {
+        "total_energy_j": 13415.93,
+        "mean_power_w": 407.0,
+        "peak_power_w": 459.7,
+        "mean_sm_clock_mhz": 2700.9,
+        "busy_mean_sm_clock_mhz": 2698.2,
+        "sw_power_cap_pct": 66.82
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 27.772,
+        "mean_frame_psnr_db": 27.787,
+        "min_frame_psnr_db": 27.217,
+        "mean_ssim": 0.91309,
+        "min_ssim": 0.90048,
+        "lpips_alex": 0.07815,
+        "mae_u8": 5.6162,
+        "max_abs_diff_u8": 211
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 5073509376,
+          "compression_ratio": 1.9345,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0031
+        }
+      }
+    },
+    {
+      "label": "1G_4step_v2_turbo",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": true,
+      "num_gpus": 1,
+      "profile": "turbo",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 18.994,
+      "steady_e2e_s": 32.48,
+      "stage_s": {
+        "TEXT_ENCODER": 2.694,
+        "DIT_GEN": 3.5666,
+        "VAE_DECODE": 26.2172
+      },
+      "step_ms_median": 893.89,
+      "step_ms_mean": 891.55,
+      "peak_vram_gib": [
+        11.368
+      ],
+      "telemetry": {
+        "total_energy_j": 13023.46,
+        "mean_power_w": 401.9,
+        "peak_power_w": 457.9,
+        "mean_sm_clock_mhz": 2707.3,
+        "busy_mean_sm_clock_mhz": 2704.0,
+        "sw_power_cap_pct": 52.51
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 19.69,
+        "mean_frame_psnr_db": 19.698,
+        "min_frame_psnr_db": 19.232,
+        "mean_ssim": 0.65089,
+        "min_ssim": 0.62124,
+        "lpips_alex": 0.40971,
+        "mae_u8": 18.0042,
+        "max_abs_diff_u8": 229
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "turbo",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 2540366848,
+          "compression_ratio": 3.8635,
+          "engine_counts": {
+            "zipscale_fp8": 10,
+            "int4_2sfwht": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0031
+        }
+      }
+    },
+    {
+      "label": "2G_4step_v2_fp16_v3",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": true,
+      "num_gpus": 2,
+      "profile": "lossless",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 18.857,
+      "steady_e2e_s": 23.9516,
+      "stage_s": {
+        "TEXT_ENCODER": 2.745,
+        "DIT_GEN": 4.8857,
+        "VAE_DECODE": 16.318
+      },
+      "step_ms_median": 1222.67,
+      "step_ms_mean": 1221.31,
+      "peak_vram_gib": [
+        14.695,
+        8.629
+      ],
+      "telemetry": {
+        "total_energy_j": 14901.57,
+        "mean_power_w": 625.9,
+        "peak_power_w": 888.5,
+        "mean_sm_clock_mhz": 2693.4,
+        "busy_mean_sm_clock_mhz": 2719.1,
+        "sw_power_cap_pct": 25.26
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 34.133,
+        "mean_frame_psnr_db": 34.175,
+        "min_frame_psnr_db": 32.847,
+        "mean_ssim": 0.97713,
+        "min_ssim": 0.97232,
+        "lpips_alex": 0.02173,
+        "mae_u8": 2.4963,
+        "max_abs_diff_u8": 196,
+        "seam_psnr_db": 33.845,
+        "seam_max_abs_diff_u8": 133
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "lossless",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 9815930880,
+          "compression_ratio": 0.9999,
+          "engine_counts": {
+            "zipscale_fp16": 300
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0031
+        }
+      }
+    },
+    {
+      "label": "2G_4step_v2_ultrafid",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": true,
+      "num_gpus": 2,
+      "profile": "ultrafid",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 18.871,
+      "steady_e2e_s": 23.3371,
+      "stage_s": {
+        "TEXT_ENCODER": 2.7001,
+        "DIT_GEN": 4.2874,
+        "VAE_DECODE": 16.3466
+      },
+      "step_ms_median": 1072.14,
+      "step_ms_mean": 1071.77,
+      "peak_vram_gib": [
+        10.278,
+        8.629
+      ],
+      "telemetry": {
+        "total_energy_j": 14819.1,
+        "mean_power_w": 638.0,
+        "peak_power_w": 894.6,
+        "mean_sm_clock_mhz": 2693.7,
+        "busy_mean_sm_clock_mhz": 2719.3,
+        "sw_power_cap_pct": 17.3
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 27.227,
+        "mean_frame_psnr_db": 27.238,
+        "min_frame_psnr_db": 26.578,
+        "mean_ssim": 0.91034,
+        "min_ssim": 0.90102,
+        "lpips_alex": 0.08161,
+        "mae_u8": 5.9036,
+        "max_abs_diff_u8": 209,
+        "seam_psnr_db": 27.723,
+        "seam_max_abs_diff_u8": 209
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "ultrafid",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 5072113664,
+          "compression_ratio": 1.935,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0031
+        }
+      }
+    },
+    {
+      "label": "2G_4step_v2_balanced",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": true,
+      "num_gpus": 2,
+      "profile": "balanced",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 18.764,
+      "steady_e2e_s": 23.3006,
+      "stage_s": {
+        "TEXT_ENCODER": 2.7845,
+        "DIT_GEN": 4.1686,
+        "VAE_DECODE": 16.3446
+      },
+      "step_ms_median": 1043.84,
+      "step_ms_mean": 1042.06,
+      "peak_vram_gib": [
+        10.277,
+        8.629
+      ],
+      "telemetry": {
+        "total_energy_j": 14729.26,
+        "mean_power_w": 635.1,
+        "peak_power_w": 900.3,
+        "mean_sm_clock_mhz": 2693.7,
+        "busy_mean_sm_clock_mhz": 2721.2,
+        "sw_power_cap_pct": 10.81
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 27.772,
+        "mean_frame_psnr_db": 27.787,
+        "min_frame_psnr_db": 27.217,
+        "mean_ssim": 0.91309,
+        "min_ssim": 0.90046,
+        "lpips_alex": 0.07815,
+        "mae_u8": 5.6163,
+        "max_abs_diff_u8": 211,
+        "seam_psnr_db": 27.256,
+        "seam_max_abs_diff_u8": 157
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 5073509376,
+          "compression_ratio": 1.9345,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0031
+        }
+      }
+    },
+    {
+      "label": "2G_4step_v2_turbo",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": true,
+      "num_gpus": 2,
+      "profile": "turbo",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 18.853,
+      "steady_e2e_s": 22.9097,
+      "stage_s": {
+        "TEXT_ENCODER": 3.1528,
+        "DIT_GEN": 3.564,
+        "VAE_DECODE": 16.1902
+      },
+      "step_ms_median": 891.75,
+      "step_ms_mean": 890.9,
+      "peak_vram_gib": [
+        7.921,
+        8.629
+      ],
+      "telemetry": {
+        "total_energy_j": 14198.47,
+        "mean_power_w": 623.3,
+        "peak_power_w": 888.5,
+        "mean_sm_clock_mhz": 2702.4,
+        "busy_mean_sm_clock_mhz": 2723.6,
+        "sw_power_cap_pct": 8.81
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 19.647,
+        "mean_frame_psnr_db": 19.653,
+        "min_frame_psnr_db": 19.258,
+        "mean_ssim": 0.652,
+        "min_ssim": 0.62535,
+        "lpips_alex": 0.41465,
+        "mae_u8": 18.1104,
+        "max_abs_diff_u8": 247,
+        "seam_psnr_db": 18.671,
+        "seam_max_abs_diff_u8": 181
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "turbo",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 2540366848,
+          "compression_ratio": 3.8635,
+          "engine_counts": {
+            "zipscale_fp8": 10,
+            "int4_2sfwht": 290
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0031
+        }
+      }
+    },
+    {
+      "label": "2G_4step_v2_balanced_nontiled",
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "is_distilled": true,
+      "num_gpus": 2,
+      "profile": "balanced",
+      "step_cache_method": "none",
+      "step_cache": {
+        "method": "none",
+        "thresh": 0.14,
+        "adaln_cache": true,
+        "computed_forwards": 4,
+        "skipped_forwards": 0,
+        "skip_ratio": 0.0
+      },
+      "te_mode": "zipfloat",
+      "cold_load_s": 25.17,
+      "steady_e2e_s": 20.6856,
+      "stage_s": {
+        "TEXT_ENCODER": 4.7237,
+        "DIT_GEN": 4.1691,
+        "VAE_DECODE": 11.7905
+      },
+      "step_ms_median": 1041.32,
+      "step_ms_mean": 1042.18,
+      "peak_vram_gib": [
+        18.823,
+        13.43
+      ],
+      "telemetry": {
+        "total_energy_j": 9994.48,
+        "mean_power_w": 485.2,
+        "peak_power_w": 912.7,
+        "mean_sm_clock_mhz": 2684.2,
+        "busy_mean_sm_clock_mhz": 2725.2,
+        "sw_power_cap_pct": 9.72
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 27.746,
+        "mean_frame_psnr_db": 27.761,
+        "min_frame_psnr_db": 27.184,
+        "mean_ssim": 0.91238,
+        "min_ssim": 0.89921,
+        "lpips_alex": 0.07861,
+        "mae_u8": 5.636,
+        "max_abs_diff_u8": 211,
+        "seam_psnr_db": 27.213,
+        "seam_max_abs_diff_u8": 160
+      },
+      "dispatch_meta": {
+        "dit_dispatch_gpu0": {
+          "profile": "balanced",
+          "modality": "dit",
+          "replaced": 300,
+          "skipped": 6,
+          "raw_bytes": 9814671360,
+          "zip_bytes": 5073509376,
+          "compression_ratio": 1.9345,
+          "engine_counts": {
+            "zipscale_fp16": 10,
+            "zipscale_fp8": 232,
+            "ziptc_perrow": 58
+          },
+          "skip_reasons": {
+            "skip_name": 6
+          }
+        },
+        "text_encoder": {
+          "profile": "zipfloat",
+          "modality": "text_encoder",
+          "replaced": 168,
+          "skipped": 0,
+          "raw_bytes": 9261023232,
+          "zip_bytes": 6547135514,
+          "compression_ratio": 1.4145,
+          "engine_counts": {
+            "zipfloat": 168
+          },
+          "skip_reasons": {}
+        },
+        "halo_vae": {
+          "enabled": true,
+          "halo_lat": 4
+        },
+        "lora_fuse": {
+          "lora_path": "/data2/koi/omni_models/loras/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+          "strength": 1.0,
+          "raw_keys": 1099,
+          "merged_lora_layers": 306,
+          "merged_bias_diffs": 337,
+          "merged_weight_diffs": 150,
+          "skipped_norm_diffs": 0,
+          "unmapped_keys": [],
+          "max_rel_weight_delta": 0.0031
+        }
+      }
+    }
+  ],
+  "cache_dit_1_5_1": [
+    {
+      "label": "cache_dit_dbcache",
+      "model_key": "wan21",
+      "num_gpus": 1,
+      "profile": "bf16_cache_dit_1.5.1",
+      "cold_load_s": 3.34,
+      "steady_e2e_s": 58.3161,
+      "stage_s": {
+        "TEXT_ENCODER": 7.1064,
+        "DIT_GEN": 42.3499,
+        "VAE_DECODE": 8.857
+      },
+      "step_ms_median": 2117.49,
+      "peak_vram_gib": [
+        14.144
+      ],
+      "telemetry": {
+        "total_energy_j": 23037.63,
+        "mean_power_w": 395.2,
+        "peak_power_w": 457.3,
+        "mean_sm_clock_mhz": 2681.0,
+        "busy_mean_sm_clock_mhz": 2689.0,
+        "sw_power_cap_pct": 57.58
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 23.64,
+        "mean_frame_psnr_db": 23.754,
+        "min_frame_psnr_db": 22.032,
+        "mean_ssim": 0.77162,
+        "min_ssim": 0.70919,
+        "lpips_alex": 0.18007,
+        "mae_u8": 9.3884,
+        "max_abs_diff_u8": 234
+      }
+    },
+    {
+      "label": "cache_dit_taylorseer",
+      "model_key": "wan21",
+      "num_gpus": 1,
+      "profile": "bf16_cache_dit_1.5.1",
+      "cold_load_s": 3.051,
+      "steady_e2e_s": 58.4043,
+      "stage_s": {
+        "TEXT_ENCODER": 7.025,
+        "DIT_GEN": 42.5179,
+        "VAE_DECODE": 8.8587
+      },
+      "step_ms_median": 2125.89,
+      "peak_vram_gib": [
+        14.345
+      ],
+      "telemetry": {
+        "total_energy_j": 23078.12,
+        "mean_power_w": 395.5,
+        "peak_power_w": 456.3,
+        "mean_sm_clock_mhz": 2679.8,
+        "busy_mean_sm_clock_mhz": 2687.2,
+        "sw_power_cap_pct": 62.81
+      },
+      "quality_vs_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 23.709,
+        "mean_frame_psnr_db": 23.876,
+        "min_frame_psnr_db": 21.87,
+        "mean_ssim": 0.79364,
+        "min_ssim": 0.73311,
+        "lpips_alex": 0.14189,
+        "mae_u8": 8.8511,
+        "max_abs_diff_u8": 247
+      }
+    }
+  ]
+}

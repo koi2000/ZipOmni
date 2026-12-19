@@ -1,4 +1,4 @@
-"""ZipOmni runtime: StageDAG, ZipConnector, ZipPPEngine, StagePPEngine, ZipLayerOffloader."""
+"""ZipOmni runtime: StageDAG, ZipConnector, ZipPPEngine, StagePPEngine, ZipDecodeGraph, VMM & GreenCtx."""
 from zipomni.runtime.connector import (  # noqa: F401
     TransferHandle,
     ZipConnector,
@@ -8,6 +8,8 @@ from zipomni.runtime.connector import (  # noqa: F401
     tdm_end,
     tdm_is_active,
 )
+from zipomni.runtime.decode_graph import DecodeGraphResult, ZipDecodeGraph  # noqa: F401
+from zipomni.runtime.green_ctx_bridge import ElasticGreenContext, evaluate_green_admission  # noqa: F401
 from zipomni.runtime.offload import ZipLayerOffloader  # noqa: F401
 from zipomni.runtime.pp_engine import StagePPEngine, ZipPPEngine  # noqa: F401
 from zipomni.runtime.stage_graph import (  # noqa: F401
@@ -16,3 +18,4 @@ from zipomni.runtime.stage_graph import (  # noqa: F401
     StageDAG,
     StageKind,
 )
+from zipomni.runtime.vmm_bridge import StageVMMManager  # noqa: F401

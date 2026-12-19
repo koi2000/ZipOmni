@@ -1,0 +1,847 @@
+{
+  "timestamp": "2026-12-18T07:31:11+0800",
+  "runs": [
+    {
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "variant": "bf16_20nfe",
+      "num_gpus": 1,
+      "protocol": {
+        "height": 480,
+        "width": 832,
+        "num_frames": 81,
+        "nfe": 20,
+        "guidance_scale": 5.0,
+        "flow_shift": null,
+        "seed": 42,
+        "prompt_id": "dit_t2v_01",
+        "seq_len": 32760
+      },
+      "cold_load_s": 18.625,
+      "steady_e2e_s": 106.667,
+      "stage_s": {
+        "TEXT_ENCODER": 7.2011,
+        "DIT_GEN": 90.4679,
+        "VAE_DECODE": 8.9933
+      },
+      "stage_pct": {
+        "TEXT_ENCODER": 6.8,
+        "DIT_GEN": 84.8,
+        "VAE_DECODE": 8.4
+      },
+      "step_ms_median": 4522.4,
+      "step_ms_mean": 4523.37,
+      "peak_vram_gib": [
+        13.747
+      ],
+      "telemetry": {
+        "total_energy_j": 44555.92,
+        "mean_power_w": 418.0,
+        "peak_power_w": 458.2,
+        "mean_sm_clock_mhz": 2680.3,
+        "busy_mean_sm_clock_mhz": 2685.0,
+        "sw_power_cap_pct": 67.57
+      },
+      "stages_detail": [
+        {
+          "name": "TEXT_ENCODER",
+          "wall_s": 7.2011,
+          "peak_vram_gib": [
+            13.747
+          ],
+          "telemetry": {
+            "energy_j": 741.45,
+            "mean_power_w": 103.5,
+            "peak_power_w": 425.2,
+            "busy_sm_mhz": 2737.7,
+            "sw_power_cap_pct": 0.0
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 3.06,
+            "pcie_util_pct": 12.2,
+            "sw_power_cap_pct": 0.0,
+            "mean_sm_mhz": 2737.7
+          }
+        },
+        {
+          "name": "DIT_GEN",
+          "wall_s": 90.4679,
+          "peak_vram_gib": [
+            13.747
+          ],
+          "telemetry": {
+            "energy_j": 40102.93,
+            "mean_power_w": 443.4,
+            "peak_power_w": 458.2,
+            "busy_sm_mhz": 2681.9,
+            "sw_power_cap_pct": 79.1
+          },
+          "bottleneck": {
+            "primary": "power_cap_throttled",
+            "achieved_tflops": 123.69,
+            "tc_util_pct": 74.9,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.0,
+            "pcie_util_pct": 0.0,
+            "sw_power_cap_pct": 79.1,
+            "mean_sm_mhz": 2681.9
+          }
+        },
+        {
+          "name": "VAE_DECODE",
+          "wall_s": 8.9933,
+          "peak_vram_gib": [
+            13.747
+          ],
+          "telemetry": {
+            "energy_j": 3695.75,
+            "mean_power_w": 411.2,
+            "peak_power_w": 449.1,
+            "busy_sm_mhz": 2709.7,
+            "sw_power_cap_pct": 5.0
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.22,
+            "pcie_util_pct": 0.9,
+            "sw_power_cap_pct": 5.0,
+            "mean_sm_mhz": 2709.7
+          }
+        }
+      ],
+      "frame_stats": {
+        "shape": [
+          81,
+          480,
+          832,
+          3
+        ],
+        "mean_u8": 166.35,
+        "std_u8": 56.61,
+        "min_u8": 0,
+        "max_u8": 255
+      },
+      "lora_fuse": null,
+      "quality_vs_bf16_ref": null,
+      "ref_saved": "/data2/koi/worktrees/zipomni/results/v2/refs/wan21_20nfe_bf16.npz"
+    },
+    {
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "variant": "sage1_20nfe",
+      "num_gpus": 1,
+      "protocol": {
+        "height": 480,
+        "width": 832,
+        "num_frames": 81,
+        "nfe": 20,
+        "guidance_scale": 5.0,
+        "flow_shift": null,
+        "seed": 42,
+        "prompt_id": "dit_t2v_01",
+        "seq_len": 32760
+      },
+      "cold_load_s": 3.042,
+      "steady_e2e_s": 85.287,
+      "stage_s": {
+        "TEXT_ENCODER": 7.1877,
+        "DIT_GEN": 69.128,
+        "VAE_DECODE": 8.9661
+      },
+      "stage_pct": {
+        "TEXT_ENCODER": 8.4,
+        "DIT_GEN": 81.1,
+        "VAE_DECODE": 10.5
+      },
+      "step_ms_median": 3460.85,
+      "step_ms_mean": 3456.38,
+      "peak_vram_gib": [
+        13.747
+      ],
+      "telemetry": {
+        "total_energy_j": 35083.03,
+        "mean_power_w": 411.5,
+        "peak_power_w": 477.1,
+        "mean_sm_clock_mhz": 2580.9,
+        "busy_mean_sm_clock_mhz": 2576.9,
+        "sw_power_cap_pct": 81.03
+      },
+      "stages_detail": [
+        {
+          "name": "TEXT_ENCODER",
+          "wall_s": 7.1877,
+          "peak_vram_gib": [
+            13.747
+          ],
+          "telemetry": {
+            "energy_j": 706.58,
+            "mean_power_w": 94.6,
+            "peak_power_w": 398.2,
+            "busy_sm_mhz": 2715.0,
+            "sw_power_cap_pct": 0.0
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 3.06,
+            "pcie_util_pct": 12.2,
+            "sw_power_cap_pct": 0.0,
+            "mean_sm_mhz": 2715.0
+          }
+        },
+        {
+          "name": "DIT_GEN",
+          "wall_s": 69.128,
+          "peak_vram_gib": [
+            13.747
+          ],
+          "telemetry": {
+            "energy_j": 30660.31,
+            "mean_power_w": 443.8,
+            "peak_power_w": 477.1,
+            "busy_sm_mhz": 2559.1,
+            "sw_power_cap_pct": 98.4
+          },
+          "bottleneck": {
+            "primary": "power_cap_throttled",
+            "achieved_tflops": 161.87,
+            "tc_util_pct": 98.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.0,
+            "pcie_util_pct": 0.0,
+            "sw_power_cap_pct": 98.4,
+            "mean_sm_mhz": 2559.1
+          }
+        },
+        {
+          "name": "VAE_DECODE",
+          "wall_s": 8.9661,
+          "peak_vram_gib": [
+            13.747
+          ],
+          "telemetry": {
+            "energy_j": 3681.32,
+            "mean_power_w": 412.6,
+            "peak_power_w": 469.2,
+            "busy_sm_mhz": 2711.0,
+            "sw_power_cap_pct": 10.9
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.22,
+            "pcie_util_pct": 0.9,
+            "sw_power_cap_pct": 10.9,
+            "mean_sm_mhz": 2711.0
+          }
+        }
+      ],
+      "frame_stats": {
+        "shape": [
+          81,
+          480,
+          832,
+          3
+        ],
+        "mean_u8": 166.39,
+        "std_u8": 56.37,
+        "min_u8": 0,
+        "max_u8": 255
+      },
+      "lora_fuse": null,
+      "quality_vs_bf16_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 33.875,
+        "mean_frame_psnr_db": 34.264,
+        "min_frame_psnr_db": 29.969,
+        "mean_ssim": 0.96226,
+        "min_ssim": 0.93748,
+        "lpips_alex": 0.02219,
+        "mae_u8": 2.5908,
+        "max_abs_diff_u8": 237
+      }
+    },
+    {
+      "model_key": "wan21",
+      "model_name": "Wan2.1-T2V-1.3B",
+      "variant": "bf16_4step_distill",
+      "num_gpus": 1,
+      "protocol": {
+        "height": 480,
+        "width": 832,
+        "num_frames": 81,
+        "nfe": 4,
+        "guidance_scale": 1.0,
+        "flow_shift": 5.0,
+        "seed": 42,
+        "prompt_id": "dit_t2v_01",
+        "seq_len": 32760
+      },
+      "cold_load_s": 3.073,
+      "steady_e2e_s": 24.925,
+      "stage_s": {
+        "TEXT_ENCODER": 6.94,
+        "DIT_GEN": 9.0006,
+        "VAE_DECODE": 8.9824
+      },
+      "stage_pct": {
+        "TEXT_ENCODER": 27.8,
+        "DIT_GEN": 36.1,
+        "VAE_DECODE": 36.0
+      },
+      "step_ms_median": 2249.87,
+      "step_ms_mean": 2250.07,
+      "peak_vram_gib": [
+        13.756
+      ],
+      "telemetry": {
+        "total_energy_j": 8196.49,
+        "mean_power_w": 329.6,
+        "peak_power_w": 457.6,
+        "mean_sm_clock_mhz": 2688.3,
+        "busy_mean_sm_clock_mhz": 2707.3,
+        "sw_power_cap_pct": 32.23
+      },
+      "stages_detail": [
+        {
+          "name": "TEXT_ENCODER",
+          "wall_s": 6.94,
+          "peak_vram_gib": [
+            13.756
+          ],
+          "telemetry": {
+            "energy_j": 668.58,
+            "mean_power_w": 96.2,
+            "peak_power_w": 149.4,
+            "busy_sm_mhz": 2730.0,
+            "sw_power_cap_pct": 0.0
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 3.17,
+            "pcie_util_pct": 12.7,
+            "sw_power_cap_pct": 0.0,
+            "mean_sm_mhz": 2730.0
+          }
+        },
+        {
+          "name": "DIT_GEN",
+          "wall_s": 9.0006,
+          "peak_vram_gib": [
+            13.756
+          ],
+          "telemetry": {
+            "energy_j": 3869.4,
+            "mean_power_w": 430.5,
+            "peak_power_w": 457.6,
+            "busy_sm_mhz": 2699.1,
+            "sw_power_cap_pct": 78.6
+          },
+          "bottleneck": {
+            "primary": "power_cap_throttled",
+            "achieved_tflops": 124.32,
+            "tc_util_pct": 75.3,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.0,
+            "pcie_util_pct": 0.0,
+            "sw_power_cap_pct": 78.6,
+            "mean_sm_mhz": 2699.1
+          }
+        },
+        {
+          "name": "VAE_DECODE",
+          "wall_s": 8.9824,
+          "peak_vram_gib": [
+            13.756
+          ],
+          "telemetry": {
+            "energy_j": 3641.6,
+            "mean_power_w": 405.4,
+            "peak_power_w": 438.7,
+            "busy_sm_mhz": 2714.4,
+            "sw_power_cap_pct": 10.3
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.22,
+            "pcie_util_pct": 0.9,
+            "sw_power_cap_pct": 10.3,
+            "mean_sm_mhz": 2714.4
+          }
+        }
+      ],
+      "frame_stats": {
+        "shape": [
+          81,
+          480,
+          832,
+          3
+        ],
+        "mean_u8": 103.08,
+        "std_u8": 73.21,
+        "min_u8": 0,
+        "max_u8": 255
+      },
+      "lora_fuse": {
+        "lora_path": "/data2/koi/omni_models/loras/Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+        "strength": 1.0,
+        "raw_keys": 1099,
+        "merged_lora_layers": 306,
+        "merged_bias_diffs": 337,
+        "merged_weight_diffs": 150,
+        "skipped_norm_diffs": 0,
+        "unmapped_keys": [],
+        "max_rel_weight_delta": 0.0085
+      },
+      "quality_vs_bf16_ref": null,
+      "ref_saved": "/data2/koi/worktrees/zipomni/results/v2/refs/wan21_4step_bf16.npz"
+    },
+    {
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "variant": "bf16_20nfe",
+      "num_gpus": 1,
+      "protocol": {
+        "height": 704,
+        "width": 1280,
+        "num_frames": 49,
+        "nfe": 20,
+        "guidance_scale": 5.0,
+        "flow_shift": null,
+        "seed": 42,
+        "prompt_id": "dit_t2v_01",
+        "seq_len": 11440
+      },
+      "cold_load_s": 16.968,
+      "steady_e2e_s": 90.596,
+      "stage_s": {
+        "TEXT_ENCODER": 6.438,
+        "DIT_GEN": 57.764,
+        "VAE_DECODE": 26.3903
+      },
+      "stage_pct": {
+        "TEXT_ENCODER": 7.1,
+        "DIT_GEN": 63.8,
+        "VAE_DECODE": 29.1
+      },
+      "step_ms_median": 2891.29,
+      "step_ms_mean": 2888.18,
+      "peak_vram_gib": [
+        20.442
+      ],
+      "telemetry": {
+        "total_energy_j": 37220.41,
+        "mean_power_w": 411.1,
+        "peak_power_w": 462.9,
+        "mean_sm_clock_mhz": 2678.5,
+        "busy_mean_sm_clock_mhz": 2682.8,
+        "sw_power_cap_pct": 87.82
+      },
+      "stages_detail": [
+        {
+          "name": "TEXT_ENCODER",
+          "wall_s": 6.438,
+          "peak_vram_gib": [
+            20.442
+          ],
+          "telemetry": {
+            "energy_j": 614.11,
+            "mean_power_w": 95.7,
+            "peak_power_w": 114.2,
+            "busy_sm_mhz": 2730.0,
+            "sw_power_cap_pct": 0.0
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 3.42,
+            "pcie_util_pct": 13.7,
+            "sw_power_cap_pct": 0.0,
+            "mean_sm_mhz": 2730.0
+          }
+        },
+        {
+          "name": "DIT_GEN",
+          "wall_s": 57.764,
+          "peak_vram_gib": [
+            20.442
+          ],
+          "telemetry": {
+            "energy_j": 25297.44,
+            "mean_power_w": 438.1,
+            "peak_power_w": 455.2,
+            "busy_sm_mhz": 2680.0,
+            "sw_power_cap_pct": 98.5
+          },
+          "bottleneck": {
+            "primary": "power_cap_throttled",
+            "achieved_tflops": 102.19,
+            "tc_util_pct": 61.9,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.0,
+            "pcie_util_pct": 0.0,
+            "sw_power_cap_pct": 98.5,
+            "mean_sm_mhz": 2680.0
+          }
+        },
+        {
+          "name": "VAE_DECODE",
+          "wall_s": 26.3903,
+          "peak_vram_gib": [
+            20.442
+          ],
+          "telemetry": {
+            "energy_j": 11291.91,
+            "mean_power_w": 428.0,
+            "peak_power_w": 462.9,
+            "busy_sm_mhz": 2687.4,
+            "sw_power_cap_pct": 85.7
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.08,
+            "pcie_util_pct": 0.3,
+            "sw_power_cap_pct": 85.7,
+            "mean_sm_mhz": 2687.4
+          }
+        }
+      ],
+      "frame_stats": {
+        "shape": [
+          49,
+          704,
+          1280,
+          3
+        ],
+        "mean_u8": 215.42,
+        "std_u8": 48.56,
+        "min_u8": 0,
+        "max_u8": 255
+      },
+      "lora_fuse": null,
+      "quality_vs_bf16_ref": null,
+      "ref_saved": "/data2/koi/worktrees/zipomni/results/v2/refs/wan22_20nfe_bf16.npz"
+    },
+    {
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "variant": "sage1_20nfe",
+      "num_gpus": 1,
+      "protocol": {
+        "height": 704,
+        "width": 1280,
+        "num_frames": 49,
+        "nfe": 20,
+        "guidance_scale": 5.0,
+        "flow_shift": null,
+        "seed": 42,
+        "prompt_id": "dit_t2v_01",
+        "seq_len": 11440
+      },
+      "cold_load_s": 4.655,
+      "steady_e2e_s": 86.273,
+      "stage_s": {
+        "TEXT_ENCODER": 6.6618,
+        "DIT_GEN": 53.2186,
+        "VAE_DECODE": 26.3887
+      },
+      "stage_pct": {
+        "TEXT_ENCODER": 7.7,
+        "DIT_GEN": 61.7,
+        "VAE_DECODE": 30.6
+      },
+      "step_ms_median": 2663.49,
+      "step_ms_mean": 2660.91,
+      "peak_vram_gib": [
+        20.442
+      ],
+      "telemetry": {
+        "total_energy_j": 35873.52,
+        "mean_power_w": 416.2,
+        "peak_power_w": 461.0,
+        "mean_sm_clock_mhz": 2641.5,
+        "busy_mean_sm_clock_mhz": 2642.8,
+        "sw_power_cap_pct": 84.13
+      },
+      "stages_detail": [
+        {
+          "name": "TEXT_ENCODER",
+          "wall_s": 6.6618,
+          "peak_vram_gib": [
+            20.442
+          ],
+          "telemetry": {
+            "energy_j": 663.62,
+            "mean_power_w": 100.0,
+            "peak_power_w": 150.5,
+            "busy_sm_mhz": 2624.2,
+            "sw_power_cap_pct": 0.0
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 3.3,
+            "pcie_util_pct": 13.2,
+            "sw_power_cap_pct": 0.0,
+            "mean_sm_mhz": 2624.2
+          }
+        },
+        {
+          "name": "DIT_GEN",
+          "wall_s": 53.2186,
+          "peak_vram_gib": [
+            20.442
+          ],
+          "telemetry": {
+            "energy_j": 23719.38,
+            "mean_power_w": 445.8,
+            "peak_power_w": 461.0,
+            "busy_sm_mhz": 2624.3,
+            "sw_power_cap_pct": 99.6
+          },
+          "bottleneck": {
+            "primary": "power_cap_throttled",
+            "achieved_tflops": 110.92,
+            "tc_util_pct": 67.1,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.0,
+            "pcie_util_pct": 0.0,
+            "sw_power_cap_pct": 99.6,
+            "mean_sm_mhz": 2624.3
+          }
+        },
+        {
+          "name": "VAE_DECODE",
+          "wall_s": 26.3887,
+          "peak_vram_gib": [
+            20.442
+          ],
+          "telemetry": {
+            "energy_j": 11474.16,
+            "mean_power_w": 435.3,
+            "peak_power_w": 456.6,
+            "busy_sm_mhz": 2680.5,
+            "sw_power_cap_pct": 73.8
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.08,
+            "pcie_util_pct": 0.3,
+            "sw_power_cap_pct": 73.8,
+            "mean_sm_mhz": 2680.5
+          }
+        }
+      ],
+      "frame_stats": {
+        "shape": [
+          49,
+          704,
+          1280,
+          3
+        ],
+        "mean_u8": 215.31,
+        "std_u8": 48.65,
+        "min_u8": 0,
+        "max_u8": 255
+      },
+      "lora_fuse": null,
+      "quality_vs_bf16_ref": {
+        "pixel_identical": false,
+        "global_psnr_db": 31.515,
+        "mean_frame_psnr_db": 31.596,
+        "min_frame_psnr_db": 30.084,
+        "mean_ssim": 0.96969,
+        "min_ssim": 0.96378,
+        "lpips_alex": 0.0274,
+        "mae_u8": 1.9695,
+        "max_abs_diff_u8": 255
+      }
+    },
+    {
+      "model_key": "wan22",
+      "model_name": "Wan2.2-TI2V-5B",
+      "variant": "bf16_4step_distill",
+      "num_gpus": 1,
+      "protocol": {
+        "height": 704,
+        "width": 1280,
+        "num_frames": 49,
+        "nfe": 4,
+        "guidance_scale": 1.0,
+        "flow_shift": 5.0,
+        "seed": 42,
+        "prompt_id": "dit_t2v_01",
+        "seq_len": 11440
+      },
+      "cold_load_s": 5.078,
+      "steady_e2e_s": 38.633,
+      "stage_s": {
+        "TEXT_ENCODER": 6.5666,
+        "DIT_GEN": 5.7475,
+        "VAE_DECODE": 26.3162
+      },
+      "stage_pct": {
+        "TEXT_ENCODER": 17.0,
+        "DIT_GEN": 14.9,
+        "VAE_DECODE": 68.1
+      },
+      "step_ms_median": 1437.46,
+      "step_ms_mean": 1436.77,
+      "peak_vram_gib": [
+        20.442
+      ],
+      "telemetry": {
+        "total_energy_j": 14512.74,
+        "mean_power_w": 376.5,
+        "peak_power_w": 455.1,
+        "mean_sm_clock_mhz": 2686.4,
+        "busy_mean_sm_clock_mhz": 2699.8,
+        "sw_power_cap_pct": 61.0
+      },
+      "stages_detail": [
+        {
+          "name": "TEXT_ENCODER",
+          "wall_s": 6.5666,
+          "peak_vram_gib": [
+            20.442
+          ],
+          "telemetry": {
+            "energy_j": 683.52,
+            "mean_power_w": 104.5,
+            "peak_power_w": 196.1,
+            "busy_sm_mhz": 2625.0,
+            "sw_power_cap_pct": 0.0
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 3.35,
+            "pcie_util_pct": 13.4,
+            "sw_power_cap_pct": 0.0,
+            "mean_sm_mhz": 2625.0
+          }
+        },
+        {
+          "name": "DIT_GEN",
+          "wall_s": 5.7475,
+          "peak_vram_gib": [
+            20.442
+          ],
+          "telemetry": {
+            "energy_j": 2451.58,
+            "mean_power_w": 427.5,
+            "peak_power_w": 451.0,
+            "busy_sm_mhz": 2701.4,
+            "sw_power_cap_pct": 60.4
+          },
+          "bottleneck": {
+            "primary": "power_cap_throttled",
+            "achieved_tflops": 102.7,
+            "tc_util_pct": 62.2,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.0,
+            "pcie_util_pct": 0.0,
+            "sw_power_cap_pct": 60.4,
+            "mean_sm_mhz": 2701.4
+          }
+        },
+        {
+          "name": "VAE_DECODE",
+          "wall_s": 26.3162,
+          "peak_vram_gib": [
+            20.442
+          ],
+          "telemetry": {
+            "energy_j": 11361.81,
+            "mean_power_w": 432.3,
+            "peak_power_w": 455.1,
+            "busy_sm_mhz": 2699.4,
+            "sw_power_cap_pct": 76.1
+          },
+          "bottleneck": {
+            "primary": "mixed_or_memory_latency",
+            "achieved_tflops": 0.0,
+            "tc_util_pct": 0.0,
+            "achieved_hbm_gbs": 0.0,
+            "hbm_util_pct": 0.0,
+            "achieved_pcie_gbs": 0.08,
+            "pcie_util_pct": 0.3,
+            "sw_power_cap_pct": 76.1,
+            "mean_sm_mhz": 2699.4
+          }
+        }
+      ],
+      "frame_stats": {
+        "shape": [
+          49,
+          704,
+          1280,
+          3
+        ],
+        "mean_u8": 119.19,
+        "std_u8": 38.81,
+        "min_u8": 3,
+        "max_u8": 255
+      },
+      "lora_fuse": {
+        "lora_path": "/data2/koi/omni_models/loras/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+        "strength": 1.0,
+        "raw_keys": 1099,
+        "merged_lora_layers": 306,
+        "merged_bias_diffs": 337,
+        "merged_weight_diffs": 150,
+        "skipped_norm_diffs": 0,
+        "unmapped_keys": [],
+        "max_rel_weight_delta": 0.0031
+      },
+      "quality_vs_bf16_ref": null,
+      "ref_saved": "/data2/koi/worktrees/zipomni/results/v2/refs/wan22_4step_bf16.npz"
+    }
+  ]
+}

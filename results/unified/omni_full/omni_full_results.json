@@ -1,0 +1,1950 @@
+{
+  "timestamp": "2026-12-19T11:50:40+0800",
+  "runtime_unit": {
+    "vmm": {
+      "device": "cuda:0",
+      "slab_mib": 2,
+      "physical_pool_gib": 4.0,
+      "total_virtual_reserved_gib": 12.0,
+      "oversubscription_ratio": 3.0,
+      "peak_physical_used_gib": 4.0,
+      "num_remap_events": 6,
+      "total_remap_ms": 339.305,
+      "regions": {
+        "THINKER_KV": {
+          "va_base_hex": "0x402000000",
+          "max_mib": 4096,
+          "mapped_mib": 0
+        },
+        "TALKER_KV": {
+          "va_base_hex": "0x502000000",
+          "max_mib": 2048,
+          "mapped_mib": 512
+        },
+        "DIT_WORK": {
+          "va_base_hex": "0x582000000",
+          "max_mib": 4096,
+          "mapped_mib": 0
+        },
+        "VAE_WORK": {
+          "va_base_hex": "0x682000000",
+          "max_mib": 2048,
+          "mapped_mib": 0
+        }
+      },
+      "zero_va_pointer_churn": true,
+      "events": [
+        {
+          "stage": "THINKER_KV",
+          "target_slabs": 1536,
+          "delta_slabs": 1536,
+          "reclaimed_slabs": 0,
+          "free_slabs": 512,
+          "remap_ms": 74.77
+        },
+        {
+          "stage": "TALKER_KV",
+          "target_slabs": 512,
+          "delta_slabs": 512,
+          "reclaimed_slabs": 0,
+          "free_slabs": 0,
+          "remap_ms": 25.541
+        },
+        {
+          "stage": "DIT_WORK",
+          "target_slabs": 1792,
+          "delta_slabs": 1792,
+          "reclaimed_slabs": 1792,
+          "free_slabs": 0,
+          "remap_ms": 126.444
+        },
+        {
+          "stage": "VAE_WORK",
+          "target_slabs": 1024,
+          "delta_slabs": 1024,
+          "reclaimed_slabs": 0,
+          "free_slabs": 768,
+          "remap_ms": 46.445
+        }
+      ]
+    },
+    "green_ctx": {
+      "total_sms": 128,
+      "heavy_sms": 96,
+      "light_sms": 32,
+      "create_ms": 18.145,
+      "handoff_full_to_part_us_median": 5.92,
+      "handoff_part_to_full_us_median": 8.24,
+      "admission_checks": {
+        "r0.15_B1": {
+          "admitted": false,
+          "reason": "below_crossover(r=0.150<=r_admit=0.360)"
+        },
+        "r0.80_B1": {
+          "admitted": true,
+          "reason": "admitted(r=0.800>r_admit=0.360)"
+        },
+        "r0.80_B4": {
+          "admitted": false,
+          "reason": "batch_saturated(B=4>=4)"
+        }
+      },
+      "coexec_microbench": {
+        "serial_128sm_ms": 19.72,
+        "green_96_32_ms": 16.63,
+        "speedup": 1.186
+      }
+    }
+  },
+  "qwen25_3b": {
+    "model": "Qwen2.5-Omni-3B",
+    "runs_1g": [
+      {
+        "label": "1G_hf_bf16",
+        "num_gpus": 1,
+        "policy": "bf16",
+        "cold_load_s": 6.88,
+        "mean_e2e_s": 7.665,
+        "mean_ttft_ms": 114.78,
+        "mean_tpot_eager_ms": 24.73,
+        "mean_tpot_graph_ms": 12.44,
+        "mean_decode_graph_tok_s": 80.4,
+        "mean_itl_p99_graph_ms": 12.79,
+        "peak_vram_gib": 12.001,
+        "mean_power_w": 136.3,
+        "mean_energy_j": 1038.7,
+        "mean_top1_pct": 100.0,
+        "mean_top64_kl": 0.0,
+        "mean_audio_mcd_db": 0.0,
+        "mean_audio_mel_cos": 1.0,
+        "mean_audio_mad": 0.0,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 7.515,
+            "ttft_ms": 32.27,
+            "tpot_ms": 24.12,
+            "itl_p99_ms": 26.24,
+            "ttfa_s": 7.513,
+            "rtf": 1.253,
+            "gen_tokens": 64,
+            "peak_vram_gib": 11.475,
+            "telemetry": {
+              "total_energy_j": 961.64,
+              "mean_power_w": 128.6,
+              "peak_power_w": 428.4,
+              "mean_sm_clock_mhz": 2599.2,
+              "busy_mean_sm_clock_mhz": 2670.0,
+              "sw_power_cap_pct": 5.65
+            },
+            "logit_quality": {
+              "top1_agree_pct": 100.0,
+              "top64_kl": 0.0,
+              "cos_sim": 1.0,
+              "rel_l2": 0.0
+            },
+            "audio_quality": {
+              "mad": 0.0,
+              "mcd_db": 0.0,
+              "mcd_unaligned_db": 0.0,
+              "log_mel_cosine": 1.0,
+              "snr_db": 99.99,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, you see, pipeline parallelism in large multimodal transformers means that the model is divided into smaller parts. When these parts ar"
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 7.847,
+            "ttft_ms": 246.77,
+            "tpot_ms": 25.01,
+            "itl_p99_ms": 32.02,
+            "ttfa_s": 7.845,
+            "rtf": 1.308,
+            "gen_tokens": 64,
+            "peak_vram_gib": 12.001,
+            "telemetry": {
+              "total_energy_j": 1103.23,
+              "mean_power_w": 141.6,
+              "peak_power_w": 428.4,
+              "mean_sm_clock_mhz": 2625.1,
+              "busy_mean_sm_clock_mhz": 2696.9,
+              "sw_power_cap_pct": 4.78
+            },
+            "logit_quality": {
+              "top1_agree_pct": 100.0,
+              "top64_kl": 0.0,
+              "cos_sim": 1.0,
+              "rel_l2": 0.0
+            },
+            "audio_quality": {
+              "mad": 0.0,
+              "mcd_db": 0.0,
+              "mcd_unaligned_db": 0.0,
+              "log_mel_cosine": 1.0,
+              "snr_db": 99.99,
+              "len_ratio": 1.0
+            },
+            "text_preview": "The waterfront skyline in this image shows a row of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, but s"
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 7.634,
+            "ttft_ms": 65.3,
+            "tpot_ms": 25.06,
+            "itl_p99_ms": 26.06,
+            "ttfa_s": 7.632,
+            "rtf": 1.272,
+            "gen_tokens": 64,
+            "peak_vram_gib": 11.518,
+            "telemetry": {
+              "total_energy_j": 1051.16,
+              "mean_power_w": 138.6,
+              "peak_power_w": 426.4,
+              "mean_sm_clock_mhz": 2593.0,
+              "busy_mean_sm_clock_mhz": 2686.7,
+              "sw_power_cap_pct": 4.9
+            },
+            "logit_quality": {
+              "top1_agree_pct": 100.0,
+              "top64_kl": 0.0,
+              "cos_sim": 1.0,
+              "rel_l2": 0.0
+            },
+            "audio_quality": {
+              "mad": 0.0,
+              "mcd_db": 0.0,
+              "mcd_unaligned_db": 0.0,
+              "log_mel_cosine": 1.0,
+              "snr_db": 99.99,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, it's hard to give a really detailed description just from a 5 - second clip. But generally, if it's a simple melody, the rhythm might "
+          }
+        ],
+        "thinker_graph_runs": [
+          {
+            "prompt_id": "text_decode_01",
+            "prefill_ms": 26.49,
+            "graph_tpot_ms": 12.442,
+            "graph_itl_p99_ms": 12.951,
+            "graph_tok_per_s": 80.37,
+            "capture_ms": 136.29
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "prefill_ms": 225.55,
+            "graph_tpot_ms": 12.446,
+            "graph_itl_p99_ms": 12.633,
+            "graph_tok_per_s": 80.34,
+            "capture_ms": 136.29
+          }
+        ]
+      },
+      {
+        "label": "1G_zipomni_ultrafid",
+        "num_gpus": 1,
+        "policy": "ultrafid",
+        "cold_load_s": 3.4,
+        "mean_e2e_s": 7.478,
+        "mean_ttft_ms": 112.02,
+        "mean_tpot_eager_ms": 25.11,
+        "mean_tpot_graph_ms": 10.04,
+        "mean_decode_graph_tok_s": 99.6,
+        "mean_itl_p99_graph_ms": 10.29,
+        "peak_vram_gib": 9.513,
+        "mean_power_w": 123.3,
+        "mean_energy_j": 915.3,
+        "mean_top1_pct": 95.83,
+        "mean_top64_kl": 0.00264,
+        "mean_audio_mcd_db": 5.423,
+        "mean_audio_mel_cos": 0.98845,
+        "mean_audio_mad": 0.07469,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 7.191,
+            "ttft_ms": 45.18,
+            "tpot_ms": 24.44,
+            "itl_p99_ms": 24.9,
+            "ttfa_s": 7.189,
+            "rtf": 1.199,
+            "gen_tokens": 64,
+            "peak_vram_gib": 8.948,
+            "telemetry": {
+              "total_energy_j": 820.4,
+              "mean_power_w": 114.9,
+              "peak_power_w": 429.0,
+              "mean_sm_clock_mhz": 2528.4,
+              "busy_mean_sm_clock_mhz": 0.0,
+              "sw_power_cap_pct": 6.25
+            },
+            "logit_quality": {
+              "top1_agree_pct": 95.312,
+              "top64_kl": 0.00305,
+              "cos_sim": 0.999705,
+              "rel_l2": 0.023592
+            },
+            "audio_quality": {
+              "mad": 0.08354,
+              "rmse": 0.116662,
+              "snr_db": -2.6,
+              "mcd_db": 6.9704,
+              "mcd_unaligned_db": 9.9856,
+              "log_mel_cosine": 0.98613,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, you see, pipeline parallelism in large multimodal transformers means that the model is divided into smaller parts. When you have two G"
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 7.561,
+            "ttft_ms": 223.94,
+            "tpot_ms": 24.45,
+            "itl_p99_ms": 26.69,
+            "ttfa_s": 7.558,
+            "rtf": 1.26,
+            "gen_tokens": 64,
+            "peak_vram_gib": 9.513,
+            "telemetry": {
+              "total_energy_j": 978.64,
+              "mean_power_w": 130.6,
+              "peak_power_w": 429.1,
+              "mean_sm_clock_mhz": 2606.8,
+              "busy_mean_sm_clock_mhz": 2741.5,
+              "sw_power_cap_pct": 5.61
+            },
+            "logit_quality": {
+              "top1_agree_pct": 96.875,
+              "top64_kl": 0.002259,
+              "cos_sim": 0.999766,
+              "rel_l2": 0.020436
+            },
+            "audio_quality": {
+              "mad": 0.084025,
+              "rmse": 0.127859,
+              "snr_db": -2.73,
+              "mcd_db": 3.6846,
+              "mcd_unaligned_db": 7.5956,
+              "log_mel_cosine": 0.99494,
+              "len_ratio": 1.0
+            },
+            "text_preview": "The waterfront skyline in this image shows a row of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, but s"
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 7.681,
+            "ttft_ms": 66.93,
+            "tpot_ms": 26.44,
+            "itl_p99_ms": 26.95,
+            "ttfa_s": 7.679,
+            "rtf": 1.28,
+            "gen_tokens": 64,
+            "peak_vram_gib": 9.032,
+            "telemetry": {
+              "total_energy_j": 946.85,
+              "mean_power_w": 124.3,
+              "peak_power_w": 429.2,
+              "mean_sm_clock_mhz": 2577.6,
+              "busy_mean_sm_clock_mhz": 2724.6,
+              "sw_power_cap_pct": 8.12
+            },
+            "logit_quality": {
+              "top1_agree_pct": 95.312,
+              "top64_kl": 0.00261,
+              "cos_sim": 0.99973,
+              "rel_l2": 0.020604
+            },
+            "audio_quality": {
+              "mad": 0.056512,
+              "rmse": 0.100236,
+              "snr_db": -2.52,
+              "mcd_db": 5.6126,
+              "mcd_unaligned_db": 9.8539,
+              "log_mel_cosine": 0.98429,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, it's hard to really describe the acoustic rhythm, pitch contour, and cadence just from a 5 - second audio clip. But generally, if it's"
+          }
+        ],
+        "thinker_graph_runs": [
+          {
+            "prompt_id": "text_decode_01",
+            "prefill_ms": 43.53,
+            "graph_tpot_ms": 10.031,
+            "graph_itl_p99_ms": 10.494,
+            "graph_tok_per_s": 99.69,
+            "capture_ms": 139.56
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "prefill_ms": 216.09,
+            "graph_tpot_ms": 10.048,
+            "graph_itl_p99_ms": 10.084,
+            "graph_tok_per_s": 99.52,
+            "capture_ms": 139.56
+          }
+        ]
+      },
+      {
+        "label": "1G_zipomni_balanced",
+        "num_gpus": 1,
+        "policy": "balanced",
+        "cold_load_s": 3.4,
+        "mean_e2e_s": 7.623,
+        "mean_ttft_ms": 109.27,
+        "mean_tpot_eager_ms": 24.48,
+        "mean_tpot_graph_ms": 10.04,
+        "mean_decode_graph_tok_s": 99.6,
+        "mean_itl_p99_graph_ms": 10.28,
+        "peak_vram_gib": 9.167,
+        "mean_power_w": 124.2,
+        "mean_energy_j": 941.8,
+        "mean_top1_pct": 95.83,
+        "mean_top64_kl": 0.00264,
+        "mean_audio_mcd_db": 5.68,
+        "mean_audio_mel_cos": 0.98631,
+        "mean_audio_mad": 0.08535,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 7.436,
+            "ttft_ms": 45.13,
+            "tpot_ms": 24.33,
+            "itl_p99_ms": 24.98,
+            "ttfa_s": 7.434,
+            "rtf": 1.239,
+            "gen_tokens": 64,
+            "peak_vram_gib": 8.648,
+            "telemetry": {
+              "total_energy_j": 906.77,
+              "mean_power_w": 122.6,
+              "peak_power_w": 426.7,
+              "mean_sm_clock_mhz": 2542.6,
+              "busy_mean_sm_clock_mhz": 2660.0,
+              "sw_power_cap_pct": 3.36
+            },
+            "logit_quality": {
+              "top1_agree_pct": 95.312,
+              "top64_kl": 0.00305,
+              "cos_sim": 0.999705,
+              "rel_l2": 0.023592
+            },
+            "audio_quality": {
+              "mad": 0.084628,
+              "rmse": 0.121077,
+              "snr_db": -2.92,
+              "mcd_db": 4.7142,
+              "mcd_unaligned_db": 9.8076,
+              "log_mel_cosine": 0.99113,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, you see, pipeline parallelism in large multimodal transformers means that the model is divided into smaller parts. When you have two G"
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 7.629,
+            "ttft_ms": 217.88,
+            "tpot_ms": 24.56,
+            "itl_p99_ms": 26.8,
+            "ttfa_s": 7.626,
+            "rtf": 1.271,
+            "gen_tokens": 64,
+            "peak_vram_gib": 9.167,
+            "telemetry": {
+              "total_energy_j": 947.9,
+              "mean_power_w": 124.7,
+              "peak_power_w": 429.4,
+              "mean_sm_clock_mhz": 2605.0,
+              "busy_mean_sm_clock_mhz": 2661.4,
+              "sw_power_cap_pct": 2.61
+            },
+            "logit_quality": {
+              "top1_agree_pct": 96.875,
+              "top64_kl": 0.002259,
+              "cos_sim": 0.999766,
+              "rel_l2": 0.020436
+            },
+            "audio_quality": {
+              "mad": 0.099535,
+              "rmse": 0.140113,
+              "snr_db": -3.53,
+              "mcd_db": 4.4153,
+              "mcd_unaligned_db": 10.1277,
+              "log_mel_cosine": 0.99313,
+              "len_ratio": 1.0
+            },
+            "text_preview": "The waterfront skyline in this image shows a row of tall buildings with a mix of lit and unlit windows. The buildings are mostly dark, but s"
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 7.805,
+            "ttft_ms": 64.8,
+            "tpot_ms": 24.54,
+            "itl_p99_ms": 25.03,
+            "ttfa_s": 7.802,
+            "rtf": 1.301,
+            "gen_tokens": 64,
+            "peak_vram_gib": 8.684,
+            "telemetry": {
+              "total_energy_j": 970.6,
+              "mean_power_w": 125.2,
+              "peak_power_w": 428.9,
+              "mean_sm_clock_mhz": 2583.3,
+              "busy_mean_sm_clock_mhz": 2738.2,
+              "sw_power_cap_pct": 6.71
+            },
+            "logit_quality": {
+              "top1_agree_pct": 95.312,
+              "top64_kl": 0.00261,
+              "cos_sim": 0.99973,
+              "rel_l2": 0.020604
+            },
+            "audio_quality": {
+              "mad": 0.0719,
+              "rmse": 0.110277,
+              "snr_db": -3.35,
+              "mcd_db": 7.9109,
+              "mcd_unaligned_db": 10.402,
+              "log_mel_cosine": 0.97468,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, it's hard to really describe the acoustic rhythm, pitch contour, and cadence just from a 5 - second audio clip. But generally, if it's"
+          }
+        ],
+        "thinker_graph_runs": [
+          {
+            "prompt_id": "text_decode_01",
+            "prefill_ms": 44.14,
+            "graph_tpot_ms": 10.028,
+            "graph_itl_p99_ms": 10.483,
+            "graph_tok_per_s": 99.72,
+            "capture_ms": 145.24
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "prefill_ms": 218.03,
+            "graph_tpot_ms": 10.06,
+            "graph_itl_p99_ms": 10.085,
+            "graph_tok_per_s": 99.4,
+            "capture_ms": 145.24
+          }
+        ]
+      }
+    ],
+    "runs_2g_stagepp": [
+      {
+        "label": "2G_disagg_bf16_mp_stagepp",
+        "num_gpus": 2,
+        "mode": "bf16",
+        "use_zipact": false,
+        "cold_load_s": 6.8,
+        "mean_e2e_s": 7.437,
+        "mean_ttft_ms": 163.03,
+        "mean_tpot_ms": 32.94,
+        "mean_ttfa_s": 2.072,
+        "mean_rtf": 1.239,
+        "peak_vram_max_gib": 9.4,
+        "peak_vram_sum_gib": 11.979,
+        "mean_power_w": 210.3,
+        "mean_energy_j": 1562.8,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 6.967,
+            "ttft_ms": 31.41,
+            "tpot_ms": 22.54,
+            "ttfa_s": 1.607,
+            "rtf": 1.161,
+            "peak_vram_gib": [
+              8.915,
+              2.565
+            ],
+            "telemetry": {
+              "total_energy_j": 1472.99,
+              "mean_power_w": 212.3,
+              "peak_power_w": 580.2,
+              "mean_sm_clock_mhz": 2573.6,
+              "busy_mean_sm_clock_mhz": 2603.6,
+              "sw_power_cap_pct": 2.69
+            }
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 7.747,
+            "ttft_ms": 308.1,
+            "tpot_ms": 38.88,
+            "ttfa_s": 2.421,
+            "rtf": 1.291,
+            "peak_vram_gib": [
+              9.4,
+              2.579
+            ],
+            "telemetry": {
+              "total_energy_j": 1582.39,
+              "mean_power_w": 204.3,
+              "peak_power_w": 557.4,
+              "mean_sm_clock_mhz": 2591.1,
+              "busy_mean_sm_clock_mhz": 2724.4,
+              "sw_power_cap_pct": 5.13
+            }
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 7.598,
+            "ttft_ms": 149.59,
+            "tpot_ms": 37.39,
+            "ttfa_s": 2.188,
+            "rtf": 1.266,
+            "peak_vram_gib": [
+              9.012,
+              2.567
+            ],
+            "telemetry": {
+              "total_energy_j": 1632.95,
+              "mean_power_w": 214.3,
+              "peak_power_w": 559.9,
+              "mean_sm_clock_mhz": 2560.2,
+              "busy_mean_sm_clock_mhz": 2723.9,
+              "sw_power_cap_pct": 4.4
+            }
+          }
+        ]
+      },
+      {
+        "label": "2G_zipomni_ultrafid_mp_stagepp",
+        "num_gpus": 2,
+        "mode": "ultrafid",
+        "use_zipact": true,
+        "cold_load_s": 6.87,
+        "mean_e2e_s": 7.166,
+        "mean_ttft_ms": 155.75,
+        "mean_tpot_ms": 23.7,
+        "mean_ttfa_s": 1.921,
+        "mean_rtf": 1.195,
+        "peak_vram_max_gib": 6.894,
+        "peak_vram_sum_gib": 9.473,
+        "mean_power_w": 206.5,
+        "mean_energy_j": 1479.0,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 7.245,
+            "ttft_ms": 45.49,
+            "tpot_ms": 23.41,
+            "ttfa_s": 1.781,
+            "rtf": 1.208,
+            "peak_vram_gib": [
+              6.361,
+              2.565
+            ],
+            "telemetry": {
+              "total_energy_j": 1318.91,
+              "mean_power_w": 183.1,
+              "peak_power_w": 527.8,
+              "mean_sm_clock_mhz": 2527.5,
+              "busy_mean_sm_clock_mhz": 2745.0,
+              "sw_power_cap_pct": 3.79
+            }
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 7.131,
+            "ttft_ms": 304.73,
+            "tpot_ms": 24.05,
+            "ttfa_s": 1.995,
+            "rtf": 1.189,
+            "peak_vram_gib": [
+              6.894,
+              2.579
+            ],
+            "telemetry": {
+              "total_energy_j": 1634.79,
+              "mean_power_w": 228.7,
+              "peak_power_w": 647.5,
+              "mean_sm_clock_mhz": 2594.7,
+              "busy_mean_sm_clock_mhz": 2746.6,
+              "sw_power_cap_pct": 4.86
+            }
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 7.122,
+            "ttft_ms": 117.04,
+            "tpot_ms": 23.64,
+            "ttfa_s": 1.987,
+            "rtf": 1.187,
+            "peak_vram_gib": [
+              6.504,
+              2.567
+            ],
+            "telemetry": {
+              "total_energy_j": 1483.38,
+              "mean_power_w": 207.7,
+              "peak_power_w": 536.5,
+              "mean_sm_clock_mhz": 2554.7,
+              "busy_mean_sm_clock_mhz": 2736.9,
+              "sw_power_cap_pct": 4.86
+            }
+          }
+        ]
+      },
+      {
+        "label": "2G_zipomni_balanced_mp_stagepp",
+        "num_gpus": 2,
+        "mode": "balanced",
+        "use_zipact": true,
+        "cold_load_s": 7.1,
+        "mean_e2e_s": 7.248,
+        "mean_ttft_ms": 153.71,
+        "mean_tpot_ms": 23.89,
+        "mean_ttfa_s": 1.88,
+        "mean_rtf": 1.208,
+        "peak_vram_max_gib": 6.894,
+        "peak_vram_sum_gib": 9.17,
+        "mean_power_w": 204.5,
+        "mean_energy_j": 1481.0,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 7.072,
+            "ttft_ms": 46.01,
+            "tpot_ms": 23.78,
+            "ttfa_s": 1.727,
+            "rtf": 1.179,
+            "peak_vram_gib": [
+              6.361,
+              2.237
+            ],
+            "telemetry": {
+              "total_energy_j": 1296.57,
+              "mean_power_w": 184.4,
+              "peak_power_w": 524.1,
+              "mean_sm_clock_mhz": 2528.0,
+              "busy_mean_sm_clock_mhz": 2632.5,
+              "sw_power_cap_pct": 3.53
+            }
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 7.36,
+            "ttft_ms": 306.59,
+            "tpot_ms": 23.79,
+            "ttfa_s": 1.961,
+            "rtf": 1.227,
+            "peak_vram_gib": [
+              6.894,
+              2.276
+            ],
+            "telemetry": {
+              "total_energy_j": 1624.55,
+              "mean_power_w": 221.1,
+              "peak_power_w": 546.4,
+              "mean_sm_clock_mhz": 2587.6,
+              "busy_mean_sm_clock_mhz": 2741.2,
+              "sw_power_cap_pct": 2.87
+            }
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 7.313,
+            "ttft_ms": 108.53,
+            "tpot_ms": 24.11,
+            "ttfa_s": 1.951,
+            "rtf": 1.219,
+            "peak_vram_gib": [
+              6.504,
+              2.264
+            ],
+            "telemetry": {
+              "total_energy_j": 1521.94,
+              "mean_power_w": 207.9,
+              "peak_power_w": 521.2,
+              "mean_sm_clock_mhz": 2564.6,
+              "busy_mean_sm_clock_mhz": 2736.8,
+              "sw_power_cap_pct": 2.54
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "qwen25_7b": {
+    "model": "Qwen2.5-Omni-7B",
+    "runs_1g": [
+      {
+        "label": "1G_hf_bf16",
+        "num_gpus": 1,
+        "policy": "bf16",
+        "cold_load_s": 7.79,
+        "mean_e2e_s": 7.356,
+        "mean_ttft_ms": 126.4,
+        "mean_tpot_eager_ms": 19.6,
+        "mean_tpot_graph_ms": 19.83,
+        "mean_decode_graph_tok_s": 50.4,
+        "mean_itl_p99_graph_ms": 20.18,
+        "peak_vram_gib": 21.773,
+        "mean_power_w": 187.1,
+        "mean_energy_j": 1369.2,
+        "mean_top1_pct": 100.0,
+        "mean_top64_kl": 0.0,
+        "mean_audio_mcd_db": 0.0,
+        "mean_audio_mel_cos": 1.0,
+        "mean_audio_mad": 0.0,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 7.178,
+            "ttft_ms": 26.53,
+            "tpot_ms": 19.02,
+            "itl_p99_ms": 19.71,
+            "ttfa_s": 7.176,
+            "rtf": 1.196,
+            "gen_tokens": 64,
+            "peak_vram_gib": 21.143,
+            "telemetry": {
+              "total_energy_j": 1290.86,
+              "mean_power_w": 180.3,
+              "peak_power_w": 425.9,
+              "mean_sm_clock_mhz": 2643.7,
+              "busy_mean_sm_clock_mhz": 2715.2,
+              "sw_power_cap_pct": 11.46
+            },
+            "logit_quality": {
+              "top1_agree_pct": 100.0,
+              "top64_kl": 0.0,
+              "cos_sim": 1.0,
+              "rel_l2": 0.0
+            },
+            "audio_quality": {
+              "mad": 0.0,
+              "mcd_db": 0.0,
+              "mcd_unaligned_db": 0.0,
+              "log_mel_cosine": 1.0,
+              "snr_db": 99.99,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, you see, pipeline parallelism divides the work among multiple GPUs. Each GPU handles a part of the computation. So, it doesn't have to"
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 7.623,
+            "ttft_ms": 301.07,
+            "tpot_ms": 20.61,
+            "itl_p99_ms": 23.64,
+            "ttfa_s": 7.621,
+            "rtf": 1.271,
+            "gen_tokens": 64,
+            "peak_vram_gib": 21.773,
+            "telemetry": {
+              "total_energy_j": 1429.24,
+              "mean_power_w": 188.8,
+              "peak_power_w": 430.2,
+              "mean_sm_clock_mhz": 2633.6,
+              "busy_mean_sm_clock_mhz": 2721.4,
+              "sw_power_cap_pct": 8.2
+            },
+            "logit_quality": {
+              "top1_agree_pct": 100.0,
+              "top64_kl": 0.0,
+              "cos_sim": 1.0,
+              "rel_l2": 0.0
+            },
+            "audio_quality": {
+              "mad": 0.0,
+              "mcd_db": 0.0,
+              "mcd_unaligned_db": 0.0,
+              "log_mel_cosine": 1.0,
+              "snr_db": 99.99,
+              "len_ratio": 1.0
+            },
+            "text_preview": "The waterfront skyline has several tall buildings. They're all lit up with yellow lights, and they're different heights. Some are really tal"
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 7.268,
+            "ttft_ms": 51.59,
+            "tpot_ms": 19.16,
+            "itl_p99_ms": 19.52,
+            "ttfa_s": 7.267,
+            "rtf": 1.211,
+            "gen_tokens": 64,
+            "peak_vram_gib": 21.199,
+            "telemetry": {
+              "total_energy_j": 1387.64,
+              "mean_power_w": 192.2,
+              "peak_power_w": 431.4,
+              "mean_sm_clock_mhz": 2636.7,
+              "busy_mean_sm_clock_mhz": 2725.1,
+              "sw_power_cap_pct": 8.93
+            },
+            "logit_quality": {
+              "top1_agree_pct": 100.0,
+              "top64_kl": 0.0,
+              "cos_sim": 1.0,
+              "rel_l2": 0.0
+            },
+            "audio_quality": {
+              "mad": 0.0,
+              "mcd_db": 0.0,
+              "mcd_unaligned_db": 0.0,
+              "log_mel_cosine": 1.0,
+              "snr_db": 99.99,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, um, it's a bit hard to describe the rhythm and cadence just from this short clip. But the pitch contour seems to be relatively high, l"
+          }
+        ],
+        "thinker_graph_runs": [
+          {
+            "prompt_id": "text_decode_01",
+            "prefill_ms": 23.1,
+            "graph_tpot_ms": 19.822,
+            "graph_itl_p99_ms": 20.208,
+            "graph_tok_per_s": 50.45,
+            "capture_ms": 118.75
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "prefill_ms": 298.64,
+            "graph_tpot_ms": 19.829,
+            "graph_itl_p99_ms": 20.15,
+            "graph_tok_per_s": 50.43,
+            "capture_ms": 118.75
+          }
+        ]
+      },
+      {
+        "label": "1G_zipomni_ultrafid",
+        "num_gpus": 1,
+        "policy": "ultrafid",
+        "cold_load_s": 4.85,
+        "mean_e2e_s": 7.326,
+        "mean_ttft_ms": 120.59,
+        "mean_tpot_eager_ms": 21.1,
+        "mean_tpot_graph_ms": 14.05,
+        "mean_decode_graph_tok_s": 71.2,
+        "mean_itl_p99_graph_ms": 14.17,
+        "peak_vram_gib": 15.848,
+        "mean_power_w": 169.5,
+        "mean_energy_j": 1236.4,
+        "mean_top1_pct": 97.92,
+        "mean_top64_kl": 0.001211,
+        "mean_audio_mcd_db": 6.88,
+        "mean_audio_mel_cos": 0.98892,
+        "mean_audio_mad": 0.10609,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 7.305,
+            "ttft_ms": 40.71,
+            "tpot_ms": 20.06,
+            "itl_p99_ms": 20.9,
+            "ttfa_s": 7.303,
+            "rtf": 1.218,
+            "gen_tokens": 64,
+            "peak_vram_gib": 15.209,
+            "telemetry": {
+              "total_energy_j": 1202.2,
+              "mean_power_w": 165.0,
+              "peak_power_w": 424.7,
+              "mean_sm_clock_mhz": 2633.5,
+              "busy_mean_sm_clock_mhz": 2722.4,
+              "sw_power_cap_pct": 3.75
+            },
+            "logit_quality": {
+              "top1_agree_pct": 96.875,
+              "top64_kl": 0.001305,
+              "cos_sim": 0.999536,
+              "rel_l2": 0.025784
+            },
+            "audio_quality": {
+              "mad": 0.150634,
+              "rmse": 0.191572,
+              "snr_db": -2.66,
+              "mcd_db": 12.5777,
+              "mcd_unaligned_db": 12.6018,
+              "log_mel_cosine": 0.98689,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, you see, pipeline parallelism divides the work among multiple GPUs. Each GPU handles a part of the computation. So, it doesn't have to"
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 7.583,
+            "ttft_ms": 260.8,
+            "tpot_ms": 21.61,
+            "itl_p99_ms": 25.56,
+            "ttfa_s": 7.582,
+            "rtf": 1.264,
+            "gen_tokens": 64,
+            "peak_vram_gib": 15.848,
+            "telemetry": {
+              "total_energy_j": 1238.82,
+              "mean_power_w": 163.8,
+              "peak_power_w": 426.9,
+              "mean_sm_clock_mhz": 2640.4,
+              "busy_mean_sm_clock_mhz": 2724.8,
+              "sw_power_cap_pct": 8.55
+            },
+            "logit_quality": {
+              "top1_agree_pct": 100.0,
+              "top64_kl": 0.000916,
+              "cos_sim": 0.999575,
+              "rel_l2": 0.02569
+            },
+            "audio_quality": {
+              "mad": 0.035655,
+              "rmse": 0.067542,
+              "snr_db": -2.36,
+              "mcd_db": 4.2773,
+              "mcd_unaligned_db": 6.2663,
+              "log_mel_cosine": 0.98905,
+              "len_ratio": 1.0
+            },
+            "text_preview": "The waterfront skyline has several tall buildings. They're all lit up with yellow lights, and they're different heights. Some are really tal"
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 7.09,
+            "ttft_ms": 60.26,
+            "tpot_ms": 21.62,
+            "itl_p99_ms": 22.07,
+            "ttfa_s": 7.088,
+            "rtf": 1.182,
+            "gen_tokens": 64,
+            "peak_vram_gib": 15.274,
+            "telemetry": {
+              "total_energy_j": 1268.16,
+              "mean_power_w": 179.8,
+              "peak_power_w": 426.3,
+              "mean_sm_clock_mhz": 2633.9,
+              "busy_mean_sm_clock_mhz": 2713.1,
+              "sw_power_cap_pct": 11.27
+            },
+            "logit_quality": {
+              "top1_agree_pct": 96.875,
+              "top64_kl": 0.001411,
+              "cos_sim": 0.999632,
+              "rel_l2": 0.023313
+            },
+            "audio_quality": {
+              "mad": 0.13197,
+              "rmse": 0.171751,
+              "snr_db": -4.2,
+              "mcd_db": 3.7848,
+              "mcd_unaligned_db": 3.7848,
+              "log_mel_cosine": 0.99083,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, um, it's a bit hard to describe the rhythm and pitch contour just from listening to it for 5 seconds. But it seems like there are some"
+          }
+        ],
+        "thinker_graph_runs": [
+          {
+            "prompt_id": "text_decode_01",
+            "prefill_ms": 36.13,
+            "graph_tpot_ms": 14.049,
+            "graph_itl_p99_ms": 14.241,
+            "graph_tok_per_s": 71.18,
+            "capture_ms": 130.15
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "prefill_ms": 263.44,
+            "graph_tpot_ms": 14.059,
+            "graph_itl_p99_ms": 14.096,
+            "graph_tok_per_s": 71.13,
+            "capture_ms": 130.15
+          }
+        ]
+      },
+      {
+        "label": "1G_zipomni_balanced",
+        "num_gpus": 1,
+        "policy": "balanced",
+        "cold_load_s": 4.89,
+        "mean_e2e_s": 7.539,
+        "mean_ttft_ms": 121.59,
+        "mean_tpot_eager_ms": 20.63,
+        "mean_tpot_graph_ms": 14.06,
+        "mean_decode_graph_tok_s": 71.1,
+        "mean_itl_p99_graph_ms": 14.3,
+        "peak_vram_gib": 14.662,
+        "mean_power_w": 154.0,
+        "mean_energy_j": 1155.2,
+        "mean_top1_pct": 97.92,
+        "mean_top64_kl": 0.001211,
+        "mean_audio_mcd_db": 3.065,
+        "mean_audio_mel_cos": 0.99223,
+        "mean_audio_mad": 0.06588,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 7.474,
+            "ttft_ms": 41.27,
+            "tpot_ms": 20.75,
+            "itl_p99_ms": 22.73,
+            "ttfa_s": 7.472,
+            "rtf": 1.246,
+            "gen_tokens": 64,
+            "peak_vram_gib": 14.034,
+            "telemetry": {
+              "total_energy_j": 1152.03,
+              "mean_power_w": 154.6,
+              "peak_power_w": 427.7,
+              "mean_sm_clock_mhz": 2631.2,
+              "busy_mean_sm_clock_mhz": 2706.2,
+              "sw_power_cap_pct": 9.33
+            },
+            "logit_quality": {
+              "top1_agree_pct": 96.875,
+              "top64_kl": 0.001305,
+              "cos_sim": 0.999536,
+              "rel_l2": 0.025784
+            },
+            "audio_quality": {
+              "mad": 0.006142,
+              "rmse": 0.030385,
+              "snr_db": 13.33,
+              "mcd_db": 0.057,
+              "mcd_unaligned_db": 0.057,
+              "log_mel_cosine": 0.99999,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, you see, pipeline parallelism divides the work among multiple GPUs. Each GPU handles a part of the computation. So, it doesn't have to"
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 7.632,
+            "ttft_ms": 262.65,
+            "tpot_ms": 20.92,
+            "itl_p99_ms": 24.35,
+            "ttfa_s": 7.631,
+            "rtf": 1.272,
+            "gen_tokens": 64,
+            "peak_vram_gib": 14.662,
+            "telemetry": {
+              "total_energy_j": 1136.53,
+              "mean_power_w": 149.9,
+              "peak_power_w": 428.4,
+              "mean_sm_clock_mhz": 2627.0,
+              "busy_mean_sm_clock_mhz": 2698.0,
+              "sw_power_cap_pct": 8.5
+            },
+            "logit_quality": {
+              "top1_agree_pct": 100.0,
+              "top64_kl": 0.000916,
+              "cos_sim": 0.999575,
+              "rel_l2": 0.02569
+            },
+            "audio_quality": {
+              "mad": 0.059536,
+              "rmse": 0.097401,
+              "snr_db": -5.54,
+              "mcd_db": 5.3526,
+              "mcd_unaligned_db": 6.8857,
+              "log_mel_cosine": 0.98588,
+              "len_ratio": 1.0
+            },
+            "text_preview": "The waterfront skyline has several tall buildings. They're all lit up with yellow lights, and they're different heights. Some are really tal"
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 7.511,
+            "ttft_ms": 60.86,
+            "tpot_ms": 20.22,
+            "itl_p99_ms": 21.07,
+            "ttfa_s": 7.509,
+            "rtf": 1.252,
+            "gen_tokens": 64,
+            "peak_vram_gib": 14.085,
+            "telemetry": {
+              "total_energy_j": 1176.91,
+              "mean_power_w": 157.5,
+              "peak_power_w": 428.3,
+              "mean_sm_clock_mhz": 2627.9,
+              "busy_mean_sm_clock_mhz": 2710.6,
+              "sw_power_cap_pct": 9.3
+            },
+            "logit_quality": {
+              "top1_agree_pct": 96.875,
+              "top64_kl": 0.001411,
+              "cos_sim": 0.999632,
+              "rel_l2": 0.023313
+            },
+            "audio_quality": {
+              "mad": 0.13197,
+              "rmse": 0.171751,
+              "snr_db": -4.2,
+              "mcd_db": 3.7848,
+              "mcd_unaligned_db": 3.7848,
+              "log_mel_cosine": 0.99083,
+              "len_ratio": 1.0
+            },
+            "text_preview": "Well, um, it's a bit hard to describe the rhythm and pitch contour just from listening to it for 5 seconds. But it seems like there are some"
+          }
+        ],
+        "thinker_graph_runs": [
+          {
+            "prompt_id": "text_decode_01",
+            "prefill_ms": 38.23,
+            "graph_tpot_ms": 14.066,
+            "graph_itl_p99_ms": 14.514,
+            "graph_tok_per_s": 71.09,
+            "capture_ms": 126.86
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "prefill_ms": 263.0,
+            "graph_tpot_ms": 14.06,
+            "graph_itl_p99_ms": 14.086,
+            "graph_tok_per_s": 71.12,
+            "capture_ms": 126.86
+          }
+        ]
+      }
+    ],
+    "runs_2g_stagepp": [
+      {
+        "label": "2G_disagg_bf16_mp_stagepp",
+        "num_gpus": 2,
+        "mode": "bf16",
+        "use_zipact": false,
+        "cold_load_s": 7.97,
+        "mean_e2e_s": 7.347,
+        "mean_ttft_ms": 158.24,
+        "mean_tpot_ms": 29.2,
+        "mean_ttfa_s": 2.07,
+        "mean_rtf": 1.224,
+        "peak_vram_max_gib": 17.268,
+        "peak_vram_sum_gib": 21.77,
+        "mean_power_w": 255.8,
+        "mean_energy_j": 1884.2,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 7.029,
+            "ttft_ms": 25.18,
+            "tpot_ms": 19.08,
+            "ttfa_s": 1.827,
+            "rtf": 1.171,
+            "peak_vram_gib": [
+              16.731,
+              4.376
+            ],
+            "telemetry": {
+              "total_energy_j": 1764.42,
+              "mean_power_w": 251.4,
+              "peak_power_w": 701.5,
+              "mean_sm_clock_mhz": 2578.4,
+              "busy_mean_sm_clock_mhz": 2726.2,
+              "sw_power_cap_pct": 5.67
+            }
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 7.664,
+            "ttft_ms": 324.16,
+            "tpot_ms": 32.65,
+            "ttfa_s": 2.249,
+            "rtf": 1.277,
+            "peak_vram_gib": [
+              17.268,
+              4.502
+            ],
+            "telemetry": {
+              "total_energy_j": 1937.71,
+              "mean_power_w": 252.0,
+              "peak_power_w": 633.3,
+              "mean_sm_clock_mhz": 2616.6,
+              "busy_mean_sm_clock_mhz": 2740.4,
+              "sw_power_cap_pct": 4.53
+            }
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 7.347,
+            "ttft_ms": 125.38,
+            "tpot_ms": 35.88,
+            "ttfa_s": 2.135,
+            "rtf": 1.224,
+            "peak_vram_gib": [
+              16.861,
+              4.379
+            ],
+            "telemetry": {
+              "total_energy_j": 1950.44,
+              "mean_power_w": 264.1,
+              "peak_power_w": 623.9,
+              "mean_sm_clock_mhz": 2618.4,
+              "busy_mean_sm_clock_mhz": 2745.3,
+              "sw_power_cap_pct": 3.03
+            }
+          }
+        ]
+      },
+      {
+        "label": "2G_zipomni_ultrafid_mp_stagepp",
+        "num_gpus": 2,
+        "mode": "ultrafid",
+        "use_zipact": true,
+        "cold_load_s": 8.09,
+        "mean_e2e_s": 6.827,
+        "mean_ttft_ms": 153.65,
+        "mean_tpot_ms": 19.25,
+        "mean_ttfa_s": 1.604,
+        "mean_rtf": 1.138,
+        "peak_vram_max_gib": 11.324,
+        "peak_vram_sum_gib": 15.826,
+        "mean_power_w": 253.3,
+        "mean_energy_j": 1731.8,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 6.839,
+            "ttft_ms": 39.33,
+            "tpot_ms": 19.01,
+            "ttfa_s": 1.661,
+            "rtf": 1.14,
+            "peak_vram_gib": [
+              10.757,
+              4.376
+            ],
+            "telemetry": {
+              "total_energy_j": 1590.54,
+              "mean_power_w": 233.4,
+              "peak_power_w": 619.9,
+              "mean_sm_clock_mhz": 2579.4,
+              "busy_mean_sm_clock_mhz": 2735.6,
+              "sw_power_cap_pct": 4.93
+            }
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 6.973,
+            "ttft_ms": 319.72,
+            "tpot_ms": 19.79,
+            "ttfa_s": 1.709,
+            "rtf": 1.162,
+            "peak_vram_gib": [
+              11.324,
+              4.502
+            ],
+            "telemetry": {
+              "total_energy_j": 1818.38,
+              "mean_power_w": 260.5,
+              "peak_power_w": 652.0,
+              "mean_sm_clock_mhz": 2623.9,
+              "busy_mean_sm_clock_mhz": 2726.3,
+              "sw_power_cap_pct": 7.3
+            }
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 6.669,
+            "ttft_ms": 101.9,
+            "tpot_ms": 18.96,
+            "ttfa_s": 1.443,
+            "rtf": 1.111,
+            "peak_vram_gib": [
+              10.919,
+              4.379
+            ],
+            "telemetry": {
+              "total_energy_j": 1786.53,
+              "mean_power_w": 266.1,
+              "peak_power_w": 623.1,
+              "mean_sm_clock_mhz": 2614.9,
+              "busy_mean_sm_clock_mhz": 2725.5,
+              "sw_power_cap_pct": 5.56
+            }
+          }
+        ]
+      },
+      {
+        "label": "2G_zipomni_balanced_mp_stagepp",
+        "num_gpus": 2,
+        "mode": "balanced",
+        "use_zipact": true,
+        "cold_load_s": 7.99,
+        "mean_e2e_s": 7.302,
+        "mean_ttft_ms": 162.86,
+        "mean_tpot_ms": 24.17,
+        "mean_ttfa_s": 1.927,
+        "mean_rtf": 1.217,
+        "peak_vram_max_gib": 11.324,
+        "peak_vram_sum_gib": 14.691,
+        "mean_power_w": 223.3,
+        "mean_energy_j": 1631.2,
+        "per_prompt": [
+          {
+            "prompt_id": "text_decode_01",
+            "e2e_s": 7.105,
+            "ttft_ms": 40.61,
+            "tpot_ms": 19.94,
+            "ttfa_s": 1.726,
+            "rtf": 1.184,
+            "peak_vram_gib": [
+              10.757,
+              3.199
+            ],
+            "telemetry": {
+              "total_energy_j": 1574.28,
+              "mean_power_w": 222.1,
+              "peak_power_w": 606.1,
+              "mean_sm_clock_mhz": 2579.9,
+              "busy_mean_sm_clock_mhz": 2737.5,
+              "sw_power_cap_pct": 5.96
+            }
+          },
+          {
+            "prompt_id": "img_urban_01",
+            "e2e_s": 7.451,
+            "ttft_ms": 326.7,
+            "tpot_ms": 20.39,
+            "ttfa_s": 2.049,
+            "rtf": 1.242,
+            "peak_vram_gib": [
+              11.324,
+              3.367
+            ],
+            "telemetry": {
+              "total_energy_j": 1727.5,
+              "mean_power_w": 231.9,
+              "peak_power_w": 612.5,
+              "mean_sm_clock_mhz": 2602.8,
+              "busy_mean_sm_clock_mhz": 2725.1,
+              "sw_power_cap_pct": 3.33
+            }
+          },
+          {
+            "prompt_id": "aud_short_5s_01",
+            "e2e_s": 7.35,
+            "ttft_ms": 121.26,
+            "tpot_ms": 32.18,
+            "ttfa_s": 2.006,
+            "rtf": 1.225,
+            "peak_vram_gib": [
+              10.919,
+              3.244
+            ],
+            "telemetry": {
+              "total_energy_j": 1591.75,
+              "mean_power_w": 216.0,
+              "peak_power_w": 542.3,
+              "mean_sm_clock_mhz": 2564.0,
+              "busy_mean_sm_clock_mhz": 2726.3,
+              "sw_power_cap_pct": 6.23
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "qwen3_30b": {
+    "model": "Qwen3-Omni-30B-A3B-Instruct",
+    "num_gpus": 2,
+    "placement": "layer_split",
+    "policy": "zipomni_balanced_zerosync_moe",
+    "cold_load_s": 26.06,
+    "mean_e2e_s": 14.521,
+    "mean_ttft_ms": 215.61,
+    "mean_tpot_ms": 65.03,
+    "decode_tok_per_s": 15.38,
+    "mean_itl_p99_ms": 73.9,
+    "speedup_tpot_vs_bf16_offload": 16.38,
+    "speedup_tpot_vs_prior_loop_moe": 1.93,
+    "peak_vram_max_gib": 18.876,
+    "peak_vram_sum_gib": 36.444,
+    "mean_power_w": 136.9,
+    "mean_energy_j": 1983.0,
+    "per_prompt": [
+      {
+        "prompt_id": "text_decode_01",
+        "e2e_s": 13.036,
+        "ttft_ms": 111.58,
+        "tpot_ms": 54.32,
+        "itl_p99_ms": 55.45,
+        "ttfa_s": 13.032,
+        "audio_s": 7.9,
+        "rtf": 1.651,
+        "gen_tokens": 48,
+        "peak_vram_gib": [
+          17.074,
+          18.637
+        ],
+        "telemetry": {
+          "total_energy_j": 1742.57,
+          "mean_power_w": 133.8,
+          "peak_power_w": 146.8,
+          "mean_sm_clock_mhz": 2520.0,
+          "busy_mean_sm_clock_mhz": 0.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "text_preview": "Pipeline parallelism splits a large multimodal transformer into sequential stages, each placed on a different GPU, reducing the memory footprint per device. Instead of storing the "
+      },
+      {
+        "prompt_id": "img_urban_01",
+        "e2e_s": 13.101,
+        "ttft_ms": 249.85,
+        "tpot_ms": 53.73,
+        "itl_p99_ms": 63.8,
+        "ttfa_s": 13.097,
+        "audio_s": 7.9,
+        "rtf": 1.659,
+        "gen_tokens": 48,
+        "peak_vram_gib": [
+          17.568,
+          18.876
+        ],
+        "telemetry": {
+          "total_energy_j": 1881.25,
+          "mean_power_w": 143.6,
+          "peak_power_w": 303.7,
+          "mean_sm_clock_mhz": 2546.6,
+          "busy_mean_sm_clock_mhz": 2632.5,
+          "sw_power_cap_pct": 0.0
+        },
+        "text_preview": "Of course. Here is a description of the waterfront skyline and the text from the station sign.\n\n### Waterfront Skyline Description\n\nThe image presents a stylized, pixel-art view of"
+      },
+      {
+        "prompt_id": "aud_short_5s_01",
+        "e2e_s": 17.427,
+        "ttft_ms": 285.4,
+        "tpot_ms": 87.04,
+        "itl_p99_ms": 102.46,
+        "ttfa_s": 17.422,
+        "audio_s": 7.9,
+        "rtf": 2.207,
+        "gen_tokens": 48,
+        "peak_vram_gib": [
+          17.101,
+          18.683
+        ],
+        "telemetry": {
+          "total_energy_j": 2325.18,
+          "mean_power_w": 133.4,
+          "peak_power_w": 192.9,
+          "mean_sm_clock_mhz": 2520.0,
+          "busy_mean_sm_clock_mhz": 0.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "text_preview": "The audio clip features a sequence of four distinct, synthesized musical phrases, each separated by a brief pause.\n\n*   **Acoustic Rhythm:** The rhythm is highly structured and met"
+      }
+    ],
+    "baselines_note": "2G HF BF16 Resident OOMs on load (65.7 GiB > 47.0 GiB); 2G BF16 CPU-Offload TPOT=1065.4ms (E2E=77.7s); Exp4 stream-BF16 fidelity Top-1=97.92%, KL=0.0056"
+  },
+  "minicpm_26": {
+    "model": "MiniCPM-o-2_6",
+    "runs": [
+      {
+        "mode": "bf16",
+        "cold_load_s": 2.82,
+        "load_vram_gib": 15.9,
+        "peak_vram_gib": 17.086,
+        "prefill_b4s1024_ms": 414.97,
+        "prefill_tok_per_s": 9870.7,
+        "decode_eager_tpot_ms": 17.27,
+        "decode_eager_tok_per_s": 57.9,
+        "decode_graph_tpot_ms": 17.41,
+        "decode_graph_tok_per_s": 57.4,
+        "decode_graph_itl_p99_ms": 17.47,
+        "telemetry_prefill_eager": {
+          "total_energy_j": 949.13,
+          "mean_power_w": 402.8,
+          "peak_power_w": 483.9,
+          "mean_sm_clock_mhz": 2643.3,
+          "busy_mean_sm_clock_mhz": 2643.3,
+          "sw_power_cap_pct": 63.16
+        },
+        "telemetry_graph_decode": {
+          "total_energy_j": 339.56,
+          "mean_power_w": 308.7,
+          "peak_power_w": 312.5,
+          "mean_sm_clock_mhz": 2730.0,
+          "busy_mean_sm_clock_mhz": 2730.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "logit_quality": {
+          "top1_agree_pct": 100.0,
+          "top64_kl": 0.0,
+          "cos_sim": 1.0,
+          "rel_l2": 0.0,
+          "n_positions": 144
+        },
+        "text_preview": " 2. What is the difference between a data parallel and a model parallel approach? 3. What is the difference between a batch and a mini-batch",
+        "dispatch": null
+      },
+      {
+        "mode": "lossless",
+        "cold_load_s": 4.83,
+        "load_vram_gib": 12.464,
+        "peak_vram_gib": 13.776,
+        "prefill_b4s1024_ms": 442.9,
+        "prefill_tok_per_s": 9248.1,
+        "decode_eager_tpot_ms": 27.07,
+        "decode_eager_tok_per_s": 36.9,
+        "decode_graph_tpot_ms": null,
+        "decode_graph_tok_per_s": null,
+        "decode_graph_itl_p99_ms": null,
+        "telemetry_prefill_eager": {
+          "total_energy_j": 1304.95,
+          "mean_power_w": 427.4,
+          "peak_power_w": 481.3,
+          "mean_sm_clock_mhz": 2664.6,
+          "busy_mean_sm_clock_mhz": 2664.6,
+          "sw_power_cap_pct": 87.8
+        },
+        "telemetry_graph_decode": null,
+        "logit_quality": {
+          "top1_agree_pct": 100.0,
+          "top64_kl": 0.0,
+          "cos_sim": 0.999987,
+          "rel_l2": 0.0,
+          "n_positions": 144
+        },
+        "text_preview": "",
+        "dispatch": {
+          "profile": "lossless",
+          "modality": "thinker",
+          "replaced": 196,
+          "skipped": 0,
+          "raw_bytes": 13050576896,
+          "zip_bytes": 9313191294,
+          "compression_ratio": 1.4013,
+          "engine_counts": {
+            "zipfloat": 196
+          },
+          "skip_reasons": {}
+        }
+      },
+      {
+        "mode": "balanced",
+        "cold_load_s": 2.97,
+        "load_vram_gib": 10.051,
+        "peak_vram_gib": 11.282,
+        "prefill_b4s1024_ms": 263.03,
+        "prefill_tok_per_s": 15572.2,
+        "decode_eager_tpot_ms": 18.41,
+        "decode_eager_tok_per_s": 54.3,
+        "decode_graph_tpot_ms": 11.02,
+        "decode_graph_tok_per_s": 90.7,
+        "decode_graph_itl_p99_ms": 11.03,
+        "telemetry_prefill_eager": {
+          "total_energy_j": 618.12,
+          "mean_power_w": 314.8,
+          "peak_power_w": 438.5,
+          "mean_sm_clock_mhz": 2704.9,
+          "busy_mean_sm_clock_mhz": 2725.7,
+          "sw_power_cap_pct": 0.0
+        },
+        "telemetry_graph_decode": {
+          "total_energy_j": 196.25,
+          "mean_power_w": 270.8,
+          "peak_power_w": 295.3,
+          "mean_sm_clock_mhz": 2730.0,
+          "busy_mean_sm_clock_mhz": 2730.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "logit_quality": {
+          "top1_agree_pct": 96.528,
+          "top64_kl": 0.003518,
+          "cos_sim": 0.999788,
+          "rel_l2": 0.011843,
+          "n_positions": 144
+        },
+        "text_preview": " 2. What is the difference between a data parallel and a model parallel approach? 3. What is the difference between a batch and a mini-batch",
+        "dispatch": {
+          "profile": "balanced",
+          "modality": "thinker",
+          "replaced": 196,
+          "skipped": 0,
+          "raw_bytes": 13050576896,
+          "zip_bytes": 6627246080,
+          "compression_ratio": 1.9692,
+          "engine_counts": {
+            "auto": 196
+          },
+          "skip_reasons": {}
+        }
+      }
+    ]
+  },
+  "minicpm_45": {
+    "model": "MiniCPM-o-4_5",
+    "runs": [
+      {
+        "mode": "bf16",
+        "cold_load_s": 3.04,
+        "load_vram_gib": 17.15,
+        "peak_vram_gib": 18.34,
+        "prefill_b4s1024_ms": 482.53,
+        "prefill_tok_per_s": 8488.5,
+        "decode_eager_tpot_ms": 29.13,
+        "decode_eager_tok_per_s": 34.3,
+        "decode_graph_tpot_ms": 20.1,
+        "decode_graph_tok_per_s": 49.8,
+        "decode_graph_itl_p99_ms": 20.11,
+        "telemetry_prefill_eager": {
+          "total_energy_j": 1107.02,
+          "mean_power_w": 334.7,
+          "peak_power_w": 467.4,
+          "mean_sm_clock_mhz": 2684.9,
+          "busy_mean_sm_clock_mhz": 2684.9,
+          "sw_power_cap_pct": 45.11
+        },
+        "telemetry_graph_decode": {
+          "total_energy_j": 395.59,
+          "mean_power_w": 304.3,
+          "peak_power_w": 304.9,
+          "mean_sm_clock_mhz": 2730.0,
+          "busy_mean_sm_clock_mhz": 2730.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "logit_quality": {
+          "top1_agree_pct": 100.0,
+          "top64_kl": 0.0,
+          "cos_sim": 1.0,
+          "rel_l2": 0.0,
+          "n_positions": 144
+        },
+        "text_preview": "\n<think>\nOkay, so I need to figure out how pipeline parallelism reduces memory pressure when serving a large multimodal transformer across t",
+        "dispatch": null
+      },
+      {
+        "mode": "lossless",
+        "cold_load_s": 5.09,
+        "load_vram_gib": 13.459,
+        "peak_vram_gib": 14.648,
+        "prefill_b4s1024_ms": 507.63,
+        "prefill_tok_per_s": 8068.8,
+        "decode_eager_tpot_ms": 43.4,
+        "decode_eager_tok_per_s": 23.0,
+        "decode_graph_tpot_ms": null,
+        "decode_graph_tok_per_s": null,
+        "decode_graph_itl_p99_ms": null,
+        "telemetry_prefill_eager": {
+          "total_energy_j": 1433.46,
+          "mean_power_w": 334.8,
+          "peak_power_w": 466.2,
+          "mean_sm_clock_mhz": 2693.4,
+          "busy_mean_sm_clock_mhz": 2693.4,
+          "sw_power_cap_pct": 34.88
+        },
+        "telemetry_graph_decode": null,
+        "logit_quality": {
+          "top1_agree_pct": 100.0,
+          "top64_kl": 0.0,
+          "cos_sim": 0.999992,
+          "rel_l2": 0.0,
+          "n_positions": 144
+        },
+        "text_preview": "",
+        "dispatch": {
+          "profile": "lossless",
+          "modality": "thinker",
+          "replaced": 252,
+          "skipped": 0,
+          "raw_bytes": 13891534848,
+          "zip_bytes": 9856014499,
+          "compression_ratio": 1.4094,
+          "engine_counts": {
+            "zipfloat": 252
+          },
+          "skip_reasons": {}
+        }
+      },
+      {
+        "mode": "balanced",
+        "cold_load_s": 3.14,
+        "load_vram_gib": 10.783,
+        "peak_vram_gib": 11.972,
+        "prefill_b4s1024_ms": 313.2,
+        "prefill_tok_per_s": 13077.9,
+        "decode_eager_tpot_ms": 29.4,
+        "decode_eager_tok_per_s": 34.0,
+        "decode_graph_tpot_ms": 13.07,
+        "decode_graph_tok_per_s": 76.5,
+        "decode_graph_itl_p99_ms": 13.11,
+        "telemetry_prefill_eager": {
+          "total_energy_j": 736.99,
+          "mean_power_w": 262.1,
+          "peak_power_w": 437.1,
+          "mean_sm_clock_mhz": 2716.2,
+          "busy_mean_sm_clock_mhz": 2722.5,
+          "sw_power_cap_pct": 0.0
+        },
+        "telemetry_graph_decode": {
+          "total_energy_j": 225.91,
+          "mean_power_w": 258.1,
+          "peak_power_w": 280.2,
+          "mean_sm_clock_mhz": 2745.0,
+          "busy_mean_sm_clock_mhz": 2745.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "logit_quality": {
+          "top1_agree_pct": 98.611,
+          "top64_kl": 0.005475,
+          "cos_sim": 0.999322,
+          "rel_l2": 0.044358,
+          "n_positions": 144
+        },
+        "text_preview": "\n<think>\nOkay, so I need to figure out how pipeline parallelism reduces memory pressure when serving a large multimodal transformer across t",
+        "dispatch": {
+          "profile": "balanced",
+          "modality": "thinker",
+          "replaced": 252,
+          "skipped": 0,
+          "raw_bytes": 13891534848,
+          "zip_bytes": 7054295040,
+          "compression_ratio": 1.9692,
+          "engine_counts": {
+            "auto": 252
+          },
+          "skip_reasons": {}
+        }
+      }
+    ]
+  },
+  "qwen35_9b": {
+    "model": "Qwen3.5-9B",
+    "runs": [
+      {
+        "mode": "bf16",
+        "cold_load_s": 2.7,
+        "load_vram_gib": 17.789,
+        "peak_vram_gib": 19.754,
+        "prefill_b4s1024_ms": 672.0,
+        "prefill_tok_per_s": 6095.2,
+        "decode_eager_tpot_ms": 38.26,
+        "decode_eager_tok_per_s": 26.1,
+        "decode_graph_tpot_ms": 20.77,
+        "decode_graph_tok_per_s": 48.1,
+        "decode_graph_itl_p99_ms": 20.82,
+        "telemetry_prefill_eager": {
+          "total_energy_j": 1420.22,
+          "mean_power_w": 318.2,
+          "peak_power_w": 450.0,
+          "mean_sm_clock_mhz": 2715.6,
+          "busy_mean_sm_clock_mhz": 2715.6,
+          "sw_power_cap_pct": 44.69
+        },
+        "telemetry_graph_decode": {
+          "total_energy_j": 370.02,
+          "mean_power_w": 273.8,
+          "peak_power_w": 308.6,
+          "mean_sm_clock_mhz": 2730.0,
+          "busy_mean_sm_clock_mhz": 2730.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "logit_quality": {
+          "top1_agree_pct": 100.0,
+          "top64_kl": 0.0,
+          "cos_sim": 1.0,
+          "rel_l2": 0.0,
+          "n_positions": 144
+        },
+        "text_preview": " In your explanation, describe the role of the **activation checkpointing** technique in this context.\n\n1. **Memory pressure in a single\u2011GPU",
+        "dispatch": null
+      },
+      {
+        "mode": "lossless",
+        "cold_load_s": 4.78,
+        "load_vram_gib": 14.053,
+        "peak_vram_gib": 16.019,
+        "prefill_b4s1024_ms": 695.97,
+        "prefill_tok_per_s": 5885.3,
+        "decode_eager_tpot_ms": 48.91,
+        "decode_eager_tok_per_s": 20.4,
+        "decode_graph_tpot_ms": null,
+        "decode_graph_tok_per_s": null,
+        "decode_graph_itl_p99_ms": null,
+        "telemetry_prefill_eager": {
+          "total_energy_j": 1704.61,
+          "mean_power_w": 327.4,
+          "peak_power_w": 454.3,
+          "mean_sm_clock_mhz": 2693.5,
+          "busy_mean_sm_clock_mhz": 2677.9,
+          "sw_power_cap_pct": 38.28
+        },
+        "telemetry_graph_decode": null,
+        "logit_quality": {
+          "top1_agree_pct": 100.0,
+          "top64_kl": 0.0,
+          "cos_sim": 0.999976,
+          "rel_l2": 0.0,
+          "n_positions": 144
+        },
+        "text_preview": "",
+        "dispatch": {
+          "profile": "lossless",
+          "modality": "thinker",
+          "replaced": 200,
+          "skipped": 48,
+          "raw_bytes": 13824425984,
+          "zip_bytes": 9770538271,
+          "compression_ratio": 1.4149,
+          "engine_counts": {
+            "zipfloat": 200
+          },
+          "skip_reasons": {
+            "small_shape": 48
+          }
+        }
+      },
+      {
+        "mode": "balanced",
+        "cold_load_s": 2.82,
+        "load_vram_gib": 11.452,
+        "peak_vram_gib": 13.417,
+        "prefill_b4s1024_ms": 503.1,
+        "prefill_tok_per_s": 8141.5,
+        "decode_eager_tpot_ms": 38.85,
+        "decode_eager_tok_per_s": 25.7,
+        "decode_graph_tpot_ms": 13.69,
+        "decode_graph_tok_per_s": 73.1,
+        "decode_graph_itl_p99_ms": 13.74,
+        "telemetry_prefill_eager": {
+          "total_energy_j": 1016.92,
+          "mean_power_w": 255.1,
+          "peak_power_w": 408.2,
+          "mean_sm_clock_mhz": 2689.3,
+          "busy_mean_sm_clock_mhz": 2565.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "telemetry_graph_decode": {
+          "total_energy_j": 260.97,
+          "mean_power_w": 280.6,
+          "peak_power_w": 286.0,
+          "mean_sm_clock_mhz": 2730.0,
+          "busy_mean_sm_clock_mhz": 2730.0,
+          "sw_power_cap_pct": 0.0
+        },
+        "logit_quality": {
+          "top1_agree_pct": 98.611,
+          "top64_kl": 0.001585,
+          "cos_sim": 0.999675,
+          "rel_l2": 0.024075,
+          "n_positions": 144
+        },
+        "text_preview": " Specifically, describe the mechanism by which the model is split between the GPUs and how this affects the amount of model data each GPU mu",
+        "dispatch": {
+          "profile": "balanced",
+          "modality": "thinker",
+          "replaced": 200,
+          "skipped": 48,
+          "raw_bytes": 13824425984,
+          "zip_bytes": 7020216320,
+          "compression_ratio": 1.9692,
+          "engine_counts": {
+            "auto": 200
+          },
+          "skip_reasons": {
+            "small_shape": 48
+          }
+        }
+      }
+    ]
+  }
+}

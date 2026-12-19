@@ -16,22 +16,22 @@
     "compression_ratio": 1.9692,
     "decode_m1_rel_l2": 0.004736,
     "prefill_m2048_rel_l2": 0.006529,
-    "bf16_m1_ms": 0.044,
+    "bf16_m1_ms": 0.0443,
     "ziptc_w8a16_m1_ms": 0.0225,
-    "ziptc_m1_speedup": 1.955,
-    "zipfloat_m1_ms": 0.0653,
-    "bf16_m2048_ms": 0.3447,
-    "ziptc_topk64_m2048_ms": 0.2928,
-    "ziptc_m2048_speedup": 1.177,
-    "perrow_topk64_m2048_ms": 0.2415,
-    "perrow_m2048_speedup": 1.427,
+    "ziptc_m1_speedup": 1.967,
+    "zipfloat_m1_ms": 0.0655,
+    "bf16_m2048_ms": 0.345,
+    "ziptc_topk64_m2048_ms": 0.2949,
+    "ziptc_m2048_speedup": 1.17,
+    "perrow_topk64_m2048_ms": 0.2396,
+    "perrow_m2048_speedup": 1.44,
     "mlp_18944x3584": {
       "bf16_m1_ms": 0.1678,
-      "ziptc_m1_ms": 0.1057,
-      "m1_speedup": 1.587,
-      "bf16_m2048_ms": 1.7572,
-      "ziptc_m2048_ms": 0.9708,
-      "m2048_speedup": 1.81
+      "ziptc_m1_ms": 0.1056,
+      "m1_speedup": 1.588,
+      "bf16_m2048_ms": 1.758,
+      "ziptc_m2048_ms": 0.9728,
+      "m2048_speedup": 1.807
     }
   },
   "zip_moe": {
@@ -42,50 +42,50 @@
       "top_k": 8
     },
     "compression_ratio": 1.9692,
-    "decode_t1_rel_l2": 0.014569,
+    "decode_t1_rel_l2": 0.013778,
     "prefill_t256_rel_l2": 0.020993,
-    "decode_t1_ms": 1.6659,
-    "prefill_t256_ms": 0.8426
+    "decode_t1_ms": 0.0983,
+    "prefill_t256_ms": 0.8338
   },
   "zip_attention": {
     "bidir_2048_rel_l2": 0.013607,
     "causal_gqa_1024_rel_l2": 0.015789,
-    "sdpa_2048_ms": 0.2611,
-    "zipattn_v3_2048_ms": 0.174,
-    "bidir_speedup": 1.501
+    "sdpa_2048_ms": 0.2898,
+    "zipattn_v3_2048_ms": 0.2458,
+    "bidir_speedup": 1.179
   },
   "runtime": {
     "connector_32mib": {
-      "naive_ms": 1.565,
-      "naive_gbps": 21.44,
-      "pipelined_ms": 1.469,
-      "pipelined_gbps": 22.84,
-      "zipact_ms": 0.983,
-      "zipact_eff_gbps": 34.14,
+      "naive_ms": 1.556,
+      "naive_gbps": 21.56,
+      "pipelined_ms": 1.475,
+      "pipelined_gbps": 22.74,
+      "zipact_ms": 0.984,
+      "zipact_eff_gbps": 34.08,
       "zipact_rel_l2": 0.006954,
-      "zipfloat_ms": 5.333,
-      "zipfloat_eff_gbps": 6.29,
+      "zipfloat_ms": 5.399,
+      "zipfloat_eff_gbps": 6.21,
       "zipfloat_bit_exact": true
     },
     "stage_dag": {
-      "e2e_ms": 72.289,
+      "e2e_ms": 72.626,
       "first_output_ms": {
-        "talker": 28.894
+        "talker": 31.276
       },
       "per_stage": {
         "thinker": {
           "chunks": 4,
-          "busy_ms": 61.06,
-          "first_start_ms": 0.455,
-          "first_end_ms": 16.089,
-          "last_end_ms": 61.59
+          "busy_ms": 61.082,
+          "first_start_ms": 0.668,
+          "first_end_ms": 16.361,
+          "last_end_ms": 61.847
         },
         "talker": {
           "chunks": 4,
-          "busy_ms": 42.921,
-          "first_start_ms": 16.529,
-          "first_end_ms": 28.894,
-          "last_end_ms": 72.219
+          "busy_ms": 44.743,
+          "first_start_ms": 17.101,
+          "first_end_ms": 31.276,
+          "last_end_ms": 72.541
         }
       },
       "connector": {
@@ -95,25 +95,25 @@
         "raw_bytes": 2048,
         "wire_bytes": 2048,
         "compression_ratio": 1.0,
-        "transfer_s": 0.001329,
+        "transfer_s": 0.001605,
         "effective_gbps": 0.0,
         "wire_gbps": 0.0
       }
     },
     "pp_engine": {
-      "m1_ms": 7.657,
-      "m1_bubble": 0.5394,
-      "m4_ms": 6.13,
-      "m4_bubble": 0.3639,
-      "speedup_m4_vs_m1": 1.249,
+      "m1_ms": 7.65,
+      "m1_bubble": 0.5391,
+      "m4_ms": 6.215,
+      "m4_bubble": 0.3708,
+      "speedup_m4_vs_m1": 1.231,
       "exact_parity_uniform_and_asym": true
     },
     "offloader": {
-      "bf16_ms": 11.276,
+      "bf16_ms": 10.653,
       "bf16_bytes": 268435456,
-      "ziptc_ms": 5.634,
+      "ziptc_ms": 5.801,
       "ziptc_bytes": 136314880,
-      "speedup": 2.002,
+      "speedup": 1.836,
       "rel_l2": 5e-06
     }
   }

@@ -12,11 +12,16 @@ import json
 from dataclasses import dataclass, field
 from typing import Any
 
-LINEAR_MODES = ("bf16", "zipfloat", "ziptc_plain", "ziptc_topk", "ziptc_perrow", "auto", "hybrid_exact_decode")
-ATTN_MODES = ("sdpa", "ziptc_v3", "ziptc_ring", "auto")
+LINEAR_MODES = (
+    "bf16", "zipfloat", "ziptc_plain", "ziptc_topk", "ziptc_perrow", "auto", "hybrid_exact_decode",
+    # ZipOmni multi-precision TC engines
+    "zipscale_fp16", "zipscale_fp8", "zipmp_4pipe", "int4_2sfwht",
+)
+ATTN_MODES = ("sdpa", "ziptc_v3", "ziptc_ring", "v5_h_int4", "v5_full_int4", "auto")
 MOE_MODES = ("bf16", "ziptc", "zipfloat")
-WIRE_CODECS = ("none", "zipact", "zipfloat")
+WIRE_CODECS = ("none", "zipact", "zipfloat", "zipdelta_wire")
 OFFLOAD_FORMATS = ("bf16", "ziptc", "zipfloat")
+ZIPOMNI_PROFILES = ("lossless", "ultrafid", "balanced", "turbo")
 
 
 @dataclass
@@ -48,6 +53,10 @@ class PrecisionPolicy:
     attn_min_seq: int = 256
     moe_mode: str = "ziptc"
     keep_bf16_fallback: bool = False  # keep original weight on CPU for debugging (costs host RAM)
+    # ZipOmni sensitivity-aware routing knobs
+    layer0_mode: str | None = None    # e.g. "zipscale_fp16" or "zipscale_fp8" to anchor DiT L0 (+5.88 dB!)
+    sensitive_mode: str = "zipscale_fp16"  # mode for sensitive blocks (L0, audio branch, AdaLN, etc.)
+    profile: str | None = None        # optional canonical ZipOmni profile tag: lossless|ultrafid|balanced|turbo
 
     def __post_init__(self):
         if self.linear_mode not in LINEAR_MODES:
@@ -175,7 +184,99 @@ class ZipOmniConfig:
             return cls(precision=PrecisionPolicy(), pp=PPConfig(wire_codec="zipact"))
         if name in ("zipomni", "full"):
             return cls(precision=PrecisionPolicy(), pp=PPConfig(wire_codec="zipact"), power=PowerConfig(enable=True))
+        if name in ZIPOMNI_PROFILES:
+            return cls.from_profile(name)
         raise KeyError(name)
+
+    @classmethod
+    def from_profile(cls, profile: str, *, strict_bit_exact: bool = False) -> "ZipOmniConfig":
+        """Build a canonical ZipOmni config from ``--profile {lossless, ultrafid, balanced, turbo}``."""
+        p = profile.strip().lower()
+        if p not in ZIPOMNI_PROFILES:
+            raise ValueError(f"Unknown ZipOmni profile {profile!r}; expected one of {ZIPOMNI_PROFILES}")
+        if p == "lossless":
+            # 0-bit lossless OS-ZipFloat for AR/TextEnc/Audio/Talker/Vocoder;
+            # ZipScale-FP16 (0-bit mantissa loss, 323.6 TF) for compute-bound DiT/Prefill unless strict_bit_exact.
+            dit_mode = "zipfloat" if strict_bit_exact else "zipscale_fp16"
+            return cls(
+                precision=PrecisionPolicy(
+                    linear_mode="zipfloat", attn_mode="sdpa", moe_mode="zipfloat",
+                    layer0_mode=dit_mode, sensitive_mode="zipfloat", profile="lossless",
+                ),
+                stage_precision={
+                    "TEXT_ENCODER": PrecisionPolicy(linear_mode="zipfloat", attn_mode="sdpa", profile="lossless"),
+                    "DIT_GEN": PrecisionPolicy(linear_mode=dit_mode, attn_mode="sdpa", layer0_mode=dit_mode, profile="lossless"),
+                    "THINKER": PrecisionPolicy(linear_mode="zipfloat", attn_mode="sdpa", moe_mode="zipfloat", profile="lossless"),
+                    "TALKER": PrecisionPolicy(linear_mode="zipfloat", attn_mode="sdpa", moe_mode="zipfloat", profile="lossless"),
+                    "VOCODER": PrecisionPolicy(linear_mode="bf16", attn_mode="sdpa", profile="lossless"),
+                },
+                pp=PPConfig(wire_codec="zipdelta_wire"),
+                power=PowerConfig(enable=True),
+            )
+        if p == "ultrafid":
+            # L0 & Audio/Talker/Vocoder protected (ZipScale-FP16 / OS-ZipFloat), body on ZipScale-FP8 (391.6 TF)
+            return cls(
+                precision=PrecisionPolicy(
+                    linear_mode="zipscale_fp8", attn_mode="ziptc_ring", moe_mode="ziptc",
+                    layer0_mode="zipscale_fp16", sensitive_mode="zipscale_fp16", profile="ultrafid",
+                ),
+                stage_precision={
+                    "TEXT_ENCODER": PrecisionPolicy(linear_mode="zipscale_fp16", attn_mode="sdpa", profile="ultrafid"),
+                    "ENCODER": PrecisionPolicy(linear_mode="bf16", attn_mode="sdpa", profile="ultrafid"),
+                    "DIT_GEN": PrecisionPolicy(
+                        linear_mode="zipscale_fp8", attn_mode="ziptc_ring",
+                        layer0_mode="zipscale_fp16", sensitive_mode="zipscale_fp16", profile="ultrafid",
+                    ),
+                    "THINKER": PrecisionPolicy(linear_mode="auto", topk=64, attn_mode="sdpa", moe_mode="ziptc", profile="ultrafid"),
+                    # Talker is small (~1.5 GiB) and runs 200-400 sequential M=1 steps: keep BF16 for bit-exact audio & zero launch overhead
+                    "TALKER": PrecisionPolicy(linear_mode="bf16", attn_mode="sdpa", moe_mode="bf16", profile="ultrafid"),
+                    "VOCODER": PrecisionPolicy(linear_mode="bf16", attn_mode="sdpa", profile="ultrafid"),
+                },
+                pp=PPConfig(wire_codec="zipdelta_wire"),
+                power=PowerConfig(enable=True),
+            )
+        if p == "balanced":
+            # Sweet-spot Pareto: L0 ZipScale-FP16, body ZipScale-FP8 / P6+++ INT8 + V3+++ INT8 Attn;
+            # Multimodal Vision/Audio Encoders protected in BF16 (avoids ViT outlier drift, <1.6 GiB!)
+            return cls(
+                precision=PrecisionPolicy(
+                    linear_mode="zipscale_fp8", attn_mode="ziptc_ring", moe_mode="ziptc",
+                    layer0_mode="zipscale_fp16", sensitive_mode="zipscale_fp8", profile="balanced",
+                ),
+                stage_precision={
+                    "TEXT_ENCODER": PrecisionPolicy(linear_mode="zipscale_fp8", attn_mode="sdpa", profile="balanced"),
+                    "ENCODER": PrecisionPolicy(linear_mode="bf16", attn_mode="sdpa", profile="balanced"),
+                    "DIT_GEN": PrecisionPolicy(
+                        linear_mode="zipscale_fp8", attn_mode="ziptc_ring",
+                        layer0_mode="zipscale_fp16", sensitive_mode="zipscale_fp8", profile="balanced",
+                    ),
+                    "THINKER": PrecisionPolicy(linear_mode="auto", topk=64, attn_mode="sdpa", moe_mode="ziptc", profile="balanced"),
+                    "TALKER": PrecisionPolicy(linear_mode="auto", topk=64, attn_mode="sdpa", moe_mode="ziptc", profile="balanced"),
+                    "VOCODER": PrecisionPolicy(linear_mode="bf16", attn_mode="sdpa", profile="balanced"),
+                },
+                pp=PPConfig(wire_codec="zipdelta_wire"),
+                power=PowerConfig(enable=True),
+            )
+        # turbo: L0 mandatory anchor (ZipScale-FP8/FP16), body 2S-FWHT INT4 (800-918 TOPS) + V5-Full INT4 Attn (571 TF)
+        return cls(
+            precision=PrecisionPolicy(
+                linear_mode="int4_2sfwht", attn_mode="v5_full_int4", moe_mode="ziptc",
+                layer0_mode="zipscale_fp8", sensitive_mode="zipscale_fp8", profile="turbo",
+            ),
+            stage_precision={
+                "TEXT_ENCODER": PrecisionPolicy(linear_mode="zipscale_fp8", attn_mode="sdpa", profile="turbo"),
+                "ENCODER": PrecisionPolicy(linear_mode="bf16", attn_mode="sdpa", profile="turbo"),
+                "DIT_GEN": PrecisionPolicy(
+                    linear_mode="int4_2sfwht", attn_mode="v5_full_int4",
+                    layer0_mode="zipscale_fp8", sensitive_mode="zipscale_fp8", profile="turbo",
+                ),
+                "THINKER": PrecisionPolicy(linear_mode="auto", attn_mode="auto", moe_mode="ziptc", profile="turbo"),
+                "TALKER": PrecisionPolicy(linear_mode="auto", attn_mode="sdpa", moe_mode="ziptc", profile="turbo"),
+                "VOCODER": PrecisionPolicy(linear_mode="bf16", attn_mode="sdpa", profile="turbo"),
+            },
+            pp=PPConfig(wire_codec="zipdelta_wire"),
+            power=PowerConfig(enable=True),
+        )
 
 
 def _tuplify(d: dict) -> dict:
